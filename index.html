@@ -185,14 +185,23 @@ section{scroll-margin-top:66px}
 .certs-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:18px}
 .certs-head h3{font-size:24px;font-weight:700;letter-spacing:-.02em}
 .certs-head span{font-size:14.5px;color:#6A6B6F}
-.cert-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.cert{background:#fff;border:1px solid #DDD8CB;border-radius:16px;padding:22px;display:flex;gap:14px;align-items:flex-start;transition:transform .3s var(--ease),box-shadow .3s}
-.cert:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(0,0,0,.35)}
-.cert .seal{width:42px;height:42px;border-radius:50%;background:var(--accent);display:grid;place-items:center;flex:none}
-.cert .seal svg{width:20px;height:20px;color:var(--accent-ink)}
-.cert b{display:block;font-size:18px;font-weight:650}
-.cert span{display:block;font-size:14.5px;color:#5E6066;margin-top:2px}
-.cert img{margin-top:12px;border-radius:8px;border:1px solid #DDD8CB}
+.cert-list{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cert{background:#fff;border:1px solid #DDD8CB;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:0;cursor:zoom-in;font:inherit;color:inherit;transition:transform .3s var(--ease),box-shadow .3s}
+.cert:hover{transform:translateY(-4px);box-shadow:0 18px 36px -20px rgba(0,0,0,.4)}
+.cert-img{position:relative;background:#EDE9DF;aspect-ratio:1872/1324;overflow:hidden;border-bottom:1px solid #E4DFD2}
+.cert-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.cert:hover .cert-img img{transform:scale(1.04)}
+.cert-zoom{position:absolute;right:10px;bottom:10px;background:var(--paper-ink);color:var(--text);font-size:13px;font-weight:600;padding:6px 11px;border-radius:999px;display:flex;align-items:center;gap:6px}
+.cert-zoom svg{width:14px;height:14px}
+.cert-info{padding:18px 20px 20px;display:flex;gap:12px;align-items:flex-start}
+.cert .seal{width:30px;height:30px;border-radius:50%;background:var(--accent);display:grid;place-items:center;flex:none;margin-top:2px}
+.cert .seal svg{width:16px;height:16px;color:var(--accent-ink)}
+.cert b{display:block;font-size:18px;font-weight:700;letter-spacing:-.01em}
+.cert-meta{display:block;font-size:14px;color:#5E6066;margin-top:2px}
+.cert-topics{display:block;font-size:14px;color:#3E4045;margin-top:8px;line-height:1.45}
+.cert-dlg{max-width:min(1100px,calc(100vw - 24px))}
+.cert-dlg .dlg-body img{width:100%;border-radius:10px;border:1px solid var(--line)}
+.cert-dlg .dlg-body p{color:var(--soft);margin-top:16px}
 @media (max-width:760px){.cert-list{grid-template-columns:1fr}}
 
 /* ---------- projetos ---------- */
@@ -504,7 +513,7 @@ footer a:hover{color:var(--accent)}
         <div class="k-panel" role="tabpanel" id="p-des" aria-labelledby="t-des" hidden>
           <h3>Informação clara, bem apresentada.</h3>
           <p>Tenho interesse e conhecimentos na criação e organização visual de projetos digitais, buscando apresentar informações de forma clara, profissional e atrativa.</p>
-          <ul class="chips"><li>Organização visual</li><li>Hierarquia de conteúdo</li><li>Apresentação digital</li></ul>
+          <ul class="chips"><li>Organização visual</li><li>Design gráfico</li><li>Canva</li><li>Photoshop</li></ul>
         </div>
         <div class="k-panel" role="tabpanel" id="p-mkt" aria-labelledby="t-mkt" hidden>
           <h3>Comunicar bem o que foi construído.</h3>
@@ -515,7 +524,7 @@ footer a:hover{color:var(--accent)}
     </div>
 
     <div class="certs">
-      <div class="certs-head"><h3>Formação e certificados</h3><span>Cursos concluídos</span></div>
+      <div class="certs-head"><h3>Formação e certificados</h3><span>Clique em um certificado para ver em tamanho real</span></div>
       <div class="cert-list" id="certList"></div>
     </div>
   </div>
@@ -686,6 +695,14 @@ footer a:hover{color:var(--accent)}
   <div class="dlg-body" id="dlgBody"></div>
 </dialog>
 
+<dialog id="certDialog" class="cert-dlg" aria-labelledby="certTitle">
+  <div class="dlg-head">
+    <div><div class="badges"><span class="badge own">Certificado</span><span class="badge" id="certInst"></span></div><h3 id="certTitle"></h3></div>
+    <button class="dlg-close" id="certClose" aria-label="Fechar">×</button>
+  </div>
+  <div class="dlg-body"><img id="certImg" alt=""><p id="certTxt"></p></div>
+</dialog>
+
 <script>
 /* =====================================================================
    CONTEÚDO EDITÁVEL
@@ -703,9 +720,15 @@ const PLANOS = [
 
 /* Formação: preencha instituicao, ano e imagem quando quiser. Campos vazios não aparecem. */
 const CERTIFICADOS = [
-  { curso: "Marketing Digital",  instituicao: "", ano: "", imagem: "" },
-  { curso: "Informática",        instituicao: "", ano: "", imagem: "" },
-  { curso: "Gestão Empresarial", instituicao: "", ano: "", imagem: "" },
+  { curso: "Marketing Digital", instituicao: "Instituto SIESP", ano: "2026", horas: "144 horas",
+    conteudo: "Marketing digital, Facebook Business, PowerPoint 2016, design gráfico, Photoshop CS6 e Canva.",
+    imagem: "img/cert-marketing-digital.webp", miniatura: "img/cert-marketing-digital-thumb.webp" },
+  { curso: "Informática", instituicao: "Instituto SIESP", ano: "2026", horas: "144 horas",
+    conteudo: "Introdução à informática, Windows 11, Word 2016, Excel 2019, PowerPoint 2016 e internet.",
+    imagem: "img/cert-informatica.webp", miniatura: "img/cert-informatica-thumb.webp" },
+  { curso: "Gestão Empresarial", instituicao: "Instituto SIESP", ano: "2026", horas: "144 horas",
+    conteudo: "Liderança eficaz, empreendedorismo, departamento pessoal, funções administrativas, recursos humanos, matemática financeira e assistente contábil.",
+    imagem: "img/cert-gestao-empresarial.webp", miniatura: "img/cert-gestao-empresarial-thumb.webp" },
 ];
 
 /* Contatos: preencha o link. Canais com link vazio não aparecem.
@@ -845,10 +868,30 @@ kTabs.forEach((t, i) => {
 
 /* Certificados */
 const SEAL = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 10.5l3 3 7-7"/></svg>';
-$("#certList").innerHTML = CERTIFICADOS.map(c => {
-  const sub = [c.instituicao, c.ano].filter(Boolean).join(", ");
-  return `<div class="cert reveal"><span class="seal">${SEAL}</span><div><b>${esc(c.curso)}</b>${sub ? `<span>${esc(sub)}</span>` : "<span>Certificado</span>"}${c.imagem ? `<img src="${esc(c.imagem)}" alt="Certificado de ${esc(c.curso)}" loading="lazy">` : ""}</div></div>`;
+const ZOOM = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14M7 5v4M5 7h4"/></svg>';
+$("#certList").innerHTML = CERTIFICADOS.map((c, i) => {
+  const meta = [c.instituicao, c.ano, c.horas].filter(Boolean).join(", ");
+  const img = c.miniatura || c.imagem;
+  return `<button type="button" class="cert reveal" data-c="${i}" ${c.imagem ? "" : "disabled"} aria-label="Ver certificado de ${esc(c.curso)}">
+    ${img ? `<span class="cert-img"><img src="${esc(img)}" alt="" loading="lazy"><span class="cert-zoom">${ZOOM}Ver certificado</span></span>` : ""}
+    <span class="cert-info"><span class="seal">${SEAL}</span><span><b>${esc(c.curso)}</b>${meta ? `<span class="cert-meta">${esc(meta)}</span>` : ""}${c.conteudo ? `<span class="cert-topics">${esc(c.conteudo)}</span>` : ""}</span></span>
+  </button>`;
 }).join("");
+const certDlg = $("#certDialog"); let certFocus = null;
+$("#certList").addEventListener("click", e => {
+  const b = e.target.closest(".cert[data-c]"); if (!b) return;
+  const c = CERTIFICADOS[+b.dataset.c]; if (!c.imagem) return;
+  certFocus = b;
+  $("#certTitle").textContent = c.curso;
+  $("#certInst").textContent = [c.instituicao, c.ano].filter(Boolean).join(", ");
+  $("#certImg").src = c.imagem;
+  $("#certImg").alt = "Certificado do curso de " + c.curso + " emitido para Gabriel Maia Araújo";
+  $("#certTxt").textContent = [c.conteudo, c.horas ? "Carga horária: " + c.horas + ". Curso profissionalizante." : ""].filter(Boolean).join(" ");
+  certDlg.showModal();
+});
+$("#certClose").addEventListener("click", () => certDlg.close());
+certDlg.addEventListener("click", e => { if (e.target === certDlg) certDlg.close(); });
+certDlg.addEventListener("close", () => certFocus && certFocus.focus());
 
 /* ---------- Portfólio ---------- */
 const FILTROS = [
