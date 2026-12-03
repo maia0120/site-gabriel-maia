@@ -878,8 +878,7 @@ const CERTIFICADOS = [
 const CONTATOS = [
   { canal: "Instagram", rotulo: "", link: "" },
   { canal: "TikTok",    rotulo: "", link: "" },
-  { canal: "WhatsApp",  rotulo: "", link: "" },
-  { canal: "E-mail",    rotulo: "", link: "" },
+  { canal: "WhatsApp",  rotulo: "(11) 99382-8372", link: "https://wa.me/5511993828372" },
 ];
 
 const CATEGORIAS = [
@@ -1168,6 +1167,14 @@ const ativos = CONTATOS.filter(c => c.link);
 $("#channels").innerHTML = ativos.length
   ? ativos.map(c => `<a href="${esc(c.link)}" target="_blank" rel="noopener"><b>${esc(c.canal)}</b><span>${esc(c.rotulo || c.link.replace(/^(mailto:|https?:\/\/(www\.)?)/, ""))}</span></a>`).join("")
   : `<div class="ch-empty">Os canais de contato serão publicados em breve.</div>`;
+
+/* WhatsApp: abre a conversa com uma mensagem pronta, incluindo o serviço ou a ideia escolhida no site */
+$("#channels").addEventListener("click", e => {
+  const a = e.target.closest("a[href*='wa.me']"); if (!a) return;
+  const escolha = $("#fromLab b"), base = a.href.split("?")[0];
+  const msg = "Olá, Gabriel! Vim pelo seu site" + (escolha ? " e tenho interesse em: " + escolha.textContent + "." : ".");
+  a.href = base + "?text=" + encodeURIComponent(msg);
+});
 
 /* ---------- Navegação, progresso, revelações ---------- */
 const menuBtn = $("#menuBtn"), links = $("#navLinks");

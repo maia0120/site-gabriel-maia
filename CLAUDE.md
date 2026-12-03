@@ -7,7 +7,7 @@ Uso: apresentação pessoal, portfólio e link da bio (Instagram/TikTok). Hosped
 Tudo o que muda com frequência fica no bloco **CONTEÚDO EDITÁVEL**, no início do `<script>` do `index.html`:
 - `PROJETOS`: portfólio (há um modelo comentado). Campos vazios não aparecem na página.
 - `CERTIFICADOS`: os três cursos do Instituto SIESP (2026, 144 h cada), com imagem e miniatura em `img/`.
-- `CONTATOS`: Instagram, TikTok, WhatsApp e e-mail. **Ainda vazios**: a seção mostra "em breve" até serem preenchidos.
+- `CONTATOS`: WhatsApp preenchido ((11) 99382-8372); Instagram e TikTok ainda vazios (não aparecem). **Sem e-mail**, por decisão do Gabriel. O link do WhatsApp abre com mensagem pronta citando o serviço ou a ideia escolhida no site.
 - `PLANOS` e `SAAS_URL`: dados do SaaS.
 
 ## Regras do briefing (respeitar sempre)
@@ -34,7 +34,7 @@ Dois grupos em lista editorial que abre ao clicar: **Construir no digital** (Sit
 Laboratório de ideias no topo (etapas do processo, inclusive apresentação e Instagram), lista de serviços expansível, abas em Conhecimentos, certificados com visualização ampliada, filtros e detalhes no portfólio, alternância das telas do SaaS, simulador "quanto sobrou?" (ilustrativo), seletor de planos, barra de progresso de leitura e destaque da seção atual no menu.
 
 ## Pendências
-- Links de contato do Gabriel.
+- Links do Instagram e do TikTok do Gabriel.
 - O briefing original chegou cortado na seção de portfólio ("Enquanto não…"): confirmar com ele o comportamento final do portfólio e da seção de contato.
 - Confirmar o nome oficial do curso listado como "Gestão Empresarial".
 - Novos projetos do portfólio, conforme forem concluídos e autorizados.
