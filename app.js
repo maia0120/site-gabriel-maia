@@ -1,25 +1,3 @@
-/* Logo: ajusta "soluções digitais" para ter exatamente a largura de "GMA" */
-(function(){
-  function fit(){
-    document.querySelectorAll('.mark i').forEach(function(b){
-      var g=b.querySelector('.mark-gma'),t=b.querySelector('.mark-sub');
-      if(!g||!t)return;
-      t.style.letterSpacing='0px';
-      var target=g.getBoundingClientRect().width;
-      for(var k=0;k<3;k++){
-        var fs=parseFloat(getComputedStyle(t).fontSize),w=t.getBoundingClientRect().width;
-        if(!w)return;
-        t.style.fontSize=(fs*target/w)+'px';
-      }
-      var n=t.textContent.length,diff=target-t.getBoundingClientRect().width;
-      if(Math.abs(diff)>.2&&n>1)t.style.letterSpacing=(diff/(n-1))+'px';
-    });
-  }
-  fit();
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
-  window.addEventListener('load',fit);
-})();
-
 /* =====================================================================
    CONTEÚDO EDITÁVEL
    Para atualizar o site, edite só este bloco.

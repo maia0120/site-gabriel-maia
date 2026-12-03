@@ -3,6 +3,9 @@
 Site estático sem framework e sem etapa de build: `index.html` (página principal), `gestor.html` (página completa do SaaS), `style.css` e `app.js` (compartilhados pelas duas páginas) + pasta `img/`.
 Uso: apresentação pessoal, portfólio e link da bio (Instagram/TikTok). Hospedagem planejada: GitHub + Vercel (preset "Other", sem build).
 
+## Logo
+A logo do cabeçalho é o arquivo vetorial `img/gma-logo.svg` (GMA + "SOLUÇÕES DIGITAIS" na mesma largura, cor #1A1405), igual à das redes sociais, dentro do quadro amarelo `.mark i`. Não voltar a montar a logo com texto em CSS: no celular (Android) o navegador aumenta fontes muito pequenas e o "SOLUÇÕES DIGITAIS" ficava espremido.
+
 ## Onde editar o conteúdo
 Tudo o que muda com frequência fica no bloco **CONTEÚDO EDITÁVEL**, no início do `app.js`. Cada parte do script só roda se a seção dela existir na página (ex.: laboratório, certificados e portfólio só no `index.html`; telas, simulador e planos só no `gestor.html`).
 - `PROJETOS`: portfólio (há um modelo comentado). Campos vazios não aparecem na página.
