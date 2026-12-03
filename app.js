@@ -1,0 +1,391 @@
+/* Logo: ajusta "soluções digitais" para ter exatamente a largura de "GMA" */
+(function(){
+  function fit(){
+    document.querySelectorAll('.mark i').forEach(function(b){
+      var g=b.querySelector('.mark-gma'),t=b.querySelector('.mark-sub');
+      if(!g||!t)return;
+      t.style.letterSpacing='0px';
+      var target=g.getBoundingClientRect().width;
+      for(var k=0;k<3;k++){
+        var fs=parseFloat(getComputedStyle(t).fontSize),w=t.getBoundingClientRect().width;
+        if(!w)return;
+        t.style.fontSize=(fs*target/w)+'px';
+      }
+      var n=t.textContent.length,diff=target-t.getBoundingClientRect().width;
+      if(Math.abs(diff)>.2&&n>1)t.style.letterSpacing=(diff/(n-1))+'px';
+    });
+  }
+  fit();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+  window.addEventListener('load',fit);
+})();
+
+/* =====================================================================
+   CONTEÚDO EDITÁVEL
+   Para atualizar o site, edite só este bloco.
+   ===================================================================== */
+
+const SAAS_URL = "https://gestor-financeiro-two-flame.vercel.app/";
+
+/* Planos (valores da plataforma). */
+const PLANOS = [
+  { id: "mensal",    nome: "Mensal",    valor: "26,99",  periodo: "por mês, cobrado todo mês", extras: ["Cancele quando quiser"] },
+  { id: "semestral", nome: "Semestral", valor: "134,95", periodo: "pagamento único a cada 6 meses", extras: ["Equivale a R$ 22,49/mês"], economia: "Economize R$ 26,99" },
+  { id: "anual",     nome: "Anual",     valor: "242,91", periodo: "pagamento único a cada 12 meses", extras: ["Equivale a R$ 20,24/mês"], economia: "Economize R$ 80,97" },
+];
+
+/* Formação: preencha instituicao, ano e imagem quando quiser. Campos vazios não aparecem. */
+const CERTIFICADOS = [
+  { curso: "Marketing Digital", instituicao: "Instituto SIESP", ano: "2026", horas: "144 horas",
+    conteudo: "Marketing digital, Facebook Business, PowerPoint 2016, design gráfico, Photoshop CS6 e Canva.",
+    imagem: "img/cert-marketing-digital.webp", miniatura: "img/cert-marketing-digital-thumb.webp" },
+  { curso: "Informática", instituicao: "Instituto SIESP", ano: "2026", horas: "144 horas",
+    conteudo: "Introdução à informática, Windows 11, Word 2016, Excel 2019, PowerPoint 2016 e internet.",
+    imagem: "img/cert-informatica.webp", miniatura: "img/cert-informatica-thumb.webp" },
+  { curso: "Gestão Empresarial", instituicao: "Instituto SIESP", ano: "2026", horas: "144 horas",
+    conteudo: "Liderança eficaz, empreendedorismo, departamento pessoal, funções administrativas, recursos humanos, matemática financeira e assistente contábil.",
+    imagem: "img/cert-gestao-empresarial.webp", miniatura: "img/cert-gestao-empresarial-thumb.webp" },
+];
+
+/* Contatos: preencha o link. Canais com link vazio não aparecem.
+   WhatsApp: "https://wa.me/55DDDNUMERO"   E-mail: "mailto:voce@email.com" */
+const CONTATOS = [
+  { canal: "Instagram", rotulo: "", link: "" },
+  { canal: "TikTok",    rotulo: "", link: "" },
+  { canal: "WhatsApp",  rotulo: "(11) 99382-8372", link: "https://wa.me/5511993828372" },
+];
+
+const CATEGORIAS = [
+  { id: "sites",    nome: "Sites e landing pages" },
+  { id: "sistemas", nome: "Sistemas e SaaS" },
+  { id: "design",   nome: "Design e projetos digitais" },
+];
+
+/* Projetos. Para adicionar, copie este modelo:
+  {
+    nome: "", categoria: "sites",  // sites | sistemas | design
+    tipo: "terceiros",             // proprio | terceiros
+    descricao: "", objetivo: "", problema: "", solucao: "",
+    imagens: ["img/projeto.webp"], ferramentas: ["Claude", "Lovable"], link: "https://..."
+  },
+*/
+const PROJETOS = [
+  {
+    nome: "Gestor para Negócios & Pessoal",
+    categoria: "sistemas",
+    tipo: "proprio",
+    descricao: "Plataforma de gestão financeira para pequenos negócios, autônomos e uso pessoal.",
+    objetivo: "Oferecer controle e acompanhamento financeiro em uma plataforma simples, prática e acessível.",
+    problema: "Pequenos empreendedores controlam as finanças em cadernos, planilhas ou de memória e não conseguem enxergar quanto realmente ganham.",
+    solucao: "Um ambiente único com entradas e saídas, despesas, faturamento e lucro, previsão de caixa, contas fixas e um consultor financeiro com IA.",
+    imagens: ["img/painel.webp", "img/previsao.webp", "img/consultor.webp"],
+    ferramentas: [],
+    link: SAAS_URL,
+    destaque: "#saas"
+  },
+];
+
+/* ===================================================================== */
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ARROW = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg>';
+
+if ($("#year")) $("#year").textContent = new Date().getFullYear();
+$$(".saas-link").forEach(a => a.href = SAAS_URL);
+
+if ($("#ideas")) {
+/* ---------- Laboratório de ideias (hero) ---------- */
+const IDEIAS = [
+  { rotulo: "Site para minha barbearia", final: "um site no ar, pronto para receber clientes",
+    passos: ["Quem é o cliente, quais serviços e preços mostrar, como ele vai entrar em contato.",
+             "Descrevo para a IA as seções, o estilo e o que o site precisa fazer.",
+             "Confiro textos, layout e se cada parte faz sentido para quem vai visitar.",
+             "Abro no celular, clico em tudo, testo os botões de contato.",
+             "Corrijo o que ficou confuso ou travou e refino os detalhes."] },
+  { rotulo: "Landing page de lançamento", final: "uma página focada em apresentar o lançamento",
+    passos: ["O que está sendo lançado, para quem e qual ação a pessoa deve tomar.",
+             "Organizo a mensagem e oriento a IA na estrutura da página.",
+             "Reviso a clareza da mensagem e a ordem das informações.",
+             "Testo em telas diferentes e confiro se o botão principal funciona.",
+             "Ajusto textos e layout até a página ficar direta e clara."] },
+  { rotulo: "Sistema para organizar meu negócio", final: "um sistema simples que resolve um problema real",
+    passos: ["Qual problema do dia a dia o sistema precisa resolver e quem vai usar.",
+             "Divido em partes e conduzo a IA na construção de cada uma.",
+             "Analiso se cada função faz o que deveria fazer.",
+             "Uso o sistema como o usuário usaria, com situações reais.",
+             "Melhoro o que ficou difícil de usar, versão após versão."] },
+  { rotulo: "Apresentação para a diretoria", final: "uma apresentação clara e profissional, pronta para a reunião",
+    passos: ["O que precisa ser aprovado, quem vai assistir e quais informações você já tem.",
+             "Organizo diagnóstico, soluções e benefícios e uso a IA para estruturar o material.",
+             "Reviso textos, números e a ordem dos argumentos.",
+             "Leio como quem vai receber: está claro, objetivo e convincente?",
+             "Ajusto o design e os detalhes até ficar com cara de empresa."] },
+  { rotulo: "Organizar o Instagram do meu negócio", final: "um planejamento simples para manter o perfil profissional",
+    passos: ["Analiso bio, destaques, feed e o que o seu negócio oferece.",
+             "Defino identidade visual, tom de comunicação e tipos de conteúdo, com apoio da IA.",
+             "Confiro se o perfil mostra com clareza os serviços e o caminho até o contato.",
+             "Penso na sua rotina: o plano precisa caber no seu tempo.",
+             "Entrego o guia com calendário, orientações e manual de continuidade."] },
+];
+const ETAPAS = ["Entender", "Orientar a IA", "Analisar", "Testar", "Aprimorar", "Solução"];
+let ideiaAtual = null, passoAtual = 0, labTimer = null, ideiaTexto = "";
+
+function generica(txt){
+  return { rotulo: txt, final: "uma solução digital para “" + txt + "”",
+    passos: ["Entendo o que “" + txt + "” precisa resolver e para quem.",
+             "Organizo a ideia e oriento a IA na construção.",
+             "Analiso o resultado, parte por parte.",
+             "Testo como quem vai usar de verdade.",
+             "Ajusto e refino até funcionar bem."] };
+}
+function renderIdeias(){
+  $("#ideas").innerHTML = IDEIAS.map((d, i) => `<button type="button" data-i="${i}" aria-pressed="${ideiaAtual === IDEIAS[i]}">${esc(d.rotulo)}</button>`).join("");
+}
+function renderTrack(){
+  const d = ideiaAtual;
+  $("#track").innerHTML = ETAPAS.map((e, i) => {
+    const txt = d ? (i < 5 ? d.passos[i] : "Resultado: " + d.final + ".") : "";
+    return `<button type="button" class="step ${i === 5 ? "final" : ""}" data-s="${i}"><span class="dot">${i === 5 ? "✓" : i + 1}</span><span><b>${e}</b><p>${esc(txt)}</p></span></button>`;
+  }).join("");
+  setPasso(passoAtual);
+}
+function setPasso(n){
+  passoAtual = n;
+  $$(".step").forEach((s, i) => { s.classList.toggle("active", i === n); s.classList.toggle("done", i < n); });
+}
+function play(){
+  clearInterval(labTimer);
+  setPasso(0);
+  if (reduce) { setPasso(5); return; }
+  labTimer = setInterval(() => { if (passoAtual >= 5) return clearInterval(labTimer); setPasso(passoAtual + 1); }, 1700);
+}
+function escolher(d){
+  ideiaAtual = d; ideiaTexto = d.rotulo;
+  renderIdeias(); renderTrack(); play();
+  $("#labOut").textContent = "Gostou do caminho? Me conte mais sobre a sua ideia.";
+  $("#fromLab").innerHTML = "Sua ideia: <b>" + esc(ideiaTexto) + "</b>";
+}
+$("#ideas").addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (b) escolher(IDEIAS[+b.dataset.i]); });
+$("#track").addEventListener("click", e => { const b = e.target.closest(".step"); if (b) { clearInterval(labTimer); setPasso(+b.dataset.s); } });
+$("#ownIdea").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = $("#ideaInput").value.trim();
+  if (!v) { $("#ideaInput").focus(); return; }
+  escolher(generica(v));
+});
+ideiaAtual = IDEIAS[0]; renderIdeias(); renderTrack();
+setTimeout(play, reduce ? 0 : 900);
+}
+
+if ($("#kTabs")) {
+/* ---------- Conhecimentos (abas) ---------- */
+const kTabs = $$(".k-tab");
+function selK(tab, focus){
+  kTabs.forEach(t => { const on = t === tab; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
+    const p = document.getElementById(t.getAttribute("aria-controls")); p.hidden = !on; if (on) { p.classList.remove("anim"); void p.offsetWidth; p.classList.add("anim"); } });
+  if (focus) tab.focus();
+}
+kTabs.forEach((t, i) => {
+  t.addEventListener("click", () => selK(t));
+  t.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); selK(kTabs[(i + 1) % kTabs.length], true); }
+    if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); selK(kTabs[(i - 1 + kTabs.length) % kTabs.length], true); }
+  });
+});
+
+/* Certificados */
+const SEAL = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 10.5l3 3 7-7"/></svg>';
+const ZOOM = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14M7 5v4M5 7h4"/></svg>';
+$("#certList").innerHTML = CERTIFICADOS.map((c, i) => {
+  const meta = [c.instituicao, c.ano, c.horas].filter(Boolean).join(", ");
+  const img = c.miniatura || c.imagem;
+  return `<button type="button" class="cert reveal" data-c="${i}" ${c.imagem ? "" : "disabled"} aria-label="Ver certificado de ${esc(c.curso)}">
+    ${img ? `<span class="cert-img"><img src="${esc(img)}" alt="" loading="lazy"><span class="cert-zoom">${ZOOM}Ver certificado</span></span>` : ""}
+    <span class="cert-info"><span class="seal">${SEAL}</span><span><b>${esc(c.curso)}</b>${meta ? `<span class="cert-meta">${esc(meta)}</span>` : ""}${c.conteudo ? `<span class="cert-topics">${esc(c.conteudo)}</span>` : ""}</span></span>
+  </button>`;
+}).join("");
+const certDlg = $("#certDialog"); let certFocus = null;
+$("#certList").addEventListener("click", e => {
+  const b = e.target.closest(".cert[data-c]"); if (!b) return;
+  const c = CERTIFICADOS[+b.dataset.c]; if (!c.imagem) return;
+  certFocus = b;
+  $("#certTitle").textContent = c.curso;
+  $("#certInst").textContent = [c.instituicao, c.ano].filter(Boolean).join(", ");
+  $("#certImg").src = c.imagem;
+  $("#certImg").alt = "Certificado do curso de " + c.curso + " emitido para Gabriel Maia Araújo";
+  $("#certTxt").textContent = [c.conteudo, c.horas ? "Carga horária: " + c.horas + ". Curso profissionalizante." : ""].filter(Boolean).join(" ");
+  certDlg.showModal();
+});
+$("#certClose").addEventListener("click", () => certDlg.close());
+certDlg.addEventListener("click", e => { if (e.target === certDlg) certDlg.close(); });
+certDlg.addEventListener("close", () => certFocus && certFocus.focus());
+}
+
+if ($("#projectList")) {
+/* ---------- Portfólio ---------- */
+const FILTROS = [
+  { id: "todos", nome: "Todos", teste: () => true },
+  ...CATEGORIAS.map(c => ({ id: c.id, nome: c.nome, teste: p => p.categoria === c.id })),
+  { id: "proprio",   nome: "Projetos próprios",        teste: p => p.tipo === "proprio" },
+  { id: "terceiros", nome: "Trabalhos para terceiros", teste: p => p.tipo === "terceiros" },
+];
+let filtroAtual = "todos";
+const nomeCat = id => (CATEGORIAS.find(c => c.id === id) || {}).nome || "";
+const nomeTipo = t => t === "proprio" ? "Projeto próprio" : "Trabalho para terceiros";
+const badges = p => `<span class="badge">${esc(nomeCat(p.categoria))}</span><span class="badge ${p.tipo === "proprio" ? "own" : ""}">${nomeTipo(p.tipo)}</span>`;
+
+function renderFiltros(){
+  $("#filters").innerHTML = FILTROS.map(f => {
+    const n = PROJETOS.filter(f.teste).length;
+    return `<button type="button" data-f="${f.id}" aria-pressed="${f.id === filtroAtual}" ${n ? "" : "disabled"}>${esc(f.nome)}<em>${n}</em></button>`;
+  }).join("");
+}
+function renderProjetos(){
+  const f = FILTROS.find(x => x.id === filtroAtual);
+  let html = PROJETOS.filter(f.teste).map(p => {
+    const idx = PROJETOS.indexOf(p), capa = p.imagens && p.imagens[0];
+    return `<article class="proj">
+      <div class="proj-img">${capa ? `<img src="${esc(capa)}" alt="Tela do projeto ${esc(p.nome)}" loading="lazy">` : ""}</div>
+      <div class="proj-body">
+        <div class="badges">${badges(p)}</div>
+        <h3>${esc(p.nome)}</h3>
+        ${p.descricao ? `<p>${esc(p.descricao)}</p>` : ""}
+        <div class="proj-actions">
+          <button class="btn btn-accent" type="button" data-open="${idx}">Ver detalhes</button>
+          ${p.destaque ? `<a class="btn btn-line" href="${esc(p.destaque)}">Ver apresentação</a>` : (p.link ? `<a class="btn btn-line" href="${esc(p.link)}" target="_blank" rel="noopener">Acessar ${ARROW}</a>` : "")}
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+  if (filtroAtual === "todos") html += `<div class="slot"><div><b>Próximo projeto em andamento</b><p>Sites, landing pages e sistemas entram aqui conforme forem concluídos e liberados para exibição.</p></div><a class="btn btn-line" href="#contato">Quero um projeto</a></div>`;
+  $("#projectList").innerHTML = html || `<p class="empty">Ainda não há projetos nesta categoria.</p>`;
+}
+$("#filters").addEventListener("click", e => {
+  const b = e.target.closest("button[data-f]"); if (!b || b.disabled) return;
+  filtroAtual = b.dataset.f; renderFiltros(); renderProjetos();
+});
+const dlg = $("#projDialog"); let lastFocus = null;
+$("#projectList").addEventListener("click", e => {
+  const b = e.target.closest("[data-open]"); if (!b) return;
+  const p = PROJETOS[+b.dataset.open]; lastFocus = b;
+  $("#dlgMeta").innerHTML = badges(p);
+  $("#dlgTitle").textContent = p.nome;
+  const linhas = [["Descrição", p.descricao], ["Objetivo", p.objetivo], ["Problema", p.problema], ["Solução", p.solucao], ["Ferramentas", (p.ferramentas || []).join(", ")]].filter(([, v]) => v);
+  $("#dlgBody").innerHTML =
+    (p.imagens && p.imagens.length ? `<div class="dlg-gallery">${p.imagens.map(s => `<img src="${esc(s)}" alt="Tela do projeto ${esc(p.nome)}">`).join("")}</div>` : "") +
+    `<dl>${linhas.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` +
+    (p.link ? `<a class="btn btn-accent" href="${esc(p.link)}" target="_blank" rel="noopener">Acessar projeto ${ARROW}</a>` : "");
+  dlg.showModal();
+});
+$("#dlgClose").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener("close", () => lastFocus && lastFocus.focus());
+renderFiltros(); renderProjetos();
+}
+
+if ($("#viewer")) {
+/* ---------- Visualizador de telas ---------- */
+const TELAS = [
+  { nome: "Início", desc: "Saldo, entradas, saídas e contas em uma tela.", img: "img/painel.webp", alt: "Tela inicial com saldo total, entradas e saídas do mês, dívidas pendentes e recebimentos futuros" },
+  { nome: "Previsão de caixa", desc: "O saldo previsto dia a dia, com alerta de aperto.", img: "img/previsao.webp", alt: "Tela de previsão de caixa com saldo previsto e alerta de saldo negativo" },
+  { nome: "Consultor financeiro", desc: "Nota de saúde financeira e plano da semana.", img: "img/consultor.webp", alt: "Tela do consultor financeiro com nota de saúde financeira e plano da semana" },
+];
+let tela = 0, telaTimer = null;
+$("#vTabs").innerHTML = TELAS.map((t, i) => `<button class="v-tab" role="tab" aria-selected="${i === 0}" data-t="${i}"><b>${esc(t.nome)}</b><span>${esc(t.desc)}</span><i class="bar"></i></button>`).join("");
+$("#stage").innerHTML = TELAS.map((t, i) => `<img src="${t.img}" alt="${esc(t.alt)}" class="${i === 0 ? "on" : ""}" ${i ? "" : ""}>`).join("");
+function setTela(i){
+  tela = i;
+  $$(".v-tab").forEach((b, j) => { b.setAttribute("aria-selected", j === i); const bar = b.querySelector(".bar"); bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = ""; });
+  $$("#stage img").forEach((im, j) => im.classList.toggle("on", j === i));
+  $("#screenName").textContent = TELAS[i].nome;
+}
+function autoTela(){ clearInterval(telaTimer); if (!reduce) telaTimer = setInterval(() => setTela((tela + 1) % TELAS.length), 6000); }
+$("#vTabs").addEventListener("click", e => { const b = e.target.closest(".v-tab"); if (b) { setTela(+b.dataset.t); autoTela(); } });
+const viewer = $("#viewer");
+viewer.addEventListener("mouseenter", () => { clearInterval(telaTimer); viewer.classList.add("paused"); });
+viewer.addEventListener("mouseleave", () => { viewer.classList.remove("paused"); autoTela(); });
+new IntersectionObserver(([en]) => { en.isIntersecting ? autoTela() : clearInterval(telaTimer); }, { threshold: .3 }).observe(viewer);
+
+/* ---------- Simulador ---------- */
+const brl = n => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+function sim(){
+  const v = +$("#vendas").value, g = +$("#gastos").value, l = v - g, max = Math.max(v, g);
+  $("#vendasOut").textContent = brl(v); $("#gastosOut").textContent = brl(g);
+  $("#barIn").style.width = (v / max * 100) + "%"; $("#barOut").style.width = (g / max * 100) + "%";
+  $("#lucro").textContent = brl(l);
+  const r = $("#result"); r.classList.toggle("neg", l < 0); r.classList.toggle("pos", l >= 0);
+  const pct = Math.round(l / v * 100);
+  $("#resultMsg").textContent = l < 0
+    ? "As despesas passaram das vendas. É esse tipo de situação que a plataforma ajuda a perceber a tempo."
+    : `Das vendas, sobraram ${pct}%. Saber esse número todo mês é o começo da organização.`;
+}
+$("#vendas").addEventListener("input", sim); $("#gastos").addEventListener("input", sim); sim();
+
+/* ---------- Benefícios ---------- */
+const CHECK = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 10.5l3 3 7-7"/></svg>';
+$("#benefits").innerHTML = ["Mais organização financeira", "Entradas e saídas fáceis de visualizar", "Despesas acompanhadas de perto", "Mais clareza sobre faturamento e lucro", "Apoio no planejamento", "Menos anotações manuais", "Tudo em um único ambiente"]
+  .map(b => `<li class="reveal">${CHECK}${b}</li>`).join("");
+
+/* ---------- Planos ---------- */
+$("#seg").insertAdjacentHTML("beforeend", PLANOS.map((p, i) => `<button type="button" data-p="${i}" aria-pressed="${i === 2}">${p.nome}</button>`).join(""));
+function setPlano(i){
+  const p = PLANOS[i];
+  $$("#seg button").forEach((b, j) => b.setAttribute("aria-pressed", j === i));
+  $("#seg .pill").style.transform = `translateX(${i * 100}%)`;
+  $("#priceVal").textContent = p.valor;
+  $("#pricePer").textContent = p.periodo;
+  $("#priceExtra").innerHTML = (p.economia ? `<span class="save">${p.economia}</span>` : "") + p.extras.map(x => `<span>${x}</span>`).join("");
+  const pv = $("#priceVal"); pv.animate && !reduce && pv.animate([{ transform: "translateY(8px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 320, easing: "cubic-bezier(.2,.7,.2,1)" });
+}
+$("#seg").addEventListener("click", e => { const b = e.target.closest("button[data-p]"); if (b) setPlano(+b.dataset.p); });
+setPlano(2);
+}
+
+/* ---------- Contatos ---------- */
+const ativos = CONTATOS.filter(c => c.link);
+$("#channels").innerHTML = ativos.length
+  ? ativos.map(c => `<a href="${esc(c.link)}" target="_blank" rel="noopener"><b>${esc(c.canal)}</b><span>${esc(c.rotulo || c.link.replace(/^(mailto:|https?:\/\/(www\.)?)/, ""))}</span></a>`).join("")
+  : `<div class="ch-empty">Os canais de contato serão publicados em breve.</div>`;
+
+/* WhatsApp: abre a conversa com uma mensagem pronta, incluindo o serviço ou a ideia escolhida no site */
+$("#channels").addEventListener("click", e => {
+  const a = e.target.closest("a[href*='wa.me']"); if (!a) return;
+  const escolha = $("#fromLab b"), base = a.href.split("?")[0];
+  const msg = "Olá, Gabriel! Vim pelo seu site" + (escolha ? " e tenho interesse em: " + escolha.textContent + "." : ".");
+  a.href = base + "?text=" + encodeURIComponent(msg);
+});
+
+/* ---------- Navegação, progresso, revelações ---------- */
+const menuBtn = $("#menuBtn"), links = $("#navLinks");
+menuBtn.addEventListener("click", () => {
+  const open = links.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", open); menuBtn.textContent = open ? "Fechar" : "Menu";
+});
+links.addEventListener("click", e => { if (e.target.tagName === "A" && links.classList.contains("open")) menuBtn.click(); });
+/* ---------- Serviços: abrir/fechar e levar o serviço escolhido ao contato ---------- */
+$$(".svc-btn").forEach(b => b.addEventListener("click", () => {
+  const item = b.closest(".svc"), abrir = !item.classList.contains("open");
+  item.classList.toggle("open", abrir);
+  b.setAttribute("aria-expanded", abrir);
+}));
+$$("[data-ideia]").forEach(a => a.addEventListener("click", () => {
+  $("#fromLab").innerHTML = "Serviço: <b>" + esc(a.dataset.ideia) + "</b>";
+}));
+
+const prog = $("#progress");
+addEventListener("scroll", () => {
+  const h = document.documentElement.scrollHeight - innerHeight;
+  prog.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+}, { passive: true });
+
+const navMap = new Map($$("#navLinks a").filter(a => a.getAttribute("href").startsWith("#")).map(a => [a.getAttribute("href").slice(1), a]));
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) { navMap.forEach(a => a.classList.remove("is-current")); const a = navMap.get(en.target.id); if (a) a.classList.add("is-current"); }
+}), { rootMargin: "-45% 0px -50% 0px" });
+navMap.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+
+const rv = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); rv.unobserve(en.target); } }), { threshold: .15 });
+$$(".reveal").forEach(el => rv.observe(el));

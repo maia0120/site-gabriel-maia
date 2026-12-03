@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestor para Negócios &amp; Pessoal · Gabriel Maia Araújo</title>
+<meta name="description" content="Gestor para Negócios &amp; Pessoal: plataforma de gestão financeira para pequenos negócios, autônomos e uso pessoal. Telas, funcionalidades, simulador e planos, com 7 dias grátis.">
+<meta name="theme-color" content="#121316">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-gestor">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="mark" href="index.html"><i aria-hidden="true"><span class="mark-gma">GMA</span><span class="mark-sub">soluções digitais</span></i>Gabriel Maia Araújo</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <nav class="nav-links" id="navLinks" aria-label="Seções">
+      <a href="index.html">Início</a>
+      <a href="index.html#servicos">Serviços</a>
+      <a href="index.html#projetos">Projetos</a>
+      <a href="#saas">Gestor</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<!-- ================= SAAS ================= -->
+<section id="saas" class="sec saas">
+  <div class="wrap">
+    <a class="back-link" href="index.html#saas"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg>Voltar ao site</a>
+    <p class="saas-kicker"><i></i>Meu SaaS, projeto próprio desenvolvido por mim</p>
+    <h1 class="saas-name reveal">Gestor para Negócios <span>&amp;</span> Pessoal</h1>
+    <div class="saas-intro">
+      <p class="reveal">Uma plataforma de gestão financeira para pequenos empreendedores, microempresas, autônomos e pessoas físicas organizarem o próprio dinheiro, de forma simples e acessível.</p>
+      <a class="btn btn-accent saas-link" href="#" target="_blank" rel="noopener">Ver a plataforma <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
+    </div>
+
+    <div class="viewer" id="viewer">
+      <div class="v-tabs" role="tablist" aria-label="Telas da plataforma" id="vTabs"></div>
+      <div class="screen">
+        <div class="screen-bar" aria-hidden="true"><i></i><i></i><i></i><span id="screenName">Início</span></div>
+        <div class="screen-stage" id="stage"></div>
+      </div>
+      <p class="viewer-cap">Capturas reais da plataforma, com dados fictícios de demonstração.</p>
+    </div>
+
+    <!-- problema + simulador -->
+    <div class="block">
+      <div class="sim-grid">
+        <div class="reveal">
+          <p class="sim-quote">Muitas vezes, o empreendedor sabe quanto vendeu, mas <mark class="hl">não sabe quanto realmente ganhou.</mark></p>
+          <p class="sim-copy">Caderno, planilha, calculadora, memória. Assim fica difícil acompanhar o que entra e sai, enxergar despesas, lembrar das contas e planejar. Na vida pessoal é igual: o salário chega e some sem ficar claro para onde foi. A plataforma reúne tudo em um só lugar, sem exigir conhecimento de contabilidade.</p>
+        </div>
+        <div class="sim" aria-labelledby="simTitle">
+          <h3 id="simTitle">Faça o teste: quanto sobrou?</h3>
+          <p>Arraste e veja a diferença entre vender e ganhar.</p>
+          <div class="field">
+            <label for="vendas">Vendas no mês <output id="vendasOut" for="vendas"></output></label>
+            <input type="range" id="vendas" min="1000" max="30000" step="250" value="12000">
+          </div>
+          <div class="field">
+            <label for="gastos">Despesas no mês <output id="gastosOut" for="gastos"></output></label>
+            <input type="range" id="gastos" min="500" max="30000" step="250" value="9750">
+          </div>
+          <div class="bars" aria-hidden="true">
+            <div>Entradas <i class="in-b" id="barIn"></i></div>
+            <div>Saídas <i class="out-b" id="barOut"></i></div>
+          </div>
+          <div class="result" id="result" aria-live="polite">
+            <div><small>O que realmente sobrou</small><strong id="lucro"></strong></div>
+            <p id="resultMsg"></p>
+          </div>
+          <p class="sim-note">Simulação ilustrativa feita para este site. Não é uma tela da plataforma.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- público -->
+    <div class="block">
+      <h3 class="block-title reveal">Para quem é</h3>
+      <div class="aud">
+        <article class="aud-card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg></div>
+          <h3>Pequenos negócios e microempresas</h3>
+          <ul><li>Barbearias</li><li>Salões de beleza</li><li>Clínicas de estética</li><li>Oficinas mecânicas</li><li>Restaurantes</li><li>Lojas</li><li>Pequenos comércios</li></ul>
+        </article>
+        <article class="aud-card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 13h18"/></svg></div>
+          <h3>Profissionais autônomos</h3>
+          <ul><li>Prestadores de serviços</li><li>Profissionais independentes</li><li>Empreendedores individuais</li></ul>
+        </article>
+        <article class="aud-card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+          <h3>Uso pessoal</h3>
+          <p>Para quem quer acompanhar salário, despesas e contas, e entender para onde o dinheiro está indo.</p>
+        </article>
+      </div>
+    </div>
+
+    <!-- funcionalidades -->
+    <div class="block">
+      <h3 class="block-title reveal">O que a plataforma faz</h3>
+      <div class="feats">
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg><h3>Entradas e saídas</h3><p>Registre cada movimentação, acompanhe receitas e despesas e mantenha o histórico organizado.</p></div>
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h6"/></svg><h3>Controle de despesas</h3><p>Organize os gastos e veja quanto está sendo usado e em quê.</p></div>
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20v-8M10 20V6M16 20v-6M21 20V3"/></svg><h3>Faturamento e lucro</h3><p>Visualize os números do período e entenda o desempenho do negócio.</p></div>
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l2 5.5L19.5 10 14 12l-2 5.5L10 12 4.5 10 10 8.5z"/></svg><h3>Consultor financeiro com IA</h3><p>Analisa o que foi registrado e aponta observações, como quando as despesas superam as entradas.</p><small>Ferramenta de apoio. Não substitui contador nem orientação financeira profissional.</small></div>
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg><h3>Previsão de caixa</h3><p>Veja o saldo previsto para os próximos dias e se organize antes de o caixa apertar.</p></div>
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><h3>Contas fixas</h3><p>Cadastre compromissos recorrentes e acompanhe as contas fixas do mês.</p></div>
+      </div>
+    </div>
+
+    <!-- dispositivos + benefícios -->
+    <div class="block">
+      <div class="dev-grid">
+        <div>
+          <h3 class="block-title reveal">No computador e no celular</h3>
+          <div class="devices" aria-hidden="true">
+            <svg class="lap" viewBox="0 0 300 190" fill="none" stroke="currentColor" stroke-width="1.6"><rect class="scr" x="34" y="6" width="232" height="150" rx="8"/><path d="M6 168h288l-12 14H18z"/><rect x="48" y="22" width="44" height="118" rx="3" fill="#FFC83D" fill-opacity=".9" stroke="none"/><rect x="104" y="22" width="148" height="36" rx="4" stroke-opacity=".5"/><rect x="104" y="66" width="70" height="30" rx="4" stroke-opacity=".5"/><rect x="182" y="66" width="70" height="30" rx="4" stroke-opacity=".5"/><rect x="104" y="104" width="148" height="36" rx="4" stroke-opacity=".5"/></svg>
+            <svg class="ph" width="92" height="170" viewBox="0 0 92 170" fill="none" stroke="currentColor" stroke-width="1.6"><rect class="scr" x="3" y="3" width="86" height="164" rx="14"/><path d="M36 13h20"/><rect x="14" y="26" width="64" height="34" rx="5" fill="#FFC83D" fill-opacity=".9" stroke="none"/><rect x="14" y="68" width="64" height="22" rx="4" stroke-opacity=".5"/><rect x="14" y="96" width="64" height="22" rx="4" stroke-opacity=".5"/><rect x="14" y="124" width="64" height="22" rx="4" stroke-opacity=".5"/></svg>
+          </div>
+          <p style="margin-top:22px;color:var(--soft);max-width:28em">As finanças ficam no mesmo lugar, seja no computador do escritório ou no celular no fim do dia.</p>
+        </div>
+        <ul class="benefits" id="benefits"></ul>
+      </div>
+    </div>
+
+    <!-- planos -->
+    <div class="block">
+      <div class="pricing">
+        <div>
+          <span class="trial-badge">7 dias de teste grátis</span>
+          <h3>Escolha como quer pagar.</h3>
+          <p class="lede">Experimente antes e escolha o plano depois. As ferramentas são as mesmas em todos os planos; muda o período e o valor.</p>
+        </div>
+        <div>
+          <div class="seg" role="group" aria-label="Plano" id="seg"><span class="pill" aria-hidden="true"></span></div>
+          <div class="price-box" aria-live="polite">
+            <div class="price-row"><small>R$</small><span class="price-val" id="priceVal"></span></div>
+            <p class="price-per" id="pricePer"></p>
+            <div class="price-extra" id="priceExtra"></div>
+            <a class="btn btn-dark saas-link" href="#" target="_blank" rel="noopener">Conhecer o Gestor para Negócios &amp; Pessoal <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTATO ================= -->
+<section id="contato" class="sec">
+  <div class="wrap">
+    <div class="contact reveal">
+      <div>
+        <h2>Ficou com alguma dúvida?</h2>
+        <p class="from-lab" id="fromLab">Assunto: <b>Gestor para Negócios &amp; Pessoal</b></p>
+        <p>Fale comigo sobre o Gestor para Negócios &amp; Pessoal: planos, funcionalidades ou se ele serve para o seu negócio. E se precisar de um site, sistema ou apresentação, também posso ajudar.</p>
+      </div>
+      <div class="channels" id="channels"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Gabriel Maia Araújo</span>
+    <a href="index.html">Voltar ao site</a>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

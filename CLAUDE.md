@@ -1,10 +1,10 @@
 # Site pessoal — Gabriel Maia Araújo
 
-Site estático de uma página (one page): `index.html` + pasta `img/`. Sem framework e sem etapa de build.
+Site estático sem framework e sem etapa de build: `index.html` (página principal), `gestor.html` (página completa do SaaS), `style.css` e `app.js` (compartilhados pelas duas páginas) + pasta `img/`.
 Uso: apresentação pessoal, portfólio e link da bio (Instagram/TikTok). Hospedagem planejada: GitHub + Vercel (preset "Other", sem build).
 
 ## Onde editar o conteúdo
-Tudo o que muda com frequência fica no bloco **CONTEÚDO EDITÁVEL**, no início do `<script>` do `index.html`:
+Tudo o que muda com frequência fica no bloco **CONTEÚDO EDITÁVEL**, no início do `app.js`. Cada parte do script só roda se a seção dela existir na página (ex.: laboratório, certificados e portfólio só no `index.html`; telas, simulador e planos só no `gestor.html`).
 - `PROJETOS`: portfólio (há um modelo comentado). Campos vazios não aparecem na página.
 - `CERTIFICADOS`: os três cursos do Instituto SIESP (2026, 144 h cada), com imagem e miniatura em `img/`.
 - `CONTATOS`: WhatsApp preenchido ((11) 99382-8372); Instagram e TikTok ainda vazios (não aparecem). **Sem e-mail**, por decisão do Gabriel. O link do WhatsApp abre com mensagem pronta citando o serviço ou a ideia escolhida no site.
@@ -19,6 +19,7 @@ Tudo o que muda com frequência fica no bloco **CONTEÚDO EDITÁVEL**, no iníci
 - Sem fotografia pessoal.
 
 ## SaaS em destaque
+Na página inicial, a seção `#saas` é só um resumo (descrição curta, 7 dias grátis, preço a partir de, uma captura) com botão para `gestor.html`, para não tirar o foco de quem quer contratar um serviço. Toda a explicação (telas, simulador, público, funcionalidades, planos) fica em `gestor.html`.
 Gestor para Negócios & Pessoal: https://gestor-financeiro-two-flame.vercel.app/
 - Planos (conforme a plataforma): Mensal R$ 26,99; Semestral R$ 134,95 (R$ 22,49/mês); Anual R$ 242,91 (R$ 20,24/mês); 7 dias grátis.
 - O briefing original dizia R$ 214,91 no anual; o site usa o valor da plataforma.
