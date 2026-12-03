@@ -308,7 +308,7 @@ function renderProjetos(){
       </div>
     </article>`;
   }).join("");
-  if (filtroAtual === "todos") html += `<div class="slot"><div><b>Próximo projeto em andamento</b><p>Sites, landing pages e sistemas entram aqui conforme forem concluídos e liberados para exibição.</p></div><a class="btn btn-line" href="#contato">Quero um projeto</a></div>`;
+  if (filtroAtual === "todos") html += `<div class="slot"><div><b>Próximo projeto pode ser o&nbsp;seu</b><p>Tem um negócio que precisa aparecer melhor na internet ou uma ideia que ainda está no papel? Me conte o que você imagina e eu cuido de tudo: do primeiro rascunho ao site, landing page ou sistema funcionando no ar.</p></div><a class="btn btn-line" href="#contato">Quero um projeto</a></div>`;
   $("#projectList").innerHTML = html || `<p class="empty">Ainda não há projetos nesta categoria.</p>`;
 }
 $("#filters").addEventListener("click", e => {
