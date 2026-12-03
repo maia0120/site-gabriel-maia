@@ -469,3 +469,4 @@ footer a:hover{color:var(--accent)}
 @media (max-width:640px){.ig-strip{grid-template-columns:auto minmax(0,1fr)}.ig-strip .btn{grid-column:1/-1;justify-content:center}}
 .ig-foot{display:inline-flex;align-items:center;gap:8px}
 .ig-foot svg{width:16px;height:16px}
+.ig-end{margin-top:clamp(56px,7vw,90px)}
