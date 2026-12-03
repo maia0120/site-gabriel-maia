@@ -83,6 +83,54 @@ const PROJETOS = [
     link: SAAS_URL,
     destaque: "#saas"
   },
+  {
+    nome: "Ely Fashion Hair",
+    categoria: "sites",
+    tipo: "terceiros",
+    descricao: "Landing page do Ely Fashion Hair, salão de beleza em Carapicuíba (SP).",
+    objetivo: "Incentivar as clientes a avaliar o salão no Google e facilitar o agendamento pelo WhatsApp.",
+    problema: "",
+    solucao: "Página com selo de aberto ou fechado em tempo real, galeria de trabalhos com filtro e ampliação, abas de serviços, horários e botões diretos para avaliação no Google e WhatsApp.",
+    imagens: ["img/proj-ely-1.webp", "img/proj-ely-2.webp"],
+    ferramentas: [],
+    link: "https://ely-fashion-hair-site.vercel.app/"
+  },
+  {
+    nome: "Adequar Ambientes Planejados",
+    categoria: "sites",
+    tipo: "terceiros",
+    descricao: "Site institucional da Adequar, de móveis planejados sob medida em Carapicuíba (SP).",
+    objetivo: "Apresentar os ambientes e trabalhos da empresa e levar o visitante a pedir um orçamento.",
+    problema: "",
+    solucao: "Seções de ambientes, galeria, depoimentos e redes sociais, com formulário de orçamento que abre o WhatsApp com a mensagem pronta.",
+    imagens: ["img/proj-adequar-1.webp", "img/proj-adequar-2.webp"],
+    ferramentas: [],
+    link: "https://adequar-planejados.vercel.app/"
+  },
+  {
+    nome: "Big Lar Marcenaria & Marmoraria",
+    categoria: "sites",
+    tipo: "terceiros",
+    descricao: "Site one-page da Big Lar, marcenaria e marmoraria em Carapicuíba (SP).",
+    objetivo: "Mostrar os projetos de marcenaria e marmoraria e facilitar o pedido de orçamento.",
+    problema: "",
+    solucao: "Galeria de projetos com ampliação, ambientes, avaliações de clientes, indicador de aberto ou fechado e formulário que envia o pedido pelo WhatsApp.",
+    imagens: ["img/proj-biglar-1.webp", "img/proj-biglar-2.webp"],
+    ferramentas: [],
+    link: "https://big-lar-site.vercel.app/"
+  },
+  {
+    nome: "Studio Val Fashion",
+    categoria: "sites",
+    tipo: "terceiros",
+    descricao: "Landing page do Studio Val Fashion, cabeleireira em Carapicuíba (SP), com espaço para a Débora Nails.",
+    objetivo: "Apresentar os resultados do salão e facilitar o agendamento com hora marcada.",
+    problema: "",
+    solucao: "Galeria de resultados, serviços, área de unhas, avaliações, horários com indicador de aberto agora e contato direto pelo WhatsApp.",
+    imagens: ["img/proj-valfashion-1.webp", "img/proj-valfashion-2.webp"],
+    ferramentas: [],
+    link: "https://studio-val-fashion.vercel.app/"
+  },
 ];
 
 /* ===================================================================== */
