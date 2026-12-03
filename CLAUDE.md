@@ -6,7 +6,7 @@ Uso: apresentação pessoal, portfólio e link da bio (Instagram/TikTok). Hosped
 ## Onde editar o conteúdo
 Tudo o que muda com frequência fica no bloco **CONTEÚDO EDITÁVEL**, no início do `app.js`. Cada parte do script só roda se a seção dela existir na página (ex.: laboratório, certificados e portfólio só no `index.html`; telas, simulador e planos só no `gestor.html`).
 - `PROJETOS`: portfólio (há um modelo comentado). Campos vazios não aparecem na página.
-  Já inclui, além do Gestor, quatro sites para clientes liberados pelo Gabriel: Ely Fashion Hair, Adequar Ambientes Planejados, Big Lar e Studio Val Fashion (capturas em `img/proj-*.webp`). Ferramentas e "problema" ficaram vazios porque não foram informados. Cada um desses sites tem no rodapé o crédito "Site desenvolvido por Gabriel Maia" com link para https://site-gabriel-maia.vercel.app/.
+  Já inclui, além do Gestor, quatro sites para clientes liberados pelo Gabriel: Ely Fashion Hair, Adequar Ambientes Planejados, Big Lar e Studio Val Fashion (capturas em `img/proj-*.webp`). Ferramentas e "problema" ficaram vazios porque não foram informados. Cada um desses sites tem no rodapé um bloco "Site desenvolvido por:" com o botão amarelo pulsante "GMA Soluções Digitais", que leva a https://site-gabriel-maia.vercel.app/.
 - `CERTIFICADOS`: os três cursos do Instituto SIESP (2026, 144 h cada), com imagem e miniatura em `img/`.
 - `CONTATOS`: WhatsApp preenchido ((11) 99382-8372); Instagram e TikTok ainda vazios (não aparecem). **Sem e-mail**, por decisão do Gabriel. O link do WhatsApp abre com mensagem pronta citando o serviço ou a ideia escolhida no site.
 - `PLANOS` e `SAAS_URL`: dados do SaaS.
