@@ -61,7 +61,10 @@ const CATEGORIAS = [
   { id: "design",   nome: "Design e projetos digitais" },
 ];
 
-/* Projetos. Para adicionar, copie este modelo:
+/* Quantos projetos aparecem de cada vez no portfólio. Os demais ficam no botão "Ver mais projetos". */
+const PROJETOS_POR_VEZ = 3;
+
+/* Projetos (os primeiros da lista aparecem primeiro). Para adicionar, copie este modelo:
   {
     nome: "", categoria: "sites",  // sites | sistemas | design
     tipo: "terceiros",             // proprio | terceiros
@@ -280,7 +283,7 @@ const FILTROS = [
   { id: "proprio",   nome: "Projetos próprios",        teste: p => p.tipo === "proprio" },
   { id: "terceiros", nome: "Trabalhos para terceiros", teste: p => p.tipo === "terceiros" },
 ];
-let filtroAtual = "todos";
+let filtroAtual = "todos", mostrando = PROJETOS_POR_VEZ;
 const nomeCat = id => (CATEGORIAS.find(c => c.id === id) || {}).nome || "";
 const nomeTipo = t => t === "proprio" ? "Projeto próprio" : "Trabalho para terceiros";
 const badges = p => `<span class="badge">${esc(nomeCat(p.categoria))}</span><span class="badge ${p.tipo === "proprio" ? "own" : ""}">${nomeTipo(p.tipo)}</span>`;
@@ -293,9 +296,10 @@ function renderFiltros(){
 }
 function renderProjetos(){
   const f = FILTROS.find(x => x.id === filtroAtual);
-  let html = PROJETOS.filter(f.teste).map(p => {
+  const lista = PROJETOS.filter(f.teste), total = lista.length;
+  let html = lista.slice(0, mostrando).map((p, i) => {
     const idx = PROJETOS.indexOf(p), capa = p.imagens && p.imagens[0];
-    return `<article class="proj">
+    return `<article class="proj${i >= mostrando - PROJETOS_POR_VEZ && mostrando > PROJETOS_POR_VEZ ? " proj-new" : ""}">
       <div class="proj-img">${capa ? `<img src="${esc(capa)}" alt="Tela do projeto ${esc(p.nome)}" loading="lazy">` : ""}</div>
       <div class="proj-body">
         <div class="badges">${badges(p)}</div>
@@ -308,12 +312,30 @@ function renderProjetos(){
       </div>
     </article>`;
   }).join("");
+  if (total > PROJETOS_POR_VEZ) {
+    const resta = total - Math.min(mostrando, total);
+    html += `<div class="proj-more"><span>Mostrando ${Math.min(mostrando, total)} de ${total} projetos</span>` +
+      (resta ? `<button class="btn btn-line" type="button" data-more>Ver mais projetos <em>+${Math.min(resta, PROJETOS_POR_VEZ)}</em></button>`
+             : `<button class="btn btn-line" type="button" data-less>Mostrar menos</button>`) + `</div>`;
+  }
   if (filtroAtual === "todos") html += `<div class="slot"><div><b>Próximo projeto pode ser o&nbsp;seu</b><p>Tem um negócio que precisa aparecer melhor na internet ou uma ideia que ainda está no papel? Me conte o que você imagina e eu cuido de tudo: do primeiro rascunho ao site, landing page ou sistema funcionando no ar.</p></div><a class="btn btn-line" href="#contato">Quero um projeto</a></div>`;
   $("#projectList").innerHTML = html || `<p class="empty">Ainda não há projetos nesta categoria.</p>`;
 }
 $("#filters").addEventListener("click", e => {
   const b = e.target.closest("button[data-f]"); if (!b || b.disabled) return;
-  filtroAtual = b.dataset.f; renderFiltros(); renderProjetos();
+  filtroAtual = b.dataset.f; mostrando = PROJETOS_POR_VEZ; renderFiltros(); renderProjetos();
+});
+$("#projectList").addEventListener("click", e => {
+  if (e.target.closest("[data-more]")) {
+    const primeiroNovo = mostrando;
+    mostrando += PROJETOS_POR_VEZ; renderProjetos();
+    const novo = $$("#projectList .proj")[primeiroNovo];
+    if (novo) novo.querySelector("[data-open]").focus({ preventScroll: true });
+  } else if (e.target.closest("[data-less]")) {
+    mostrando = PROJETOS_POR_VEZ; renderProjetos();
+    $("#projetos").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+    $("#filters [aria-pressed='true']").focus({ preventScroll: true });
+  }
 });
 const dlg = $("#projDialog"); let lastFocus = null;
 $("#projectList").addEventListener("click", e => {

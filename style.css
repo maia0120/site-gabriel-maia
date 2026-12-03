@@ -265,6 +265,13 @@ section{scroll-margin-top:66px}
 .proj p{color:var(--soft);font-size:17px}
 .proj-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .proj-actions .btn{padding:13px 18px;font-size:14.5px}
+.proj-more{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;padding:6px 4px}
+.proj-more span{color:var(--muted);font-size:15px}
+.proj-more .btn{padding:13px 20px;font-size:14.5px}
+.proj-more .btn em{font-style:normal;font-size:12px;margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--accent);color:var(--accent-ink)}
+.proj-new{animation:projIn .5s var(--ease) both}
+@keyframes projIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.proj-new{animation:none}}
 .slot{border:1.5px dashed var(--line-2);border-radius:22px;padding:clamp(28px,4vw,44px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
 .slot b{display:block;font-size:22px;font-weight:650;letter-spacing:-.02em}
 .slot p{color:var(--muted);margin-top:4px;max-width:34em}

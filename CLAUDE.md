@@ -33,7 +33,7 @@ Dois grupos em lista editorial que abre ao clicar: **Construir no digital** (Sit
 - Sem promessas de seguidores, vendas ou faturamento.
 
 ## Recursos interativos já implementados
-Laboratório de ideias no topo (etapas do processo, inclusive apresentação e Instagram), lista de serviços expansível, abas em Conhecimentos, certificados com visualização ampliada, filtros e detalhes no portfólio, alternância das telas do SaaS, simulador "quanto sobrou?" (ilustrativo), seletor de planos, barra de progresso de leitura e destaque da seção atual no menu.
+Laboratório de ideias no topo (etapas do processo, inclusive apresentação e Instagram), lista de serviços expansível, abas em Conhecimentos, certificados com visualização ampliada, filtros, detalhes e "Ver mais projetos" no portfólio (mostra `PROJETOS_POR_VEZ` por vez, hoje 3; a ordem da lista `PROJETOS` é a ordem de exibição), alternância das telas do SaaS, simulador "quanto sobrou?" (ilustrativo), seletor de planos, barra de progresso de leitura e destaque da seção atual no menu.
 
 ## Pendências
 - Links do Instagram e do TikTok do Gabriel.
