@@ -157,6 +157,55 @@ section{scroll-margin-top:66px}
 @media (max-width:900px){.about{grid-template-columns:1fr}.pillars{grid-template-columns:1fr 1fr}}
 @media (max-width:480px){.pillars{grid-template-columns:1fr}}
 
+/* ---------- serviços ---------- */
+.svc-wrap{display:grid;gap:clamp(48px,6vw,72px)}
+.svc-group-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line-2)}
+.svc-group-head h3{font-size:13px;font-weight:650;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.svc-group-head p{font-size:15px;color:var(--muted);text-align:right}
+.svc{border-bottom:1px solid var(--line)}
+.svc-btn{width:100%;display:grid;grid-template-columns:56px minmax(0,1fr) 40px;gap:clamp(12px,2vw,28px);align-items:center;padding:clamp(20px,2.4vw,28px) 0;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.svc-num{font-family:var(--serif);font-size:20px;color:var(--muted);transition:color .3s}
+.svc-title{display:block;font-weight:700;font-size:clamp(24px,2.9vw,40px);line-height:1.05;letter-spacing:-.03em;font-variation-settings:"opsz" 72;transition:color .3s}
+.svc-lead{display:block;margin-top:8px;font-size:16.5px;color:var(--muted);max-width:40em}
+.svc-plus{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;transition:transform .4s var(--ease),background .3s,border-color .3s,color .3s}
+.svc-plus svg{width:14px;height:14px}
+.svc-btn:hover .svc-num,.svc.open .svc-num{color:var(--accent)}
+.svc-btn:hover .svc-plus{border-color:var(--text)}
+.svc.open .svc-plus{transform:rotate(45deg);background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.svc-btn:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
+.svc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.svc.open .svc-body{grid-template-rows:1fr}
+.svc-body>div{overflow:hidden}
+.svc-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);padding:0 0 clamp(26px,3vw,36px) calc(56px + clamp(12px,2vw,28px))}
+.svc-inner h4{font-size:12.5px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.svc-inner p{color:var(--soft);font-size:16.5px}
+.svc-inner ul{list-style:none;display:grid;gap:8px}
+.svc-inner li{position:relative;padding-left:22px;color:var(--soft);font-size:16px}
+.svc-inner li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:1.5px;background:var(--accent)}
+.svc-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-top:20px;border-top:1px dashed var(--line-2)}
+.svc-foot .note{font-size:14.5px;color:var(--muted);max-width:36em}
+.svc-foot .btn{padding:13px 18px;font-size:14.5px}
+.svc-steps{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:st;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.svc-steps li{padding:16px 16px 18px;border-right:1px solid var(--line);font-size:14.5px;color:var(--muted)}
+.svc-steps li:last-child{border-right:0}
+.svc-steps li::before{display:none}
+.svc-steps b{display:block;color:var(--text);font-size:15.5px;font-weight:600;margin-bottom:3px}
+.svc-steps b::before{counter-increment:st;content:counter(st,decimal-leading-zero) " ";color:var(--accent);font-family:var(--serif);font-weight:400;margin-right:4px}
+.svc-quote{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--gut);align-items:center;background:var(--paper);color:var(--paper-ink);border-radius:20px;padding:clamp(26px,3.4vw,44px)}
+.svc-quote p{font-family:var(--serif);font-size:clamp(22px,2.4vw,32px);line-height:1.2;letter-spacing:-.01em}
+.svc-quote p em{font-style:italic;color:#8A6100}
+.svc-quote small{display:block;margin-top:10px;font-family:var(--sans);font-size:15px;color:#55565C;letter-spacing:0}
+@media (max-width:760px){
+  .svc-btn{grid-template-columns:34px minmax(0,1fr) 36px}
+  .svc-plus{width:36px;height:36px}
+  .svc-inner{grid-template-columns:1fr;padding-left:0}
+  .svc-steps{grid-template-columns:1fr 1fr}
+  .svc-steps li:nth-child(2){border-right:0}
+  .svc-steps li:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .svc-group-head{flex-direction:column;gap:4px}.svc-group-head p{text-align:left}
+  .svc-quote{grid-template-columns:1fr}
+}
+
 /* ---------- conhecimentos (paper band) ---------- */
 .paper{background:var(--paper);color:var(--paper-ink)}
 .paper .sec-intro{color:#4A4C52}
@@ -405,6 +454,7 @@ footer a:hover{color:var(--accent)}
     <nav class="nav-links" id="navLinks" aria-label="Seções">
       <a href="#inicio">Início</a>
       <a href="#sobre">Sobre mim</a>
+      <a href="#servicos">Serviços</a>
       <a href="#conhecimentos">Conhecimentos</a>
       <a href="#projetos">Projetos</a>
       <a href="#saas">Meu SaaS</a>
@@ -475,6 +525,73 @@ footer a:hover{color:var(--accent)}
       <div class="pillar reveal"><b>Dedicação</b><span>Testo, reviso e ajusto até funcionar.</span></div>
       <div class="pillar reveal"><b>Aprendizado</b><span>Ferramentas novas todo mês, estudo constante.</span></div>
       <div class="pillar reveal"><b>Inovação</b><span>IA aplicada a problemas do dia a dia.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVIÇOS ================= -->
+<section id="servicos" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title reveal">Serviços</h2>
+      <p class="sec-intro reveal">Do site no ar ao material que você leva para uma reunião. Toque em um serviço para ver para quem ele é e o que você recebe.</p>
+    </div>
+
+    <div class="svc-wrap">
+    <div class="svc-group reveal">
+      <div class="svc-group-head"><h3>Construir no digital</h3><p>Sites, páginas e sistemas feitos com IA</p></div>
+      <div class="svc">
+        <button class="svc-btn" type="button" aria-expanded="false" aria-controls="svc-sites"><span class="svc-num">01</span><span><span class="svc-title">Sites</span><span class="svc-lead">Uma presença profissional na internet, para o seu negócio ser encontrado e lembrado.</span></span><span class="svc-plus" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 1v12M1 7h12"/></svg></span></button>
+        <div class="svc-body" id="svc-sites" role="region"><div><div class="svc-inner">
+          <div><h4>Para quem é</h4><p>Negócios locais, profissionais autônomos e marcas que precisam de um endereço próprio na internet, e não só de um perfil em rede social.</p></div>
+          <div><h4>O que você recebe</h4><ul><li>Site com a sua identidade, pensado para celular e computador</li><li>Serviços, informações e localização organizados com clareza</li><li>Botões de contato, como WhatsApp e redes sociais</li><li>Publicação no ar, com ajustes depois da entrega</li></ul></div>
+          <div class="svc-foot"><p class="note">Cada site é construído com ferramentas de IA, com a organização, a revisão e os testes feitos por mim.</p><a class="btn btn-accent" href="#contato" data-ideia="Um site para o meu negócio">Quero um site</a></div>
+        </div></div></div>
+      </div>
+      <div class="svc">
+        <button class="svc-btn" type="button" aria-expanded="false" aria-controls="svc-landing"><span class="svc-num">02</span><span><span class="svc-title">Landing pages</span><span class="svc-lead">Uma página focada em uma única ação: apresentar, convencer e levar ao contato.</span></span><span class="svc-plus" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 1v12M1 7h12"/></svg></span></button>
+        <div class="svc-body" id="svc-landing" role="region"><div><div class="svc-inner">
+          <div><h4>Para quem é</h4><p>Quem vai lançar um produto, divulgar um serviço ou um evento e precisa de uma página direta para enviar nos anúncios, na bio ou no WhatsApp.</p></div>
+          <div><h4>O que você recebe</h4><ul><li>Mensagem organizada do problema à solução</li><li>Estrutura pensada para levar a pessoa a uma ação principal</li><li>Página leve, testada em telas diferentes</li><li>Ajustes de texto e layout até ficar clara</li></ul></div>
+          <div class="svc-foot"><p class="note">O foco é clareza e boa apresentação. Não prometo números de vendas: eles dependem de muitos fatores além da página.</p><a class="btn btn-accent" href="#contato" data-ideia="Uma landing page">Quero uma landing page</a></div>
+        </div></div></div>
+      </div>
+      <div class="svc">
+        <button class="svc-btn" type="button" aria-expanded="false" aria-controls="svc-sistemas"><span class="svc-num">03</span><span><span class="svc-title">Sistemas com IA</span><span class="svc-lead">Ferramentas sob medida para organizar uma rotina ou resolver um problema do dia a dia.</span></span><span class="svc-plus" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 1v12M1 7h12"/></svg></span></button>
+        <div class="svc-body" id="svc-sistemas" role="region"><div><div class="svc-inner">
+          <div><h4>Para quem é</h4><p>Negócios e pessoas que hoje controlam tudo no caderno, em planilhas soltas ou na memória, e querem algo mais simples e organizado.</p></div>
+          <div><h4>O que você recebe</h4><ul><li>Levantamento do problema e de quem vai usar</li><li>Sistema construído em partes, testado com situações reais</li><li>Melhorias versão após versão</li><li>Um exemplo real: o <a href="#saas" style="color:var(--text)">Gestor para Negócios &amp; Pessoal</a></li></ul></div>
+          <div class="svc-foot"><p class="note">Não sou programador tradicional: construo conduzindo ferramentas de IA, e as decisões e a revisão são sempre minhas.</p><a class="btn btn-accent" href="#contato" data-ideia="Um sistema para o meu negócio">Quero um sistema</a></div>
+        </div></div></div>
+      </div>
+    </div>
+
+    <div class="svc-group reveal">
+      <div class="svc-group-head"><h3>Apresentar e planejar</h3><p>Materiais estratégicos com design profissional</p></div>
+      <div class="svc">
+        <button class="svc-btn" type="button" aria-expanded="false" aria-controls="svc-apresentacoes"><span class="svc-num">04</span><span><span class="svc-title">Apresentações e propostas</span><span class="svc-lead">Transformo ideias, diagnósticos e planos de ação em um material claro e com cara de empresa.</span></span><span class="svc-plus" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 1v12M1 7h12"/></svg></span></button>
+        <div class="svc-body" id="svc-apresentacoes" role="region"><div><div class="svc-inner">
+          <div><h4>Para quem é</h4><p>Quem precisa apresentar um projeto, uma melhoria ou uma proposta para a chefia, a diretoria ou um cliente, e quer passar credibilidade logo na primeira página.</p></div>
+          <div><h4>O que você recebe</h4><ul><li>Conteúdo organizado em diagnóstico, soluções e benefícios</li><li>Textos revisados, objetivos e sem enrolação</li><li>Design alinhado à identidade da empresa</li><li>Arquivo em PDF, pronto para apresentar ou imprimir</li></ul></div>
+          <ol class="svc-steps"><li><b>Conversa</b>Entendo o objetivo, o público e o que você já tem.</li><li><b>Análise</b>Levanto os pontos de melhoria a partir de fotos, perfil e informações.</li><li><b>Criação</b>Organizo o conteúdo e monto o material com design próprio.</li><li><b>Entrega</b>Você recebe o PDF final, pronto para apresentar ou seguir.</li></ol>
+          <div class="svc-foot"><p class="note">Você traz a ideia e as informações. Eu cuido da estrutura, da escrita e do visual.</p><a class="btn btn-accent" href="#contato" data-ideia="Uma apresentação ou proposta">Quero uma apresentação</a></div>
+        </div></div></div>
+      </div>
+      <div class="svc">
+        <button class="svc-btn" type="button" aria-expanded="false" aria-controls="svc-instagram"><span class="svc-num">05</span><span><span class="svc-title">Planejamento de Instagram</span><span class="svc-lead">Um guia para o perfil do seu negócio ficar organizado, profissional e fácil de manter.</span></span><span class="svc-plus" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 1v12M1 7h12"/></svg></span></button>
+        <div class="svc-body" id="svc-instagram" role="region"><div><div class="svc-inner">
+          <div><h4>Para quem é</h4><p>Negócios locais, como salões, lojas e prestadores de serviço, que querem um Instagram mais profissional sem depender de agência e sem uma rotina pesada de postagens.</p></div>
+          <div><h4>O que você recebe</h4><ul><li>Diagnóstico do perfil atual: bio, destaques e feed</li><li>Identidade visual, tom de comunicação e posicionamento</li><li>Orientações de fotografia e banco de ideias de conteúdo</li><li>Calendário simples e manual para você manter tudo sozinho</li></ul></div>
+          <ol class="svc-steps"><li><b>Conversa</b>Entendo o objetivo, o público e o que você já tem.</li><li><b>Análise</b>Levanto os pontos de melhoria a partir de fotos, perfil e informações.</li><li><b>Criação</b>Organizo o conteúdo e monto o material com design próprio.</li><li><b>Entrega</b>Você recebe o PDF final, pronto para apresentar ou seguir.</li></ol>
+          <div class="svc-foot"><p class="note">Não faço gestão de tráfego nem prometo seguidores ou faturamento: o foco é organização, clareza e imagem profissional.</p><a class="btn btn-accent" href="#contato" data-ideia="Planejamento do meu Instagram">Quero organizar meu Instagram</a></div>
+        </div></div></div>
+      </div>
+    </div>
+
+    <div class="svc-quote reveal">
+      <p>Às vezes o que falta não é a ideia, <em>é uma forma profissional de mostrá-la.</em><small>Sem promessas de números mágicos: o foco é clareza, organização e boa apresentação.</small></p>
+      <a class="btn btn-dark" href="#contato" data-ideia="Ainda não sei qual serviço">Não sei qual escolher</a>
+    </div>
     </div>
   </div>
 </section>
@@ -673,7 +790,7 @@ footer a:hover{color:var(--accent)}
       <div>
         <h2>Vamos tirar sua ideia do papel?</h2>
         <p class="from-lab" id="fromLab"></p>
-        <p>Converse comigo sobre sites, landing pages ou sistemas. Também respondo dúvidas sobre o Gestor para Negócios &amp; Pessoal.</p>
+        <p>Converse comigo sobre sites, landing pages, sistemas, apresentações ou o planejamento do seu Instagram. Também respondo dúvidas sobre o Gestor para Negócios &amp; Pessoal.</p>
       </div>
       <div class="channels" id="channels"></div>
     </div>
@@ -826,6 +943,18 @@ const IDEIAS = [
              "Analiso se cada função faz o que deveria fazer.",
              "Uso o sistema como o usuário usaria, com situações reais.",
              "Melhoro o que ficou difícil de usar, versão após versão."] },
+  { rotulo: "Apresentação para a diretoria", final: "uma apresentação clara e profissional, pronta para a reunião",
+    passos: ["O que precisa ser aprovado, quem vai assistir e quais informações você já tem.",
+             "Organizo diagnóstico, soluções e benefícios e uso a IA para estruturar o material.",
+             "Reviso textos, números e a ordem dos argumentos.",
+             "Leio como quem vai receber: está claro, objetivo e convincente?",
+             "Ajusto o design e os detalhes até ficar com cara de empresa."] },
+  { rotulo: "Organizar o Instagram do meu negócio", final: "um planejamento simples para manter o perfil profissional",
+    passos: ["Analiso bio, destaques, feed e o que o seu negócio oferece.",
+             "Defino identidade visual, tom de comunicação e tipos de conteúdo, com apoio da IA.",
+             "Confiro se o perfil mostra com clareza os serviços e o caminho até o contato.",
+             "Penso na sua rotina: o plano precisa caber no seu tempo.",
+             "Entrego o guia com calendário, orientações e manual de continuidade."] },
 ];
 const ETAPAS = ["Entender", "Orientar a IA", "Analisar", "Testar", "Aprimorar", "Solução"];
 let ideiaAtual = null, passoAtual = 0, labTimer = null, ideiaTexto = "";
@@ -1047,6 +1176,16 @@ menuBtn.addEventListener("click", () => {
   menuBtn.setAttribute("aria-expanded", open); menuBtn.textContent = open ? "Fechar" : "Menu";
 });
 links.addEventListener("click", e => { if (e.target.tagName === "A" && links.classList.contains("open")) menuBtn.click(); });
+/* ---------- Serviços: abrir/fechar e levar o serviço escolhido ao contato ---------- */
+$$(".svc-btn").forEach(b => b.addEventListener("click", () => {
+  const item = b.closest(".svc"), abrir = !item.classList.contains("open");
+  item.classList.toggle("open", abrir);
+  b.setAttribute("aria-expanded", abrir);
+}));
+$$("[data-ideia]").forEach(a => a.addEventListener("click", () => {
+  $("#fromLab").innerHTML = "Serviço: <b>" + esc(a.dataset.ideia) + "</b>";
+}));
+
 const prog = $("#progress");
 addEventListener("scroll", () => {
   const h = document.documentElement.scrollHeight - innerHeight;

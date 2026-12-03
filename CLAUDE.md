@@ -25,8 +25,13 @@ Gestor para Negócios & Pessoal: https://gestor-financeiro-two-flame.vercel.app/
 - As capturas em `img/painel.webp`, `img/previsao.webp` e `img/consultor.webp` são reais, com dados fictícios de demonstração.
 - O consultor com IA é ferramenta de apoio: não apresentá-lo como contador ou consultor profissional.
 
+## Serviços (seção `#servicos`, depois de "Sobre mim")
+Dois grupos em lista editorial que abre ao clicar: **Construir no digital** (Sites, Landing pages, Sistemas com IA) e **Apresentar e planejar** (Apresentações e propostas, Planejamento de Instagram). Os botões "Quero…" levam ao contato e mostram o serviço escolhido.
+- Os serviços de apresentações e Instagram vêm de trabalhos reais feitos para clientes, mas **sem autorização para exibir**: não citar nomes de clientes, empresas ou mostrar os materiais até o Gabriel liberar.
+- Sem promessas de seguidores, vendas ou faturamento.
+
 ## Recursos interativos já implementados
-Laboratório de ideias no topo (etapas do processo), abas em Conhecimentos, certificados com visualização ampliada, filtros e detalhes no portfólio, alternância das telas do SaaS, simulador "quanto sobrou?" (ilustrativo), seletor de planos, barra de progresso de leitura e destaque da seção atual no menu.
+Laboratório de ideias no topo (etapas do processo, inclusive apresentação e Instagram), lista de serviços expansível, abas em Conhecimentos, certificados com visualização ampliada, filtros e detalhes no portfólio, alternância das telas do SaaS, simulador "quanto sobrou?" (ilustrativo), seletor de planos, barra de progresso de leitura e destaque da seção atual no menu.
 
 ## Pendências
 - Links de contato do Gabriel.
