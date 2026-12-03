@@ -57,7 +57,9 @@ button{font:inherit;color:inherit}
 .nav{position:sticky;top:0;z-index:50;background:rgba(18,19,22,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
 .mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:650;font-size:16px;letter-spacing:-.01em}
-.mark i{width:30px;height:30px;border-radius:8px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;letter-spacing:-.02em}
+.mark i{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;height:46px;padding:0 9px;border-radius:9px;background:var(--accent);color:var(--accent-ink);font-style:normal;line-height:1}
+.mark-gma{display:block;font-weight:800;font-size:22px;letter-spacing:-.01em;line-height:.9}
+.mark-sub{display:block;font-weight:600;font-size:5.6px;line-height:1;margin-top:4px;white-space:nowrap}
 .nav-links{display:flex;gap:4px}
 .nav-links a{font-size:14.5px;color:var(--soft);text-decoration:none;padding:8px 13px;border-radius:999px;transition:background .2s,color .2s}
 .nav-links a:hover{color:var(--text);background:var(--ink-3)}
@@ -398,7 +400,7 @@ footer a:hover{color:var(--accent)}
 
 <header class="nav">
   <div class="wrap">
-    <a class="mark" href="#inicio"><i>GM</i>Gabriel Maia Araújo</a>
+    <a class="mark" href="#inicio"><i aria-hidden="true"><span class="mark-gma">GMA</span><span class="mark-sub">soluções digitais</span></i>Gabriel Maia Araújo</a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
     <nav class="nav-links" id="navLinks" aria-label="Seções">
       <a href="#inicio">Início</a>
@@ -703,6 +705,29 @@ footer a:hover{color:var(--accent)}
   <div class="dlg-body"><img id="certImg" alt=""><p id="certTxt"></p></div>
 </dialog>
 
+<script>
+/* Logo: ajusta "soluções digitais" para ter exatamente a largura de "GMA" */
+(function(){
+  function fit(){
+    document.querySelectorAll('.mark i').forEach(function(b){
+      var g=b.querySelector('.mark-gma'),t=b.querySelector('.mark-sub');
+      if(!g||!t)return;
+      t.style.letterSpacing='0px';
+      var target=g.getBoundingClientRect().width;
+      for(var k=0;k<3;k++){
+        var fs=parseFloat(getComputedStyle(t).fontSize),w=t.getBoundingClientRect().width;
+        if(!w)return;
+        t.style.fontSize=(fs*target/w)+'px';
+      }
+      var n=t.textContent.length,diff=target-t.getBoundingClientRect().width;
+      if(Math.abs(diff)>.2&&n>1)t.style.letterSpacing=(diff/(n-1))+'px';
+    });
+  }
+  fit();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+  window.addEventListener('load',fit);
+})();
+</script>
 <script>
 /* =====================================================================
    CONTEÚDO EDITÁVEL
