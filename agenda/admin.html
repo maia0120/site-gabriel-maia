@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel da agenda · GMA Soluções Digitais</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#121316">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="agenda.css">
+</head>
+<body>
+
+<header class="nav ag-top">
+  <div class="wrap">
+    <a class="mark" href="../index.html"><i aria-hidden="true"><img src="../img/gma-logo.svg" alt="" width="54" height="28"></i>Gabriel Maia Araújo</a>
+    <a class="back" href="index.html">Ver a agenda</a>
+  </div>
+</header>
+
+<main class="ag">
+  <p class="ag-kick">Painel · só para o Gabriel</p>
+  <h1>Agenda de <em>reuniões.</em></h1>
+
+  <div id="off" class="ag-box" hidden><b>A agenda ainda não está ligada ao sistema.</b><br>Coloque a URL do App da Web em <code>agenda/config.js</code>.</div>
+
+  <form id="f-login" class="ag-step" novalidate hidden>
+    <div class="q">
+      <label class="lbl" for="senha">Senha do painel</label>
+      <input class="field" id="senha" type="password" autocomplete="current-password">
+    </div>
+    <p style="margin-top:16px"><button class="btn btn-accent" type="submit" id="entrar">Entrar</button></p>
+    <div class="msg" id="l-msg" role="alert"></div>
+  </form>
+
+  <div id="painel" hidden>
+    <div class="adm-bar">
+      <label><input type="checkbox" id="ver-tudo"> Mostrar canceladas e antigas</label>
+      <span><button type="button" class="btn btn-line" id="atualizar">Atualizar</button> <button type="button" class="btn btn-line" id="sair">Sair</button></span>
+    </div>
+    <p class="adm-stats" id="stats"></p>
+    <div class="msg" id="p-msg" role="alert"></div>
+
+    <p class="adm-h">Reuniões</p>
+    <div id="lista"></div>
+
+    <p class="adm-h">Bloquear dia ou horário</p>
+    <p class="ag-step-s">Use para folgas, compromissos ou feriados. Deixe início e fim vazios para bloquear o dia inteiro.</p>
+    <form id="f-bloq" class="adm-form" novalidate>
+      <div class="q"><label class="lbl" for="b-data">Data</label><input class="field" id="b-data" type="date"></div>
+      <div class="q"><label class="lbl" for="b-ini">Início</label><input class="field" id="b-ini" type="time"></div>
+      <div class="q"><label class="lbl" for="b-fim">Fim</label><input class="field" id="b-fim" type="time"></div>
+      <div class="q full"><label class="lbl" for="b-mot">Motivo <span class="hint" style="display:inline">(só você vê)</span></label><input class="field" id="b-mot" maxlength="120"></div>
+      <p class="full" style="margin-top:16px"><button class="btn btn-accent" type="submit" id="b-ok">Bloquear</button></p>
+    </form>
+    <div class="msg" id="b-msg" role="alert"></div>
+    <div id="bloqueios"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Gabriel Maia Araújo · GMA Soluções Digitais</span>
+    <a href="../index.html">Voltar ao site</a>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="agenda.js"></script>
+<script>
+(function(){
+  var A = window.Agenda, esc = A.esc, KEY = "gma-agenda-admin";
+  var $ = function(id){ return document.getElementById(id); };
+  $("year").textContent = new Date().getFullYear();
+  if (!A.url) { $("off").hidden = false; return; }
+
+  var senha = "";
+  try { senha = sessionStorage.getItem(KEY) || ""; } catch(e){}
+  var dados = null;
+
+  function msg(el, tipo, texto){ el.className = "msg " + tipo; el.textContent = texto || ""; }
+  function fmtWhats(w){ var d = String(w).replace(/^55/, ""); return d.length === 11 ? "(" + d.slice(0,2) + ") " + d.slice(2,7) + "-" + d.slice(7) : d.length === 10 ? "(" + d.slice(0,2) + ") " + d.slice(2,6) + "-" + d.slice(6) : w; }
+
+  function sair(texto){
+    senha = ""; try { sessionStorage.removeItem(KEY); } catch(e){}
+    $("painel").hidden = true; $("f-login").hidden = false; $("senha").value = "";
+    msg($("l-msg"), texto ? "erro" : "", texto || "");
+  }
+
+  function carregar(){
+    msg($("p-msg"), "", "");
+    $("lista").innerHTML = '<p class="carregando">Carregando…</p>';
+    return A.chamar("admin_listar", { senha: senha }).then(function(r){
+      if (!r.ok) {
+        if (/senha/i.test(r.erro || "")) return sair(r.erro);
+        $("lista").innerHTML = ""; return msg($("p-msg"), "erro", r.erro);
+      }
+      dados = r;
+      $("f-login").hidden = true; $("painel").hidden = false;
+      desenhar();
+    });
+  }
+
+  function desenhar(){
+    var tudo = $("ver-tudo").checked;
+    var lista = dados.agendamentos.filter(function(a){ return tudo || (a.status === "confirmado" && !a.passou); });
+    var prox = dados.agendamentos.filter(function(a){ return a.status === "confirmado" && !a.passou; }).length;
+    var c = dados.config;
+    $("stats").innerHTML = '<span><b>' + prox + '</b> ' + (prox === 1 ? "reunião marcada" : "reuniões marcadas") + '</span>' +
+      '<span>' + esc(c.dias.join(", ")) + ' · ' + esc(c.inicio) + ' às ' + esc(c.fim) + ' · ' + c.duracao + ' min · até ' + c.maxPorDia + ' por dia</span>' +
+      '<span>Meet: ' + (dados.meetConfigurado ? '<b>configurado</b>' : '<b style="color:var(--danger)">falta configurar (MEET_LINK)</b>') + '</span>';
+    if (!lista.length) $("lista").innerHTML = '<p class="ag-empty">' + (tudo ? "Nenhuma reunião registrada ainda." : "Nenhuma reunião marcada daqui para frente.") + '</p>';
+    else {
+      var h = "", dia = "";
+      lista.forEach(function(a){
+        if (a.data !== dia) { dia = a.data; h += '<p class="adm-dia">' + esc(A.dataLonga(a.data)) + ' · ' + A.dataCurta(a.data) + '</p>'; }
+        var off = a.status !== "confirmado" || a.passou;
+        var etiqueta = a.status !== "confirmado" ? " · cancelada" + (a.cancelado_por ? " por " + (a.cancelado_por === "admin" ? "você" : "cliente") : "") : (a.passou ? " · já passou" : "");
+        h += '<div class="adm-item' + (off ? " off" : "") + '">' +
+          '<span class="h">' + esc(a.hora) + '</span>' +
+          '<div><p class="n">' + esc(a.nome) + esc(etiqueta) + '</p>' +
+          '<p class="d"><a href="https://wa.me/' + esc(a.whatsapp) + '" target="_blank" rel="noopener">' + esc(fmtWhats(a.whatsapp)) + '</a> · código ' + esc(a.codigo) + (a.remarcacoes ? ' · remarcada ' + a.remarcacoes + 'x' : '') + '</p>' +
+          (a.assunto ? '<p class="d">' + esc(a.assunto) + '</p>' : '') + '</div>' +
+          (a.status === "confirmado" && !a.passou ? '<button type="button" class="btn btn-line btn-perigo" data-cancelar="' + esc(a.codigo) + '">Cancelar</button>' : '<span></span>') +
+        '</div>';
+      });
+      $("lista").innerHTML = h;
+    }
+    var bl = dados.bloqueios;
+    $("bloqueios").innerHTML = !bl.length ? '<p class="ag-empty">Nenhum bloqueio.</p>' : bl.map(function(b){
+      return '<div class="adm-item"><span class="h" style="font-size:15px">' + A.dataCurta(b.data) + '</span><div><p class="n">' + esc(A.dataLonga(b.data)) + '</p><p class="d">' +
+        (b.hora_inicio ? esc(b.hora_inicio) + ' às ' + esc(b.hora_fim) : 'Dia inteiro') + (b.motivo ? ' · ' + esc(b.motivo) : '') + '</p></div>' +
+        '<button type="button" class="btn btn-line" data-desbloquear="' + b.linha + '" data-data="' + esc(b.data) + '">Remover</button></div>';
+    }).join("");
+  }
+
+  $("f-login").addEventListener("submit", function(e){
+    e.preventDefault();
+    senha = $("senha").value;
+    if (!senha) return msg($("l-msg"), "erro", "Digite a senha.");
+    $("entrar").disabled = true; $("entrar").textContent = "Entrando…";
+    carregar().then(function(){
+      $("entrar").disabled = false; $("entrar").textContent = "Entrar";
+      if (!$("painel").hidden) try { sessionStorage.setItem(KEY, senha); } catch(e){}
+    });
+  });
+  $("ver-tudo").onchange = function(){ if (dados) desenhar(); };
+  $("atualizar").onclick = carregar;
+  $("sair").onclick = function(){ sair(); };
+
+  document.addEventListener("click", function(e){
+    var b = e.target.closest("[data-cancelar]");
+    if (b) {
+      var a = dados.agendamentos.filter(function(x){ return x.codigo === b.dataset.cancelar; })[0];
+      if (!confirm("Cancelar a reunião de " + a.nome + " (" + A.dataCurta(a.data) + " às " + a.hora + ")?\n\nO cliente não é avisado automaticamente: avise pelo WhatsApp.")) return;
+      b.disabled = true;
+      A.chamar("admin_cancelar", { senha: senha, codigo: a.codigo }).then(function(r){
+        if (!r.ok) { b.disabled = false; return msg($("p-msg"), "erro", r.erro); }
+        carregar().then(function(){ msg($("p-msg"), "ok", "Reunião cancelada. Lembre de avisar " + a.nome + " pelo WhatsApp."); });
+      });
+      return;
+    }
+    var d = e.target.closest("[data-desbloquear]");
+    if (d) {
+      d.disabled = true;
+      A.chamar("admin_desbloquear", { senha: senha, linha: +d.dataset.desbloquear, data: d.dataset.data }).then(function(r){
+        if (!r.ok) { d.disabled = false; return msg($("b-msg"), "erro", r.erro); }
+        carregar().then(function(){ msg($("b-msg"), "ok", "Bloqueio removido."); });
+      });
+    }
+  });
+
+  $("f-bloq").addEventListener("submit", function(e){
+    e.preventDefault();
+    if (!$("b-data").value) return msg($("b-msg"), "erro", "Escolha a data.");
+    var b = $("b-ok"); b.disabled = true;
+    A.chamar("admin_bloquear", { senha: senha, data: $("b-data").value, hora_inicio: $("b-ini").value, hora_fim: $("b-fim").value, motivo: $("b-mot").value }).then(function(r){
+      b.disabled = false;
+      if (!r.ok) return msg($("b-msg"), "erro", r.erro);
+      $("f-bloq").reset();
+      carregar().then(function(){ msg($("b-msg"), "ok", "Bloqueio salvo. Esses horários não aparecem mais para os clientes."); });
+    });
+  });
+
+  if (senha) carregar(); else $("f-login").hidden = false;
+})();
+</script>
+</body>
+</html>

@@ -47,3 +47,13 @@ Laboratório de ideias no topo (etapas do processo, inclusive apresentação e I
 - O briefing original chegou cortado na seção de portfólio ("Enquanto não…"): confirmar com ele o comportamento final do portfólio e da seção de contato.
 - Confirmar o nome oficial do curso listado como "Gestão Empresarial".
 - Novos projetos do portfólio, conforme forem concluídos e autorizados.
+
+## Agenda de reuniões (`agenda/`, endereço /agenda)
+- Página pública `agenda/index.html`: o cliente escolhe dia e horário, informa nome, WhatsApp e assunto e recebe um **código de 6 caracteres** (sem I, O, 0 e 1). Com o código ("Já tenho um código" ou `/agenda/?codigo=XXXXXX`) ele vê, remarca ou cancela. Painel do Gabriel em `agenda/admin.html` (noindex): lista reuniões, cancela, bloqueia/desbloqueia dias ou faixas de horário.
+- `agenda/agenda.js` e `agenda/agenda.css` são compartilhados pelas duas páginas (classes com prefixo `ag-` quando o nome já existe no `style.css`, ex.: `.step` e `.empty`).
+- **A URL do App da Web do Apps Script fica em `agenda/config.js`** (`apiUrl`). Vazia = a página mostra aviso e botão do WhatsApp.
+- Back-end: `agenda-backend/Code.gs` (Google Apps Script ligado a uma planilha com as abas Agendamentos, Config e Bloqueios, criadas pela função `configurarPlanilha()`). A pasta está no `.vercelignore` e não é publicada. O front chama com `POST` e `Content-Type: text/plain` (evita a checagem de CORS que o Apps Script não aceita).
+- **Senha do painel e link do Meet não ficam no repositório**: estão nas Propriedades do script do Apps Script (`ADMIN_SENHA`, `MEET_LINK`; opcional `EMAIL_AVISO`). Avisos por e-mail ao Gabriel a cada marcação, remarcação ou cancelamento do cliente.
+- Regras (valores na aba Config da planilha, padrão entre parênteses): dias e horários de atendimento (seg–sex, 09:00–18:00, pausa 12:00–13:00), duração (30 min) + intervalo (15 min), antecedência mínima para marcar (24 h), remarcar/cancelar só até X horas antes (24 h), dias à frente (30), máximo por dia (4), máximo de remarcações (2), **1 reunião por semana (seg–dom) por WhatsApp**. Horário de Brasília fixo (UTC−3).
+- Os valores padrão da aba Config são sugestões: confirmar com o Gabriel os horários reais dele.
+- Ao mudar o Code.gs, o Gabriel precisa colar o arquivo no Apps Script e criar uma **nova versão** da implantação (Implantar > Gerenciar implantações > editar > Nova versão); a URL continua a mesma.

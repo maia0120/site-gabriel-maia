@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agende uma conversa · GMA Soluções Digitais</title>
+<meta name="description" content="Escolha um dia e horário para uma conversa online com o Gabriel Maia Araújo sobre o seu projeto.">
+<meta name="theme-color" content="#121316">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="agenda.css">
+</head>
+<body>
+
+<header class="nav ag-top">
+  <div class="wrap">
+    <a class="mark" href="../index.html"><i aria-hidden="true"><img src="../img/gma-logo.svg" alt="" width="54" height="28"></i>Gabriel Maia Araújo</a>
+    <a class="back" href="../index.html">Ver o site</a>
+  </div>
+</header>
+
+<main class="ag">
+  <p class="ag-kick">Agenda · conversa online</p>
+  <h1>Agende uma <em>conversa.</em></h1>
+  <p class="ag-lead">Escolha o dia e o horário para conversarmos por vídeo sobre o seu projeto. Sem compromisso: é para eu entender o que você precisa.</p>
+  <p class="ag-meta"><span>Google Meet</span><span id="dur">Duração curta</span><span>Horário de Brasília</span></p>
+
+  <div id="off" class="ag-box" hidden>
+    <b>A agenda online está em configuração.</b><br>Enquanto isso, combine o melhor horário comigo pelo WhatsApp.
+    <br><a class="btn btn-accent" id="off-whats" href="#">Combinar pelo WhatsApp</a>
+  </div>
+
+  <div id="app" hidden>
+    <p class="ag-note" id="lembrete" hidden></p>
+
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tab-marcar" aria-controls="p-marcar" aria-selected="true">Marcar reunião</button>
+      <button type="button" role="tab" id="tab-codigo" aria-controls="p-codigo" aria-selected="false">Já tenho um código</button>
+    </div>
+
+    <!-- MARCAR -->
+    <section class="panel" id="p-marcar" role="tabpanel" aria-labelledby="tab-marcar">
+      <form id="f-marcar" novalidate>
+        <div class="ag-step">
+          <p class="ag-step-t"><i>01</i>Escolha o dia</p>
+          <div id="m-seletor"></div>
+        </div>
+
+        <div class="ag-step">
+          <p class="ag-step-t"><i>03</i>Seus dados</p>
+          <p class="ag-step-s">Uso só para confirmar a reunião com você.</p>
+          <div class="grid2">
+            <div class="q">
+              <label class="lbl" for="nome">Seu nome <span class="req">*</span></label>
+              <input class="field" id="nome" name="nome" autocomplete="name" maxlength="80">
+            </div>
+            <div class="q">
+              <label class="lbl" for="whatsapp">WhatsApp com DDD <span class="req">*</span></label>
+              <input class="field" id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 91234-5678" maxlength="20">
+            </div>
+          </div>
+          <div class="q">
+            <label class="lbl" for="assunto">Sobre o que você quer conversar?<span class="hint">Opcional. Ex.: site para o meu salão, apresentação para a diretoria.</span></label>
+            <textarea class="field" id="assunto" name="assunto" maxlength="500"></textarea>
+          </div>
+          <div class="isca" aria-hidden="true"><label for="site">Não preencha</label><input id="site" name="site" tabindex="-1" autocomplete="off"></div>
+        </div>
+
+        <div class="resumo">
+          <p id="m-resumo">Escolha um dia e um horário.</p>
+          <button class="btn btn-accent" type="submit" id="m-enviar" disabled>Confirmar reunião</button>
+        </div>
+        <div class="msg" id="m-msg" role="alert"></div>
+      </form>
+      <div id="m-ok"></div>
+    </section>
+
+    <!-- CÓDIGO -->
+    <section class="panel" id="p-codigo" role="tabpanel" aria-labelledby="tab-codigo" hidden>
+      <form id="f-codigo" class="ag-step" novalidate>
+        <p class="ag-step-t">Ver, remarcar ou cancelar</p>
+        <p class="ag-step-s">Digite o código de 6 letras e números que apareceu quando você marcou.</p>
+        <div class="resumo" style="margin-top:14px">
+          <input class="field" id="codigo" name="codigo" placeholder="Ex.: K7M3PQ" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" style="margin:0;flex:1 1 180px;text-transform:uppercase;letter-spacing:.12em">
+          <button class="btn btn-accent" type="submit">Ver reunião</button>
+        </div>
+        <div class="msg" id="c-msg" role="alert"></div>
+      </form>
+      <div id="c-area"></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Gabriel Maia Araújo · GMA Soluções Digitais</span>
+    <a href="../index.html">Voltar ao site</a>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="agenda.js"></script>
+<script>
+(function(){
+  var A = window.Agenda, esc = A.esc;
+  var KEY = "gma-agenda";
+  var $ = function(id){ return document.getElementById(id); };
+  $("year").textContent = new Date().getFullYear();
+
+  if (!A.url) {
+    $("off").hidden = false;
+    $("off-whats").href = A.linkWhats("Olá, Gabriel! Vim pelo seu site e gostaria de agendar uma conversa.");
+    return;
+  }
+  $("app").hidden = false;
+
+  /* ---------- Seletor de dia e horário (usado para marcar e remarcar) ---------- */
+  function Seletor(el, aoMudar){
+    this.el = el; this.aoMudar = aoMudar; this.dias = []; this.data = ""; this.hora = "";
+  }
+  Seletor.prototype.carregar = function(codigo){
+    var s = this;
+    s.data = ""; s.hora = ""; s.aoMudar(false);
+    s.el.innerHTML = '<p class="carregando">Buscando horários livres…</p>';
+    return A.chamar("horarios", codigo ? { codigo: codigo } : {}).then(function(r){
+      if (!r.ok) { s.el.innerHTML = '<div class="msg erro">' + esc(r.erro) + ' <button type="button" class="btn btn-line" style="margin-top:10px" data-recarregar>Tentar de novo</button></div>';
+        s.el.querySelector("[data-recarregar]").onclick = function(){ s.carregar(codigo); };
+        return r; }
+      if (r.duracao) $("dur").textContent = r.duracao + " minutos";
+      s.dias = r.dias || [];
+      s.desenhar();
+      return r;
+    });
+  };
+  Seletor.prototype.desenhar = function(){
+    var s = this;
+    if (!s.dias.length) {
+      s.el.innerHTML = '<p class="ag-empty">No momento não há horários livres na agenda. <a href="' + A.linkWhats("Olá, Gabriel! Tentei agendar pelo site, mas não encontrei horário livre. Podemos combinar?") + '" style="color:var(--accent)">Combine pelo WhatsApp</a>.</p>';
+      return;
+    }
+    var html = '<div class="days" role="group" aria-label="Dias disponíveis">';
+    s.dias.forEach(function(d){
+      html += '<button type="button" class="day" data-d="' + d.data + '" aria-pressed="' + (d.data === s.data) + '" aria-label="' + esc(A.dataLonga(d.data)) + '"><small>' + A.diaSemanaCurto(d.data) + '</small><b>' + A.dia(d.data) + '</b><small>' + A.mesCurto(d.data) + '</small></button>';
+    });
+    html += '</div><div class="ag-step"><p class="ag-step-t"><i>02</i>Escolha o horário</p>';
+    var dia = s.dias.filter(function(d){ return d.data === s.data; })[0];
+    if (!dia) html += '<p class="ag-empty">Toque em um dia acima para ver os horários.</p>';
+    else {
+      html += '<p class="ag-step-s">' + esc(A.dataLonga(dia.data)) + '</p><div class="hours" role="group" aria-label="Horários disponíveis">';
+      dia.horas.forEach(function(h){ html += '<button type="button" class="hour" data-h="' + h + '" aria-pressed="' + (h === s.hora) + '">' + h + '</button>'; });
+      html += '</div>';
+    }
+    html += '</div>';
+    s.el.innerHTML = html;
+    s.el.querySelectorAll(".day").forEach(function(b){ b.onclick = function(){ s.data = b.dataset.d; s.hora = ""; s.desenhar(); s.aoMudar(true); }; });
+    s.el.querySelectorAll(".hour").forEach(function(b){ b.onclick = function(){ s.hora = b.dataset.h; s.desenhar(); s.aoMudar(true); }; });
+    var ativo = s.el.querySelector('.day[aria-pressed="true"]');
+    if (ativo) ativo.parentNode.scrollLeft = ativo.offsetLeft - ativo.parentNode.offsetLeft - 12;
+  };
+
+  function msg(el, tipo, texto){ el.className = "msg " + tipo; el.innerHTML = texto ? esc(texto) : ""; }
+
+  /* ---------- Guardar o código neste aparelho ---------- */
+  function guardar(ag){ try { localStorage.setItem(KEY, JSON.stringify({ codigo: ag.codigo, data: ag.data, hora: ag.hora })); } catch(e){} mostrarLembrete(); }
+  function esquecer(codigo){ try { var g = JSON.parse(localStorage.getItem(KEY) || "null"); if (g && g.codigo === codigo) localStorage.removeItem(KEY); } catch(e){} mostrarLembrete(); }
+  function mostrarLembrete(){
+    var g = null, el = $("lembrete");
+    try { g = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){}
+    var hoje = new Date(Date.now() - 3 * 3600000).toISOString().slice(0, 10);
+    if (!g || !g.codigo || !g.data || g.data < hoje) { el.hidden = true; return; }
+    el.innerHTML = 'Você tem uma reunião marcada neste aparelho: <b>' + esc(A.dataLonga(g.data)) + ' às ' + esc(g.hora) + '</b> (código <b>' + esc(g.codigo) + '</b>). <button type="button" id="ver-minha">Ver minha reunião</button>';
+    el.hidden = false;
+    $("ver-minha").onclick = function(){ abrirAba("codigo"); $("codigo").value = g.codigo; consultar(g.codigo); };
+  }
+
+  /* ---------- Abas ---------- */
+  function abrirAba(qual){
+    ["marcar","codigo"].forEach(function(n){
+      $("tab-" + n).setAttribute("aria-selected", n === qual);
+      $("p-" + n).hidden = n !== qual;
+    });
+  }
+  $("tab-marcar").onclick = function(){ abrirAba("marcar"); };
+  $("tab-codigo").onclick = function(){ abrirAba("codigo"); $("codigo").focus(); };
+
+  /* ---------- Cartão de confirmação ---------- */
+  function cartaoOk(ag, meet, titulo){
+    var texto = "Olá, Gabriel! Agendei uma conversa pelo seu site para " + A.dataLonga(ag.data) + " às " + ag.hora + ". Meu código é " + ag.codigo + ".";
+    return '<div class="ok-card" tabindex="-1">' +
+      '<p class="k">' + esc(titulo) + '</p>' +
+      '<h2>Te vejo lá, ' + esc(String(ag.nome || "").split(" ")[0]) + '!</h2>' +
+      '<p class="quando">' + esc(A.dataLonga(ag.data)) + ' às ' + esc(ag.hora) + ' · ' + (ag.duracao || 30) + ' min</p>' +
+      '<div class="codigo"><span>Seu código</span><strong>' + esc(ag.codigo) + '</strong><button type="button" data-copiar="' + esc(ag.codigo) + '">Copiar</button></div>' +
+      '<div class="acoes">' +
+        (meet ? '<a class="btn btn-dark" href="' + esc(meet) + '" target="_blank" rel="noopener">Link da reunião (Meet)</a>' : '') +
+        '<a class="btn btn-line btn-out" href="' + esc(A.linkCalendario(ag, meet)) + '" target="_blank" rel="noopener">Salvar na minha agenda</a>' +
+        '<a class="btn btn-line btn-out" href="' + esc(A.linkWhats(texto)) + '" target="_blank" rel="noopener">Avisar no WhatsApp</a>' +
+      '</div>' +
+      '<small>' + (meet ? 'Entre pelo link do Meet no horário marcado. ' : 'O link da reunião chega pelo WhatsApp. ') + 'Guarde o código: com ele você remarca ou cancela até ' + (ag.prazoAlteracao != null ? ag.prazoAlteracao : 24) + ' horas antes, na aba "Já tenho um código".</small>' +
+    '</div>';
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target.closest("[data-copiar]"); if (!b) return;
+    var c = b.dataset.copiar;
+    function feito(){ b.textContent = "Copiado!"; setTimeout(function(){ b.textContent = "Copiar"; }, 1800); }
+    if (navigator.clipboard) navigator.clipboard.writeText(c).then(feito, feito); else feito();
+  });
+
+  /* ---------- Marcar ---------- */
+  var form = $("f-marcar"), enviar = $("m-enviar");
+  var sel = new Seletor($("m-seletor"), function(porUsuario){
+    enviar.disabled = !(sel.data && sel.hora);
+    $("m-resumo").innerHTML = sel.data && sel.hora ? 'Reunião em <b>' + esc(A.dataLonga(sel.data)) + ' às ' + sel.hora + '</b>' : (sel.data ? 'Agora escolha um horário.' : 'Escolha um dia e um horário.');
+    if (porUsuario) msg($("m-msg"), "erro", "");
+  });
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var nome = $("nome").value.trim(), whats = $("whatsapp").value.replace(/\D/g, "");
+    if (!sel.data || !sel.hora) return msg($("m-msg"), "erro", "Escolha um dia e um horário.");
+    if (nome.length < 2) { $("nome").focus(); return msg($("m-msg"), "erro", "Preencha o seu nome."); }
+    if (whats.length < 10 || whats.length > 13) { $("whatsapp").focus(); return msg($("m-msg"), "erro", "Confira o seu WhatsApp, com DDD."); }
+    enviar.disabled = true; enviar.textContent = "Confirmando…";
+    A.chamar("marcar", { data: sel.data, hora: sel.hora, nome: nome, whatsapp: $("whatsapp").value, assunto: $("assunto").value, site: $("site").value }).then(function(r){
+      enviar.textContent = "Confirmar reunião";
+      if (!r.ok) {
+        enviar.disabled = false;
+        msg($("m-msg"), "erro", r.erro);
+        if (/ocupado|cheia|disponível|antecedência/.test(r.erro || "")) sel.carregar();
+        return;
+      }
+      guardar(r.agendamento);
+      form.hidden = true;
+      $("m-ok").innerHTML = cartaoOk(r.agendamento, r.meet, "Reunião confirmada") + '<p style="margin-top:18px"><button type="button" class="btn btn-line" id="m-outra">Marcar outro horário</button></p>';
+      $("m-ok").querySelector(".ok-card").focus();
+      $("m-ok").scrollIntoView({ behavior: "smooth", block: "start" });
+      $("m-outra").onclick = function(){ $("m-ok").innerHTML = ""; form.hidden = false; sel.carregar(); };
+    });
+  });
+
+  /* ---------- Consultar / remarcar / cancelar ---------- */
+  var area = $("c-area"), atual = null;
+  function consultar(codigo){
+    msg($("c-msg"), "erro", "");
+    area.innerHTML = '<p class="carregando">Procurando a sua reunião…</p>';
+    return A.chamar("consultar", { codigo: codigo }).then(function(r){
+      if (!r.ok) { area.innerHTML = ""; msg($("c-msg"), "erro", r.erro); return; }
+      atual = r; mostrarReuniao();
+    });
+  }
+  function mostrarReuniao(aviso){
+    var ag = atual.agendamento, cancel = ag.status !== "confirmado";
+    var h = '<div class="reuniao">' +
+      '<span class="st ' + (cancel ? "cancelado" : "confirmado") + '">' + (cancel ? "Cancelada" : "Confirmada") + '</span>' +
+      '<h3>' + esc(A.dataLonga(ag.data)) + ' às ' + esc(ag.hora) + '</h3>' +
+      '<p>' + esc(ag.nome) + ' · código ' + esc(ag.codigo) + ' · ' + ag.duracao + ' min</p>';
+    if (aviso) h += '<div class="msg ok">' + esc(aviso) + '</div>';
+    if (!cancel) {
+      h += '<div class="acoes">' + (atual.meet ? '<a class="btn btn-accent" href="' + esc(atual.meet) + '" target="_blank" rel="noopener">Entrar no Meet</a>' : '') +
+        '<a class="btn btn-line" href="' + esc(A.linkCalendario(ag, atual.meet)) + '" target="_blank" rel="noopener">Salvar na agenda</a></div>';
+      if (ag.podeAlterar) {
+        h += '<div class="acoes">' +
+          (ag.remarcacoesRestantes > 0 ? '<button type="button" class="btn btn-line" id="c-remarcar">Remarcar</button>' : '') +
+          '<button type="button" class="btn btn-line btn-perigo" id="c-cancelar">Cancelar reunião</button></div>';
+        if (ag.remarcacoesRestantes <= 0) h += '<p class="msg info">Esta reunião já foi remarcada o máximo de vezes. Para mudar de novo, <a href="' + A.linkWhats("Olá, Gabriel! Preciso mudar a reunião de código " + ag.codigo + ".") + '">fale pelo WhatsApp</a>.</p>';
+      } else if (ag.motivo) {
+        h += '<p class="msg info">' + esc(ag.motivo) + ' <a href="' + A.linkWhats("Olá, Gabriel! Sobre a reunião de código " + ag.codigo + ":") + '">Abrir WhatsApp</a></p>';
+      }
+    } else {
+      h += '<div class="acoes"><button type="button" class="btn btn-accent" id="c-nova">Marcar um novo horário</button></div>';
+    }
+    h += '<div id="c-extra"></div></div>';
+    area.innerHTML = h;
+    if ($("c-remarcar")) $("c-remarcar").onclick = remarcar;
+    if ($("c-cancelar")) $("c-cancelar").onclick = cancelar;
+    if ($("c-nova")) $("c-nova").onclick = function(){ abrirAba("marcar"); window.scrollTo({ top: $("p-marcar").offsetTop - 90, behavior: "smooth" }); };
+  }
+  function remarcar(){
+    var ag = atual.agendamento, extra = $("c-extra");
+    extra.innerHTML = '<div class="ag-step"><p class="ag-step-t"><i>01</i>Novo dia</p><div id="r-seletor"></div></div>' +
+      '<div class="resumo"><p id="r-resumo">Escolha o novo dia e horário.</p><span><button type="button" class="btn btn-line" id="r-voltar">Voltar</button> <button type="button" class="btn btn-accent" id="r-ok" disabled>Confirmar novo horário</button></span></div><div class="msg" id="r-msg" role="alert"></div>' +
+      '<p class="ag-step-s" style="margin-top:10px">Você ainda pode remarcar ' + ag.remarcacoesRestantes + (ag.remarcacoesRestantes === 1 ? ' vez.' : ' vezes.') + '</p>';
+    var rs = new Seletor($("r-seletor"), function(){
+      $("r-ok").disabled = !(rs.data && rs.hora);
+      $("r-resumo").innerHTML = rs.data && rs.hora ? 'Novo horário: <b>' + esc(A.dataLonga(rs.data)) + ' às ' + rs.hora + '</b>' : 'Escolha o novo dia e horário.';
+    });
+    rs.carregar(ag.codigo);
+    $("r-voltar").onclick = function(){ extra.innerHTML = ""; };
+    $("r-ok").onclick = function(){
+      var b = $("r-ok"); b.disabled = true; b.textContent = "Remarcando…";
+      A.chamar("remarcar", { codigo: ag.codigo, data: rs.data, hora: rs.hora }).then(function(r){
+        b.textContent = "Confirmar novo horário";
+        if (!r.ok) { b.disabled = false; msg($("r-msg"), "erro", r.erro); if (/ocupado|cheia|disponível/.test(r.erro || "")) rs.carregar(ag.codigo); return; }
+        guardar(r.agendamento);
+        atual = { agendamento: r.agendamento, meet: r.meet };
+        area.innerHTML = cartaoOk(r.agendamento, r.meet, "Reunião remarcada");
+        area.querySelector(".ok-card").focus();
+      });
+    };
+  }
+  function cancelar(){
+    var ag = atual.agendamento;
+    $("c-extra").innerHTML = '<div class="confirma"><p>Tem certeza que quer cancelar a reunião de <b>' + esc(A.dataLonga(ag.data)) + ' às ' + esc(ag.hora) + '</b>?</p>' +
+      '<button type="button" class="btn btn-line btn-perigo" id="x-sim">Sim, cancelar</button> <button type="button" class="btn btn-line" id="x-nao">Não, manter</button><div class="msg" id="x-msg" role="alert"></div></div>';
+    $("x-nao").onclick = function(){ $("c-extra").innerHTML = ""; };
+    $("x-sim").onclick = function(){
+      var b = $("x-sim"); b.disabled = true; b.textContent = "Cancelando…";
+      A.chamar("cancelar", { codigo: ag.codigo }).then(function(r){
+        if (!r.ok) { b.disabled = false; b.textContent = "Sim, cancelar"; msg($("x-msg"), "erro", r.erro); return; }
+        esquecer(ag.codigo);
+        atual = { agendamento: r.agendamento, meet: "" };
+        mostrarReuniao("Reunião cancelada. O horário ficou livre para outra pessoa.");
+      });
+    };
+  }
+  $("f-codigo").addEventListener("submit", function(e){
+    e.preventDefault();
+    var c = $("codigo").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (c.length !== 6) { area.innerHTML = ""; return msg($("c-msg"), "erro", "O código tem 6 letras e números, como K7M3PQ."); }
+    consultar(c);
+  });
+
+  /* ---------- Início ---------- */
+  mostrarLembrete();
+  var pc = new URLSearchParams(location.search).get("codigo");
+  if (pc) { abrirAba("codigo"); $("codigo").value = pc; consultar(pc); }
+  sel.carregar();
+})();
+</script>
+</body>
+</html>
