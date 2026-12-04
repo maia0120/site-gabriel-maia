@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conte sobre o seu projeto · GMA Soluções Digitais</title>
+<meta name="description" content="Responda algumas perguntas rápidas sobre o seu site, apresentação ou planejamento de Instagram e envie direto para o WhatsApp do Gabriel.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#121316">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+.bf{max-width:720px;margin:0 auto;padding:clamp(36px,6vw,72px) var(--gut) 40px}
+.bf-kick{font-size:13px;font-weight:650;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.bf h1{margin-top:12px;font-weight:750;font-size:clamp(38px,6.4vw,62px);line-height:.98;letter-spacing:-.04em;font-variation-settings:"opsz" 96}
+.bf h1 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--accent)}
+.bf-lead{margin-top:18px;color:var(--soft);font-size:18px}
+.bf-what{margin-top:18px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--ink-2);color:var(--muted);font-size:15.5px}
+.bf-what b{color:var(--text);font-weight:600}
+.q{margin-top:34px}
+.q>.lbl,.q>label.lbl{display:block;font-weight:650;font-size:18px;letter-spacing:-.01em}
+.q .hint{display:block;margin-top:4px;color:var(--muted);font-size:14.5px;font-weight:400}
+.q .req{color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:999px;border:1.5px solid var(--line-2);color:var(--soft);font-size:15.5px;cursor:pointer;transition:background .2s,border-color .2s,color .2s;user-select:none}
+.chips label:hover{border-color:var(--soft)}
+.chips input:checked+label{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.chips input:focus-visible+label{outline:2px solid var(--accent);outline-offset:3px}
+.chips.big label{padding:14px 18px;font-size:16.5px}
+.field{width:100%;margin-top:12px;background:var(--ink-2);border:1.5px solid var(--line-2);border-radius:12px;color:var(--text);font:inherit;font-size:16.5px;padding:14px 16px;transition:border-color .2s}
+.field::placeholder{color:#7C7F88}
+.field:focus{outline:none;border-color:var(--accent)}
+textarea.field{min-height:104px;resize:vertical;line-height:1.45}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media (max-width:560px){.grid2{grid-template-columns:1fr}}
+.block{display:none}
+.block.on{display:block}
+.block-title{margin-top:44px;padding-top:26px;border-top:1px solid var(--line);font-size:13px;font-weight:650;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.port{color:var(--accent);text-decoration:none;font-weight:600}
+.port:hover{text-decoration:underline}
+.err{display:none;margin-top:8px;color:var(--danger);font-size:14.5px}
+.q.bad .err{display:block}
+.q.bad .field,.q.bad .chips label{border-color:var(--danger)}
+.send{margin-top:44px;padding:26px;border-radius:20px;background:var(--accent);color:var(--accent-ink)}
+.send h2{font-size:26px;font-weight:750;letter-spacing:-.02em;line-height:1.1}
+.send p{margin-top:8px;font-size:15.5px}
+.send .btn{margin-top:18px;background:var(--accent-ink);color:var(--accent);font-size:16.5px}
+.send .btn:hover{background:#000}
+.send .btn svg{width:20px;height:20px}
+.send small{display:block;margin-top:12px;font-size:13.5px;opacity:.8}
+.saved{margin-top:14px;color:var(--muted);font-size:13.5px;min-height:1em}
+.bf-top .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.bf-top .back{color:var(--soft);text-decoration:none;font-size:15px}
+.bf-top .back:hover{color:var(--accent)}
+</style>
+</head>
+<body>
+
+<header class="nav bf-top">
+  <div class="wrap">
+    <a class="mark" href="../index.html"><i aria-hidden="true"><img src="../img/gma-logo.svg" alt="" width="54" height="28"></i>Gabriel Maia Araújo</a>
+    <a class="back" href="../index.html">Ver o site</a>
+  </div>
+</header>
+
+<main class="bf">
+  <p class="bf-kick">Briefing · 2 minutos</p>
+  <h1>Conte sobre o seu <em>projeto.</em></h1>
+  <p class="bf-lead">Responda algumas perguntas rápidas. No final, as respostas vão direto para o meu WhatsApp e eu já te respondo sabendo o que você precisa.</p>
+  <p class="bf-what"><b>O que é um briefing?</b> É um resumo do seu negócio e do que você quer. Não é compromisso de compra: serve só para eu entender o seu projeto antes da nossa conversa.</p>
+
+  <form id="bf" novalidate>
+    <div class="q" data-req="servico">
+      <span class="lbl">O que você precisa? <span class="req">*</span></span>
+      <div class="chips big">
+        <input type="radio" name="servico" id="s-site" value="Site ou landing page"><label for="s-site">Site ou landing page</label>
+        <input type="radio" name="servico" id="s-apr" value="Apresentação ou proposta"><label for="s-apr">Apresentação ou proposta</label>
+        <input type="radio" name="servico" id="s-ig" value="Planejamento de Instagram"><label for="s-ig">Planejamento de Instagram</label>
+        <input type="radio" name="servico" id="s-out" value="Sistema ou outra ideia"><label for="s-out">Sistema ou outra ideia</label>
+      </div>
+      <p class="err">Escolha uma opção.</p>
+    </div>
+
+    <div class="grid2">
+      <div class="q" data-req="nome">
+        <label class="lbl" for="nome">Seu nome <span class="req">*</span></label>
+        <input class="field" id="nome" name="nome" autocomplete="name">
+        <p class="err">Preencha o seu nome.</p>
+      </div>
+      <div class="q" data-req="negocio">
+        <label class="lbl" for="negocio">Nome do negócio <span class="req">*</span></label>
+        <input class="field" id="negocio" name="negocio" autocomplete="organization">
+        <p class="err">Preencha o nome do negócio.</p>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="q">
+        <label class="lbl" for="ramo">O que o negócio faz?</label>
+        <input class="field" id="ramo" name="ramo" placeholder="Ex.: salão de beleza, marcenaria">
+      </div>
+      <div class="q">
+        <label class="lbl" for="cidade">Cidade / estado</label>
+        <input class="field" id="cidade" name="cidade" placeholder="Ex.: Carapicuíba / SP">
+      </div>
+    </div>
+
+    <!-- SITE -->
+    <div class="block" data-for="Site ou landing page">
+      <p class="block-title">Sobre o site</p>
+      <div class="q">
+        <span class="lbl">Você já tem site?</span>
+        <div class="chips">
+          <input type="radio" name="temsite" id="ts1" value="Sim"><label for="ts1">Sim</label>
+          <input type="radio" name="temsite" id="ts2" value="Não"><label for="ts2">Não</label>
+        </div>
+      </div>
+      <div class="q">
+        <span class="lbl">O que o cliente deve fazer ao entrar no site?<span class="hint">Pode marcar mais de uma.</span></span>
+        <div class="chips">
+          <input type="checkbox" name="objetivo" id="o1" value="Chamar no WhatsApp"><label for="o1">Chamar no WhatsApp</label>
+          <input type="checkbox" name="objetivo" id="o2" value="Agendar horário"><label for="o2">Agendar horário</label>
+          <input type="checkbox" name="objetivo" id="o3" value="Pedir orçamento"><label for="o3">Pedir orçamento</label>
+          <input type="checkbox" name="objetivo" id="o4" value="Avaliar no Google"><label for="o4">Avaliar no Google</label>
+          <input type="checkbox" name="objetivo" id="o5" value="Ver os trabalhos e produtos"><label for="o5">Ver os trabalhos e produtos</label>
+          <input type="checkbox" name="objetivo" id="o6" value="Encontrar o endereço"><label for="o6">Encontrar o endereço</label>
+        </div>
+      </div>
+      <div class="q">
+        <span class="lbl">Gostou de algum site do portfólio?<span class="hint"><a class="port" href="../index.html#projetos" target="_blank" rel="noopener">Ver o portfólio</a> (abre em outra aba)</span></span>
+        <div class="chips">
+          <input type="radio" name="modelo" id="m1" value="Ely Fashion Hair"><label for="m1">Ely Fashion Hair</label>
+          <input type="radio" name="modelo" id="m2" value="Adequar Ambientes Planejados"><label for="m2">Adequar</label>
+          <input type="radio" name="modelo" id="m3" value="Big Lar Marcenaria & Marmoraria"><label for="m3">Big Lar</label>
+          <input type="radio" name="modelo" id="m4" value="Studio Val Fashion"><label for="m4">Studio Val Fashion</label>
+          <input type="radio" name="modelo" id="m5" value="Ainda não sei"><label for="m5">Ainda não sei</label>
+        </div>
+      </div>
+      <div class="q">
+        <span class="lbl">Você tem logo e fotos do negócio?</span>
+        <div class="chips">
+          <input type="radio" name="fotos" id="f1" value="Tenho logo e fotos"><label for="f1">Tenho logo e fotos</label>
+          <input type="radio" name="fotos" id="f2" value="Tenho só algumas"><label for="f2">Tenho só algumas</label>
+          <input type="radio" name="fotos" id="f3" value="Não tenho"><label for="f3">Não tenho</label>
+        </div>
+      </div>
+      <div class="q">
+        <label class="lbl" for="redes">Instagram ou site atual do negócio</label>
+        <input class="field" id="redes" name="redes" placeholder="Ex.: @seunegocio">
+      </div>
+    </div>
+
+    <!-- APRESENTAÇÃO -->
+    <div class="block" data-for="Apresentação ou proposta">
+      <p class="block-title">Sobre a apresentação</p>
+      <div class="q">
+        <span class="lbl">Para quem é a apresentação?</span>
+        <div class="chips">
+          <input type="radio" name="publico" id="p1" value="Diretoria ou chefia"><label for="p1">Diretoria ou chefia</label>
+          <input type="radio" name="publico" id="p2" value="Clientes"><label for="p2">Clientes</label>
+          <input type="radio" name="publico" id="p3" value="Parceiros ou investidores"><label for="p3">Parceiros ou investidores</label>
+          <input type="radio" name="publico" id="p4" value="Outro"><label for="p4">Outro</label>
+        </div>
+      </div>
+      <div class="q">
+        <label class="lbl" for="assunto">Qual é o assunto e o objetivo?</label>
+        <textarea class="field" id="assunto" name="assunto" placeholder="Ex.: mostrar um plano de melhorias para a diretoria aprovar"></textarea>
+      </div>
+      <div class="q">
+        <span class="lbl">Você já tem o conteúdo?</span>
+        <div class="chips">
+          <input type="radio" name="conteudo" id="c1" value="Sim, já tenho tudo"><label for="c1">Sim, já tenho tudo</label>
+          <input type="radio" name="conteudo" id="c2" value="Tenho uma parte"><label for="c2">Tenho uma parte</label>
+          <input type="radio" name="conteudo" id="c3" value="Só tenho a ideia"><label for="c3">Só tenho a ideia</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- INSTAGRAM -->
+    <div class="block" data-for="Planejamento de Instagram">
+      <p class="block-title">Sobre o Instagram</p>
+      <div class="q">
+        <label class="lbl" for="perfil">@ do perfil</label>
+        <input class="field" id="perfil" name="perfil" placeholder="@seunegocio">
+      </div>
+      <div class="q">
+        <label class="lbl" for="incomoda">O que mais te incomoda no perfil hoje?</label>
+        <textarea class="field" id="incomoda" name="incomoda" placeholder="Ex.: está desorganizado, não sei o que postar, não parece profissional"></textarea>
+      </div>
+      <div class="q">
+        <label class="lbl" for="igobj">O que você quer que o perfil mostre ou passe?</label>
+        <textarea class="field" id="igobj" name="igobj"></textarea>
+      </div>
+    </div>
+
+    <!-- OUTRO -->
+    <div class="block" data-for="Sistema ou outra ideia">
+      <p class="block-title">Sobre a sua ideia</p>
+      <div class="q">
+        <label class="lbl" for="ideia">Conte a sua ideia ou o problema que quer resolver</label>
+        <textarea class="field" id="ideia" name="ideia" placeholder="Ex.: preciso controlar os agendamentos e os pagamentos dos meus clientes"></textarea>
+      </div>
+    </div>
+
+    <p class="block-title">Para finalizar</p>
+    <div class="q">
+      <span class="lbl">Para quando você precisa?</span>
+      <div class="chips">
+        <input type="radio" name="prazo" id="z1" value="O quanto antes"><label for="z1">O quanto antes</label>
+        <input type="radio" name="prazo" id="z2" value="Neste mês"><label for="z2">Neste mês</label>
+        <input type="radio" name="prazo" id="z3" value="Sem pressa"><label for="z3">Sem pressa</label>
+      </div>
+    </div>
+    <div class="q">
+      <label class="lbl" for="obs">Quer contar mais alguma coisa?</label>
+      <textarea class="field" id="obs" name="obs"></textarea>
+    </div>
+
+    <div class="send">
+      <h2>Tudo certo? Envie pelo WhatsApp.</h2>
+      <p>O WhatsApp vai abrir com as suas respostas já escritas. É só tocar em enviar.</p>
+      <button class="btn" type="submit"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.4z"/></svg>Enviar pelo WhatsApp</button>
+      <small>Fotos e logo você pode mandar depois, na própria conversa.</small>
+    </div>
+    <p class="saved" id="saved" aria-live="polite"></p>
+  </form>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Gabriel Maia Araújo · GMA Soluções Digitais</span>
+    <a href="../index.html">Voltar ao site</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var WHATS = "5511993828372";
+  var KEY = "gma-briefing";
+  var form = document.getElementById("bf");
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  function val(name){
+    var els = form.querySelectorAll('[name="'+name+'"]');
+    if (!els.length) return "";
+    if (els[0].type === "radio") { var c = form.querySelector('[name="'+name+'"]:checked'); return c ? c.value : ""; }
+    if (els[0].type === "checkbox") return [].map.call(form.querySelectorAll('[name="'+name+'"]:checked'), function(e){ return e.value; }).join(", ");
+    return els[0].value.trim();
+  }
+  function showBlocks(){
+    var s = val("servico");
+    form.querySelectorAll(".block").forEach(function(b){ b.classList.toggle("on", b.dataset.for === s); });
+  }
+
+  /* Rascunho salvo no aparelho, para a pessoa não perder o que escreveu */
+  function save(){
+    var data = {};
+    form.querySelectorAll("input,textarea").forEach(function(e){
+      if (e.type === "radio" || e.type === "checkbox") { if (e.checked) (data[e.name] = data[e.name] || []).push(e.value); }
+      else data[e.name] = e.value;
+    });
+    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch(e){}
+  }
+  function load(){
+    var data; try { data = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){}
+    if (!data) return;
+    form.querySelectorAll("input,textarea").forEach(function(e){
+      if (!(e.name in data)) return;
+      if (e.type === "radio" || e.type === "checkbox") e.checked = data[e.name].indexOf(e.value) > -1;
+      else e.value = data[e.name];
+    });
+    document.getElementById("saved").textContent = "Recuperamos as respostas que você já tinha preenchido neste aparelho.";
+  }
+
+  form.addEventListener("input", function(e){
+    if (e.target.name === "servico") showBlocks();
+    var q = e.target.closest(".q"); if (q) q.classList.remove("bad");
+    save();
+  });
+
+  function linha(rotulo, v){ return v ? "*" + rotulo + ":* " + v + "\n" : ""; }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var first = null;
+    form.querySelectorAll("[data-req]").forEach(function(q){
+      var ok = !!val(q.dataset.req);
+      q.classList.toggle("bad", !ok);
+      if (!ok && !first) first = q;
+    });
+    if (first) { first.scrollIntoView({behavior:"smooth", block:"center"}); return; }
+
+    var s = val("servico");
+    var t = "Olá, Gabriel! Fiz o briefing no seu site:\n\n";
+    t += linha("Preciso de", s) + linha("Nome", val("nome")) + linha("Negócio", val("negocio")) + linha("O que o negócio faz", val("ramo")) + linha("Cidade", val("cidade"));
+    if (s === "Site ou landing page") {
+      t += "\n" + linha("Já tenho site", val("temsite")) + linha("No site o cliente deve", val("objetivo")) + linha("Site do portfólio que gostei", val("modelo")) + linha("Logo e fotos", val("fotos")) + linha("Instagram/site atual", val("redes"));
+    } else if (s === "Apresentação ou proposta") {
+      t += "\n" + linha("Apresentação para", val("publico")) + linha("Assunto e objetivo", val("assunto")) + linha("Conteúdo", val("conteudo"));
+    } else if (s === "Planejamento de Instagram") {
+      t += "\n" + linha("Perfil", val("perfil")) + linha("O que me incomoda hoje", val("incomoda")) + linha("O que quero que o perfil passe", val("igobj"));
+    } else {
+      t += "\n" + linha("Minha ideia", val("ideia"));
+    }
+    t += "\n" + linha("Prazo", val("prazo")) + linha("Mais informações", val("obs"));
+    window.location.href = "https://wa.me/" + WHATS + "?text=" + encodeURIComponent(t.trim());
+  });
+
+  load();
+  showBlocks();
+})();
+</script>
+</body>
+</html>

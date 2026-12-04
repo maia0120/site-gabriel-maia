@@ -15,6 +15,9 @@ Tudo o que muda com frequência fica no bloco **CONTEÚDO EDITÁVEL**, no iníci
 - `INSTAGRAM_URL`: @gabrielmaia.solucoes. **Não é canal de contato** (o contato é só pelo WhatsApp): aparece como "Acompanhe no Instagram" no fim de Projetos, num bloco próprio logo abaixo do cartão amarelo de Contato (separado dele, com o texto deixando claro que orçamentos são pelo WhatsApp) e no rodapé das duas páginas. Nunca dentro do cartão de Contato nem na lista de canais.
 - `PLANOS` e `SAAS_URL`: dados do SaaS.
 
+## Página de briefing (`briefing/index.html`, endereço /briefing)
+Formulário curto ("Conte sobre o seu projeto") para o link da mensagem de ausência do WhatsApp Business. O cliente escolhe o serviço (site, apresentação, Instagram ou outra ideia), as perguntas mudam conforme a escolha, e o botão final abre o WhatsApp (5511993828372) com as respostas formatadas. Não tem servidor: nada é guardado fora do aparelho (só um rascunho no localStorage). Não pede preço nem fotos; fotos vão depois pela conversa. Os modelos citados são só os do portfólio. Link discreto no rodapé das páginas.
+
 ## Regras do briefing (respeitar sempre)
 - Visual escuro, editorial, com personalidade. Nada de cara de site genérico de IA: sem gradientes roxos/azuis, brilhos, glassmorphism exagerado, elementos flutuantes ou grades repetitivas de cartões.
 - Paleta: grafite `#121316`, off-white `#F4F1EA`, faixa clara `#F1EEE6`, destaque amarelo `#FFC83D` (usado com moderação).
