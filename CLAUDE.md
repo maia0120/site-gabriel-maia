@@ -57,3 +57,8 @@ Laboratório de ideias no topo (etapas do processo, inclusive apresentação e I
 - Regras (valores na aba Config da planilha, padrão entre parênteses): dias e horários de atendimento (seg–sex, 09:00–18:00, pausa 12:00–13:00), duração (30 min) + intervalo (15 min), antecedência mínima para marcar (24 h), remarcar/cancelar só até X horas antes (24 h), dias à frente (30), máximo por dia (4), máximo de remarcações (2), **1 reunião por semana (seg–dom) por WhatsApp**. Horário de Brasília fixo (UTC−3).
 - Os valores padrão da aba Config são sugestões: confirmar com o Gabriel os horários reais dele.
 - Ao mudar o Code.gs, o Gabriel precisa colar o arquivo no Apps Script e criar uma **nova versão** da implantação (Implantar > Gerenciar implantações > editar > Nova versão); a URL continua a mesma.
+
+## Vídeos
+- `video/apresentacao-gma.mp4` (48 s): apresentação institucional (abertura com a logo, gravação do Gabriel e animação "trajetória / o que desenvolvo / como trabalho"). Fica em **Sobre mim**, entre o texto e os pilares.
+- `video/presenca-digital.mp4` (1 min 21): "Por que seu negócio precisa de um site e de uma estratégia digital?". Fica em **Serviços**, logo abaixo do título e antes da lista de serviços.
+- Ambos com `preload="none"` e capa em `video/*.webp`. São versões para web (H.264, CRF 27); os originais ficam fora do repositório. Estilos em `.vid` no fim do `style.css`.
