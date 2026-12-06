@@ -460,8 +460,9 @@ footer a:hover{color:var(--accent)}
 
 /* ---------- Instagram (publicações, não é canal de contato) ---------- */
 .ig-strip{margin-top:clamp(40px,5vw,60px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px 22px;align-items:center;padding:22px 24px;border:1px solid var(--line);border-radius:20px}
-.ig-ico{width:52px;height:52px;border-radius:14px;background:var(--ink-3);display:grid;place-items:center;color:var(--accent)}
-.ig-ico svg{width:26px;height:26px}
+.ig-icos{display:flex;flex-direction:column;gap:8px;align-self:center}
+.ig-ico{width:46px;height:46px;border-radius:14px;background:var(--ink-3);display:grid;place-items:center;color:var(--accent)}
+.ig-ico svg{width:24px;height:24px}
 .ig-strip p{color:var(--muted);font-size:16px}
 .ig-strip p b{display:block;color:var(--text);font-size:18px;font-weight:650;margin-bottom:2px}
 .ig-strip .btn{padding:13px 18px;font-size:15px}
