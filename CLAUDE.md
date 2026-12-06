@@ -13,6 +13,7 @@ Tudo o que muda com frequência fica no bloco **CONTEÚDO EDITÁVEL**, no iníci
 - `CERTIFICADOS`: os três cursos do Instituto SIESP (2026, 144 h cada), com imagem e miniatura em `img/`.
 - `CONTATOS`: WhatsApp preenchido ((11) 99382-8372); TikTok ainda vazio (não aparece). **Sem e-mail**, por decisão do Gabriel. O link do WhatsApp abre com mensagem pronta citando o serviço ou a ideia escolhida no site.
 - `INSTAGRAM_URL`: @gabrielmaia.solucoes. **Não é canal de contato** (o contato é só pelo WhatsApp): aparece como "Acompanhe no Instagram" no fim de Projetos, num bloco próprio logo abaixo do cartão amarelo de Contato (separado dele, com o texto deixando claro que orçamentos são pelo WhatsApp) e no rodapé das duas páginas. Nunca dentro do cartão de Contato nem na lista de canais.
+- `TIKTOK_URL`: @gabrielmaia.solucoes. Mesma regra do Instagram (não é canal de contato): botão "TikTok" ao lado do "Instagram" nos blocos "Acompanhe… no Instagram e no TikTok" (classe `.tt-link`) e no rodapé das duas páginas. O TikTok de `CONTATOS` continua vazio.
 - `PLANOS` e `SAAS_URL`: dados do SaaS.
 
 ## Página de briefing (`briefing/index.html`, endereço /briefing)
@@ -43,7 +44,6 @@ Dois grupos em lista editorial que abre ao clicar: **Construir no digital** (Sit
 Laboratório de ideias no topo (etapas do processo, inclusive apresentação e Instagram), lista de serviços expansível, abas em Conhecimentos, certificados com visualização ampliada, filtros, detalhes e "Ver mais projetos" no portfólio (mostra `PROJETOS_POR_VEZ` por vez, hoje 3; a ordem da lista `PROJETOS` é a ordem de exibição), alternância das telas do SaaS, simulador "quanto sobrou?" (ilustrativo), seletor de planos, barra de progresso de leitura e destaque da seção atual no menu.
 
 ## Pendências
-- Link do TikTok do Gabriel (se ele quiser).
 - O briefing original chegou cortado na seção de portfólio ("Enquanto não…"): confirmar com ele o comportamento final do portfólio e da seção de contato.
 - Confirmar o nome oficial do curso listado como "Gestão Empresarial".
 - Novos projetos do portfólio, conforme forem concluídos e autorizados.

@@ -30,6 +30,7 @@ const CERTIFICADOS = [
 /* Instagram: só para publicações e portfólio. NÃO é canal de contato
    (o contato é pelo WhatsApp), por isso não entra em CONTATOS. */
 const INSTAGRAM_URL = "https://www.instagram.com/gabrielmaia.solucoes/";
+const TIKTOK_URL = "https://www.tiktok.com/@gabrielmaia.solucoes";
 
 const CONTATOS = [
   { canal: "TikTok",    rotulo: "", link: "" },
@@ -128,6 +129,7 @@ const ARROW = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
 if ($("#year")) $("#year").textContent = new Date().getFullYear();
 $$(".saas-link").forEach(a => a.href = SAAS_URL);
 $$(".ig-link").forEach(a => a.href = INSTAGRAM_URL);
+$$(".tt-link").forEach(a => a.href = TIKTOK_URL);
 
 if ($("#ideas")) {
 /* ---------- Laboratório de ideias (hero) ---------- */
