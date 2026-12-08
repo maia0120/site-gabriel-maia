@@ -38,6 +38,7 @@ Gestor para Negócios & Pessoal: https://gestor-financeiro-two-flame.vercel.app/
 ## Serviços (seção `#servicos`, depois de "Sobre mim")
 Dois grupos em lista editorial que abre ao clicar: **Construir no digital** (Sites, Landing pages, Sistemas com IA) e **Apresentar e planejar** (Apresentações e propostas, Planejamento de Instagram). Os botões "Quero…" levam ao contato e mostram o serviço escolhido.
 - Os serviços de apresentações e Instagram vêm de trabalhos reais feitos para clientes, mas **sem autorização para exibir**: não citar nomes de clientes, empresas ou mostrar os materiais até o Gabriel liberar.
+- Exceção liberada pelo Gabriel: as 2 apresentações de propostas em Facilities estão no portfólio (`img/proj-facilities-*.webp`) **com nomes, logotipos, fotos de pessoas reais e textos internos borrados**. Nunca usar as versões sem borrão nem citar o nome da empresa ou das pessoas.
 - Sem promessas de seguidores, vendas ou faturamento.
 
 ## Recursos interativos já implementados

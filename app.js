@@ -116,6 +116,18 @@ const PROJETOS = [
     ferramentas: [],
     link: "https://studio-val-fashion.vercel.app/"
   },
+  {
+    nome: "Apresentações de propostas em Facilities",
+    categoria: "design",
+    tipo: "terceiros",
+    descricao: "Duas apresentações de propostas de melhoria em limpeza, conservação e segurança para uma empresa. Nomes, logotipos e textos internos estão borrados para preservar o cliente.",
+    objetivo: "Organizar observações de campo e sugestões de melhoria em um material claro e profissional, apresentado à coordenação e ao RH.",
+    problema: "",
+    solucao: "Capa, nota executiva e uma página por proposta, com títulos fortes, cartões, ícones, fotos ilustrativas e o mesmo padrão visual do início ao fim.",
+    imagens: ["img/proj-facilities-1.webp", "img/proj-facilities-2.webp", "img/proj-facilities-3.webp", "img/proj-facilities-4.webp", "img/proj-facilities-5.webp"],
+    ferramentas: [],
+    link: ""
+  },
 ];
 
 /* ===================================================================== */
