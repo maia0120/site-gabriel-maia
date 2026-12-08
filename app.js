@@ -69,6 +69,18 @@ const PROJETOS = [
     destaque: "#saas"
   },
   {
+    nome: "Estratégias e e-books sob medida pra você",
+    categoria: "design",
+    tipo: "terceiros",
+    descricao: "Planejamento estratégico de Instagram para um salão de beleza. Contatos, endereço e nomes pessoais estão borrados para preservar o cliente.",
+    objetivo: "Organizar a apresentação do perfil e facilitar a continuidade com pouco tempo e sem rotina pesada.",
+    problema: "",
+    solucao: "Guia de 23 páginas com diagnóstico, identidade visual, orientações de fotografia, estratégia de conteúdo, calendário editorial e manual de continuidade.",
+    imagens: ["img/proj-estrategia-1.webp", "img/proj-estrategia-2.webp"],
+    ferramentas: [],
+    link: ""
+  },
+  {
     nome: "Ely Fashion Hair",
     categoria: "sites",
     tipo: "terceiros",
