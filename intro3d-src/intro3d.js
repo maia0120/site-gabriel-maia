@@ -191,14 +191,18 @@ function iniciar() {
   scene.add(headLamp);
 
   /* ---------- Medidas ---------- */
-  let W = 1, H = 1, FIT = 600;
+  let W = 1, H = 1, FIT = 600, START = 900;
+  const logo2d = section.querySelector(".intro3d-fallback span");
   const BASE_FOV = 36;
   function medir() {
     W = stage.clientWidth || innerWidth; H = stage.clientHeight || innerHeight;
     renderer.setSize(W, H, false);
     camera.aspect = W / H;
     const v = Math.tan((BASE_FOV * Math.PI) / 360), h = v * camera.aspect;
-    FIT = Math.max((PW / 2 + (camera.aspect < 0.8 ? 26 : 70)) / h, (PH / 2 + 80) / v); // a placa inteira com respiro
+    FIT = Math.max((PW / 2 + (camera.aspect < 0.8 ? 110 : 70)) / h, (PH / 2 + 80) / v); // a placa inteira com respiro
+    // distância em que a placa 3D, de frente, fica do mesmo tamanho da logo reta da entrada
+    const px = logo2d ? logo2d.getBoundingClientRect().width : 0;
+    START = px > 20 ? (PW * H) / (2 * v * px) : FIT * 0.6;
     camera.updateProjectionMatrix();
   }
   medir();
@@ -277,7 +281,11 @@ function iniciar() {
   const look = new Vector3(), pos = new Vector3();
   const END_Z = FACE + 1 - TUNNEL;
 
+  // Entrada automática (2,4 s), independente da rolagem; quem já chegou rolado não a vê.
+  let inicioEntrada = Infinity, entrada = scrollY > 40 ? 1 : 0;
+  const DURACAO_ENTRADA = 2400;
   function compor(t) {
+    if (entrada < 1) entrada = clamp((performance.now() - inicioEntrada) / DURACAO_ENTRADA);
     const sA = ease(seg(p, 0.03, 0.3));      // etapa 2: sai da inclinação e centraliza
     const sC = seg(p, 0.42, 0.6);            // etapa 3: aproximação até a face do M
     const sD = seg(p, 0.6, 0.985);           // dentro do túnel até a saída
@@ -320,6 +328,17 @@ function iniciar() {
       look.set(ENTRY.x - sway * 0.5, ENTRY.y + 2, z - 300);
       roll = Math.sin(sD * Math.PI) * 0.2;
     }
+    // Entrada automática: a logo aparece reta (igual à imagem) e vai para o fundo,
+    // girando e ganhando volume, até a pose inclinada onde a pessoa começa a rolar.
+    if (entrada < 1) {
+      const e = ease(entrada);
+      logo.position.multiplyScalar(e);
+      logo.rotation.set(logo.rotation.x * e, logo.rotation.y * e, logo.rotation.z * e);
+      pos.set(mix(0, pos.x, e), mix(0, pos.y, e), mix(START, pos.z, e));
+      look.set(mix(0, look.x, e), mix(0, look.y, e), mix(0, look.z, e));
+    }
+    // reta e de frente, a placa recebe mais luz para ter o mesmo amarelo da logo plana
+    renderer.toneMappingExposure = mix(1.7, 1, ease(seg(entrada, 0, 0.6)));
     camera.position.copy(pos);
     camera.up.set(Math.sin(roll), Math.cos(roll), 0);
     camera.lookAt(look);
@@ -342,7 +361,7 @@ function iniciar() {
     headLamp.intensity = 2600 * tun;
     wallMat.emissiveIntensity = 1.3 + Math.sin(t * 3) * 0.12;
 
-    if (hintEl) hintEl.style.opacity = (1 - seg(p, 0.01, 0.06)).toFixed(3);
+    if (hintEl) hintEl.style.opacity = (seg(entrada, 0.75, 1) * (1 - seg(p, 0.01, 0.06))).toFixed(3);
   }
 
   /* ---------- Laço de desenho (só quando a abertura está na tela) ---------- */
@@ -391,5 +410,9 @@ function iniciar() {
 
   canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); desligar(); });
   pedirQuadro();
-  requestAnimationFrame(() => section.classList.add("is-ready"));
+  requestAnimationFrame(() => {
+    section.classList.add("is-ready");
+    inicioEntrada = performance.now() + 450; // segura a logo reta um instante antes de ir para o fundo
+    pedirQuadro();
+  });
 }
