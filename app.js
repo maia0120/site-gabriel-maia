@@ -455,7 +455,7 @@ menuBtn.addEventListener("click", () => {
   menuBtn.setAttribute("aria-expanded", open); menuBtn.textContent = open ? "Fechar" : "Menu";
 });
 links.addEventListener("click", e => { if (e.target.tagName === "A" && links.classList.contains("open")) menuBtn.click(); });
-/* ---------- Serviços: abrir/fechar e levar o serviço escolhido ao contato ---------- */
+/* ---------- Serviços: abrir/fechar (os botões "Quero…" levam ao briefing com o serviço marcado) ---------- */
 $$(".svc-btn").forEach(b => b.addEventListener("click", () => {
   const item = b.closest(".svc"), abrir = !item.classList.contains("open");
   item.classList.toggle("open", abrir);

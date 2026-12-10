@@ -316,6 +316,10 @@ textarea.field{min-height:104px;resize:vertical;line-height:1.45}
   });
 
   load();
+  /* Vindo de um botão "Quero…" do site (?servico=site|apr|ig|out), já marca o serviço */
+  var pre = (location.search.match(/[?&]servico=([a-z]+)/) || [])[1];
+  var preEl = pre && document.getElementById("s-" + pre);
+  if (preEl) { preEl.checked = true; save(); }
   showBlocks();
 })();
 </script>
