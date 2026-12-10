@@ -483,7 +483,7 @@ footer a:hover{color:var(--accent)}
 /* ================= Abertura 3D (index.html, #abertura; código em intro3d.js) ================= */
 .intro3d{display:none}
 /* margem negativa: o Início começa embaixo da abertura e aparece pela saída do túnel */
-.has-intro3d .intro3d{display:block;position:relative;height:400vh;margin-bottom:-100vh;margin-bottom:-100svh;pointer-events:none}
+.has-intro3d .intro3d{display:block;position:relative;height:640vh;margin-bottom:-100vh;margin-bottom:-100svh;pointer-events:none}
 .intro3d-stage{position:sticky;top:0;z-index:5;height:100vh;height:100svh;overflow:hidden;pointer-events:none}
 .intro3d-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .8s var(--ease)}
 .intro3d.is-ready .intro3d-canvas{opacity:1}
@@ -495,12 +495,10 @@ footer a:hover{color:var(--accent)}
 .intro3d-hint::after{content:"";width:1px;height:38px;background:linear-gradient(var(--accent),transparent);animation:introHint 1.8s var(--ease) infinite;transform-origin:top}
 @keyframes introHint{0%{transform:scaleY(0);opacity:1}70%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
 /* durante o túnel o Início fica parado no topo, embaixo da abertura */
-.intro-pin #inicio,.intro-pin #inicio + *{transform:translate3d(0,var(--pin,0),0);will-change:transform}
-/* ímã suave no fim da abertura: quem rola rápido para no Início em vez de passar direto */
-html.has-intro3d{scroll-snap-type:y proximity}
-.has-intro3d #inicio{scroll-snap-align:start;scroll-margin-top:0}
+/* durante o túnel o Início fica parado no topo (transform posto pelo intro3d.js) */
+.has-intro3d #inicio{scroll-margin-top:0}
 @media (max-width:760px){
-  .has-intro3d .intro3d{height:360vh}
+  .has-intro3d .intro3d{height:560vh}
   .intro3d-hint{bottom:40px}
 }
 /* o título do Início entra quando ele começa a aparecer pela saída do túnel */
