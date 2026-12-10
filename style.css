@@ -482,27 +482,23 @@ footer a:hover{color:var(--accent)}
 
 /* ================= Abertura 3D (index.html, #abertura; código em intro3d.js) ================= */
 .intro3d{display:none}
-.has-intro3d .intro3d{display:block;position:relative;height:520vh;background:var(--ink);border-bottom:1px solid var(--line)}
-.intro3d-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.intro3d-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;opacity:0;transition:opacity .8s var(--ease)}
+/* margem negativa: o Início começa embaixo da abertura e aparece pela saída do túnel */
+.has-intro3d .intro3d{display:block;position:relative;height:520vh;margin-bottom:-100vh;margin-bottom:-100svh;pointer-events:none}
+.intro3d-stage{position:sticky;top:0;z-index:5;height:100vh;height:100svh;overflow:hidden;pointer-events:none}
+.intro3d-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .8s var(--ease)}
 .intro3d.is-ready .intro3d-canvas{opacity:1}
-.intro3d-fallback{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .6s var(--ease)}
+.intro3d-fallback{position:absolute;inset:0;display:grid;place-items:center;background:var(--ink);transition:opacity .6s var(--ease)}
 .intro3d-fallback span{display:inline-flex;padding:18px 22px;border-radius:18px;background:var(--accent)}
 .intro3d-fallback img{display:block;width:clamp(140px,22vw,216px);height:auto}
-.intro3d.is-ready .intro3d-fallback{opacity:0;pointer-events:none}
-.intro3d-title{position:absolute;left:50%;top:0;margin:0;opacity:0;transform:translate(-50%,62vh);white-space:nowrap;font-weight:650;font-size:clamp(22px,3.4vw,44px);letter-spacing:-.03em;font-variation-settings:"opsz" 96;color:var(--text);pointer-events:none;will-change:transform,opacity}
-.intro3d-title b{font-weight:800;color:var(--accent)}
-.intro3d-hint{position:absolute;left:50%;bottom:34px;margin:0;transform:translateX(-50%);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:none}
+.intro3d.is-ready .intro3d-fallback{opacity:0}
+.intro3d-hint{position:absolute;left:50%;bottom:34px;margin:0;transform:translateX(-50%);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:12px}
 .intro3d-hint::after{content:"";width:1px;height:38px;background:linear-gradient(var(--accent),transparent);animation:introHint 1.8s var(--ease) infinite;transform-origin:top}
 @keyframes introHint{0%{transform:scaleY(0);opacity:1}70%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
-.intro3d-skip{position:absolute;right:var(--gut);bottom:28px;font-size:13.5px;color:var(--soft);text-decoration:none;padding:9px 15px;border:1px solid var(--line);border-radius:999px;background:rgba(18,19,22,.6);transition:color .2s,border-color .2s;z-index:2}
-.intro3d-skip:hover,.intro3d-skip:focus-visible{color:var(--text);border-color:var(--accent)}
-.intro-done .intro3d-skip{opacity:0;pointer-events:none}
-.intro3d-veil{position:absolute;inset:0;background:var(--ink);opacity:0;pointer-events:none}
+/* durante o túnel o Início fica parado no topo, embaixo da abertura */
+.intro-pin #abertura ~ *{transform:translate3d(0,var(--pin,0),0)}
 @media (max-width:760px){
-  .has-intro3d .intro3d{height:440vh}
-  .intro3d-hint{bottom:84px}
-  .intro3d-skip{left:50%;right:auto;transform:translateX(-50%);bottom:22px}
+  .has-intro3d .intro3d{height:460vh}
+  .intro3d-hint{bottom:40px}
 }
-/* o título do Início entra quando a abertura termina */
-.has-intro3d:not(.intro-done) .hero h1 .line span{animation-play-state:paused}
+/* o título do Início entra quando ele começa a aparecer pela saída do túnel */
+.has-intro3d:not(.intro-reveal) .hero h1 .line span{animation-play-state:paused}
