@@ -338,7 +338,7 @@ function renderProjetos(){
       (resta ? `<button class="btn btn-line" type="button" data-more>Ver mais projetos <em>+${Math.min(resta, PROJETOS_POR_VEZ)}</em></button>`
              : `<button class="btn btn-line" type="button" data-less>Mostrar menos</button>`) + `</div>`;
   }
-  if (filtroAtual === "todos") html += `<div class="slot"><div><b>Próximo projeto pode ser o&nbsp;seu</b><p>Tem um negócio que precisa aparecer melhor na internet ou uma ideia que ainda está no papel? Me conte o que você imagina e eu cuido de tudo: do primeiro rascunho ao site, landing page ou sistema funcionando no ar.</p></div><a class="btn btn-line" href="#contato">Quero um projeto</a></div>`;
+  if (filtroAtual === "todos") html += `<div class="slot"><div><b>Próximo projeto pode ser o&nbsp;seu</b><p>Tem um negócio que precisa aparecer melhor na internet ou uma ideia que ainda está no papel? Me conte o que você imagina e eu cuido de tudo: do primeiro rascunho ao site, landing page ou sistema funcionando no ar.</p></div><a class="btn btn-line" href="briefing/">Quero um projeto</a></div>`;
   $("#projectList").innerHTML = html || `<p class="empty">Ainda não há projetos nesta categoria.</p>`;
 }
 $("#filters").addEventListener("click", e => {
