@@ -131,7 +131,7 @@ function iniciar() {
       logo.add(mesh);
       big[u.g === "glyph-0-0" ? "G" : u.g === "glyph-0-1" ? "M" : "A"] = mesh;
       if (u.g === "glyph-0-1") mShapes = shapes;
-    } else smallText.add(mesh);
+    } else { mesh.position.z = FACE - 0.5; smallText.add(mesh); }
   }
 
   /* ---------- Túnel: o interior do M prolongado para trás ---------- */
@@ -243,7 +243,6 @@ function iniciar() {
 
   function compor(t) {
     const sA = ease(seg(p, 0.03, 0.3));      // etapa 2: sai da inclinação e centraliza
-    const sT = easeOut(seg(p, 0.15, 0.32));  // "SOLUÇÕES DIGITAIS" surge na placa
     const sC = seg(p, 0.42, 0.6);            // etapa 3: aproximação até a face do M
     const sD = seg(p, 0.6, 0.985);           // dentro do túnel até a saída
 
@@ -251,7 +250,7 @@ function iniciar() {
     const vh = 2 * FIT * Math.tan((BASE_FOV * Math.PI) / 360), vw = vh * camera.aspect;
     const bob = 1 - sC;
     logo.position.set(
-      mix(Math.min(vw * 0.1, 90), 0, sA),
+      mix(camera.aspect < 0.8 ? -vw * 0.04 : Math.min(vw * 0.1, 90), 0, sA), // no celular em pé, sem cortar a borda
       mix(vh * 0.04, 0, sA) + Math.sin(t * 0.9) * 7 * bob,
       mix(-80, 0, sA)
     );
@@ -260,7 +259,6 @@ function iniciar() {
       mix(-0.58, 0, sA) + Math.sin(t * 0.4) * (0.05 * (1 - sA) + 0.012 * sA) * bob,
       mix(0.06, 0, sA)
     );
-    smallText.position.z = mix(-SMALL - 1.5, FACE - 0.5, sT);
 
     // O M se prolonga para trás (escondido dentro da placa) enquanto a câmera se aproxima.
     const cresce = ease(seg(p, 0.4, 0.58));
@@ -295,7 +293,7 @@ function iniciar() {
     // Dentro da letra só o túnel importa: a placa e as outras letras somem.
     const dentro = sD > 0;
     plate.visible = !dentro;
-    smallText.visible = !dentro && sT > 0.001;
+    smallText.visible = !dentro;
     big.G.visible = big.A.visible = !dentro;
     exitWindow.visible = sD > 0.005;
 
@@ -316,9 +314,9 @@ function iniciar() {
   function pedirQuadro() { if (!rodando && visivel) { rodando = true; ultimo = performance.now(); requestAnimationFrame(quadro); } }
   function quadro(now) {
     const dt = Math.min(0.1, (now - ultimo) / 1000); ultimo = now;
-    const k = 1 - Math.exp(-dt * (mobile ? 8 : 6.5));
+    const k = 1 - Math.exp(-dt * (mobile ? 16 : 12));
     // saltos (links do menu) não arrastam a animação; no fim, segue a rolagem exata
-    p = Math.abs(alvo - p) > 0.3 || (alvo > 0.95 && p > 0.93) ? alvo : p + (alvo - p) * k;
+    p = Math.abs(alvo - p) > 0.3 || Math.abs(alvo - p) < 0.0004 ? alvo : p + (alvo - p) * k;
     smx += (mx - smx) * k; smy += (my - smy) * k;
     compor(now / 1000);
     // depois da saída do túnel o desenho é só transparência: some de vez
@@ -344,6 +342,14 @@ function iniciar() {
     addEventListener("pointerdown", () => { vezes = 99; }, { once: true });
     addEventListener("wheel", () => { vezes = 99; }, { once: true, passive: true });
     addEventListener("touchstart", () => { vezes = 99; }, { once: true, passive: true });
+  }
+
+  // Prepara todos os materiais antes (o túnel e a saída travavam na primeira vez que apareciam).
+  {
+    const antes = [tunnel.visible, exitWindow.visible];
+    tunnel.visible = exitWindow.visible = true;
+    try { renderer.compile(scene, camera); } catch (e) {}
+    [tunnel.visible, exitWindow.visible] = antes;
   }
 
   canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); desligar(); });
