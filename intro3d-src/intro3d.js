@@ -7,9 +7,9 @@
    GMA e "SOLUÇÕES DIGITAIS" em relevo escuro (contornos reais de
    img/gma-logo.svg, em glyphs.js). Ela flutua no espaço, sem chão.
    O M se prolonga para trás e vira o túnel. No fim do túnel o desenho
-   fica transparente no formato do M: por ali já se vê a seção Início,
-   que fica parada embaixo da abertura até a câmera sair.
-   Tudo é controlado pela rolagem (p = 0 no topo da seção, 1 no fim).
+   fica transparente no formato do M: por ali já se vê a seção Início.
+   É uma animação automática (linha do tempo, ~9 s): a rolagem da página
+   fica travada enquanto ela roda e é liberada quando a câmera sai do túnel.
    ===================================================================== */
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Color, Fog, Group, Mesh, Shape, ShapePath, Vector2, Vector3,
@@ -20,24 +20,18 @@ import {
 import { GLYPHS, LOGO_USES } from "./glyphs.js";
 
 const root = document.documentElement;
-const main = document.getElementById("conteudo");
 const section = document.getElementById("abertura");
 const stage = section && section.querySelector(".intro3d-stage");
 const canvas = section && section.querySelector(".intro3d-canvas");
-const hintEl = section && section.querySelector(".intro3d-hint");
 
 /* Se algo falhar, a abertura some e o site continua exatamente como antes. */
 function desligar() {
-  const passou = section && section.getBoundingClientRect().bottom <= innerHeight;
-  const antes = section ? section.offsetHeight : 0;
-  root.classList.remove("has-intro3d", "intro-pin");
+  root.classList.remove("has-intro3d", "intro-playing");
   root.classList.add("intro-reveal", "intro-done");
-  for (const el of [document.getElementById("inicio"), document.getElementById("inicio")?.nextElementSibling]) if (el) el.style.transform = "";
-  if (passou) window.scrollBy(0, -(antes - innerHeight));
 }
 
 try {
-  if (section && main && root.classList.contains("has-intro3d")) iniciar();
+  if (section && root.classList.contains("has-intro3d")) iniciar();
 } catch (e) {
   console.warn("Abertura 3D desligada:", e);
   desligar();
@@ -46,6 +40,8 @@ try {
 function iniciar() {
   const mobile = matchMedia("(max-width: 760px), (pointer: coarse)").matches;
   const mouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  window.__intro3dStarted = true;
+  scrollTo(0, 0);
 
   /* ---------- Renderizador ---------- */
   const renderer = new WebGLRenderer({ canvas, antialias: !mobile, alpha: true, powerPreference: "high-performance" });
@@ -207,68 +203,32 @@ function iniciar() {
   }
   medir();
 
-  /* ---------- Rolagem ----------
-     A seção #abertura tem margem negativa embaixo (altura da tela): o Início começa
-     "embaixo" da abertura. Durante o túnel, as seções seguintes ficam paradas no topo
-     (variável --pin), então a saída do túnel já mostra o Início no lugar certo e, quando
-     a abertura termina, a página continua dali sem salto. */
-  let alvo = 0, p = 0;
-  // Medidas guardadas (ler o layout a cada rolagem causava as "travadinhas").
-  let secTop = 0, total = 1, stageH = innerHeight;
-  const fixados = [document.getElementById("inicio")].filter(Boolean);
-  if (fixados[0] && fixados[0].nextElementSibling) fixados.push(fixados[0].nextElementSibling);
-  function medirSecao() {
-    stageH = stage.offsetHeight || innerHeight;
-    secTop = section.getBoundingClientRect().top + scrollY;
-    total = Math.max(1, section.offsetHeight - stageH);
-  }
-  let pinAtual = null, revealAtual = null, doneAtual = null;
-  function lerRolagem() {
-    const y = scrollY - secTop;
-    alvo = Math.min(1, Math.max(0, y / total));
-    // Durante o túnel o Início fica parado no topo, embaixo da abertura.
-    const heroTop = total - y;
-    const pin = alvo >= 0.45 && heroTop > 0.5 ? Math.round(-heroTop) : 0;
-    if (pin !== pinAtual) {
-      pinAtual = pin;
-      const t = pin ? `translate3d(0,${pin}px,0)` : "";
-      for (const el of fixados) { el.style.transform = t; el.style.willChange = pin ? "transform" : ""; }
-      root.classList.toggle("intro-pin", !!pin);
+  /* ---------- Linha do tempo ----------
+     ms desde que a logo aparece → p (0 = logo reta/inclinada, 1 = fora do túnel).
+     A entrada (logo reta indo para o fundo) roda nos primeiros 2,85 s, com p = 0. */
+  const TEMPO = [[0, 0], [3300, 0], [4700, 0.3], [5100, 0.42], [6500, 0.6], [9100, 0.985]];
+  function pNoTempo(ms) {
+    if (ms <= TEMPO[0][0]) return 0;
+    for (let i = 1; i < TEMPO.length; i++) {
+      const [t1, p1] = TEMPO[i], [t0, p0] = TEMPO[i - 1];
+      if (ms <= t1) return p0 + (p1 - p0) * ((ms - t0) / (t1 - t0));
     }
-    const rv = alvo > 0.72, dn = alvo >= 0.999;
-    if (rv !== revealAtual) { revealAtual = rv; root.classList.toggle("intro-reveal", rv); }
-    if (dn !== doneAtual) { doneAtual = dn; root.classList.toggle("intro-done", dn); }
+    return 1;
   }
+  let p = 0;
+  addEventListener("resize", () => medir());
 
-  /* Freio no Início: quem sai do túnel rolando rápido (ou com o embalo do dedo) para no
-     começo das informações em vez de passar direto. Não age em cliques do menu. */
-  let ultimoY = scrollY, freioAte = 0, freioMax = 0, entradaAte = 0, menuAte = 0;
-  const marcaEntrada = () => { entradaAte = performance.now() + 1400; };
-  addEventListener("wheel", marcaEntrada, { passive: true });
-  addEventListener("touchmove", marcaEntrada, { passive: true });
-  addEventListener("touchend", marcaEntrada, { passive: true });
-  addEventListener("keydown", marcaEntrada);
-  document.addEventListener("click", e => { if (e.target.closest && e.target.closest('a[href^="#"]')) menuAte = performance.now() + 4000; }, true);
-  function freio() {
-    const fim = secTop + total, y = scrollY, agora = performance.now();
-    if (agora > menuAte && agora < entradaAte && ultimoY < fim - 1 && y > fim + 1) { freioAte = agora + 700; freioMax = agora + 1800; }
-    if (agora < freioAte && y > fim + 1) {
-      // enquanto o embalo continuar empurrando para baixo, o freio segura (até ~1,8 s)
-      freioAte = Math.min(freioMax, agora + 350);
-      window.scrollTo({ top: fim, behavior: "instant" });
-    }
-    ultimoY = scrollY;
-  }
-
-  medirSecao();
-  lerRolagem();
-  p = alvo;
-  addEventListener("scroll", () => { freio(); lerRolagem(); pedirQuadro(); }, { passive: true });
-  addEventListener("resize", () => { medir(); medirSecao(); lerRolagem(); pedirQuadro(); });
-  addEventListener("load", () => { medirSecao(); lerRolagem(); });
+  // Rolagem travada durante a abertura (o CSS esconde a barra; aqui bloqueia roda, dedo e teclado).
+  const tocando = () => root.classList.contains("intro-playing");
+  const bloqueia = e => { if (tocando()) e.preventDefault(); };
+  addEventListener("wheel", bloqueia, { passive: false });
+  addEventListener("touchmove", bloqueia, { passive: false });
+  addEventListener("keydown", e => {
+    if (tocando() && ["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " ", "Spacebar"].includes(e.key)) e.preventDefault();
+  });
 
   let mx = 0, my = 0, smx = 0, smy = 0;
-  if (mouse) addEventListener("pointermove", e => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; pedirQuadro(); }, { passive: true });
+  if (mouse) addEventListener("pointermove", e => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
 
   /* ---------- Coreografia ---------- */
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -281,8 +241,8 @@ function iniciar() {
   const look = new Vector3(), pos = new Vector3();
   const END_Z = FACE + 1 - TUNNEL;
 
-  // Entrada automática (2,4 s), independente da rolagem; quem já chegou rolado não a vê.
-  let inicioEntrada = Infinity, entrada = scrollY > 40 ? 1 : 0;
+  // Entrada: a logo reta vai para o fundo, girando e ganhando volume (2,4 s).
+  let inicioEntrada = Infinity, entrada = 0;
   const DURACAO_ENTRADA = 2400;
   function compor(t) {
     if (entrada < 1) entrada = clamp((performance.now() - inicioEntrada) / DURACAO_ENTRADA);
@@ -361,43 +321,26 @@ function iniciar() {
     headLamp.intensity = 2600 * tun;
     wallMat.emissiveIntensity = 1.3 + Math.sin(t * 3) * 0.12;
 
-    if (hintEl) hintEl.style.opacity = (seg(entrada, 0.75, 1) * (1 - seg(p, 0.01, 0.06))).toFixed(3);
   }
 
-  /* ---------- Laço de desenho (só quando a abertura está na tela) ---------- */
-  let visivel = true, rodando = false, ultimo = performance.now();
-  new IntersectionObserver(es => { visivel = es[0].isIntersecting; if (visivel) pedirQuadro(); }).observe(section);
-  function pedirQuadro() { if (!rodando && visivel) { rodando = true; ultimo = performance.now(); requestAnimationFrame(quadro); } }
+  /* ---------- Laço de desenho ---------- */
+  let T0 = Infinity, ultimo = performance.now();
   function quadro(now) {
     const dt = Math.min(0.1, (now - ultimo) / 1000); ultimo = now;
-    const k = 1 - Math.exp(-dt * (mobile ? 6 : 5)); // movimento macio, sem trancos
-    // saltos (links do menu) não arrastam a animação; no fim, segue a rolagem exata
-    p = Math.abs(alvo - p) > 0.3 || Math.abs(alvo - p) < 0.0004 ? alvo : p + (alvo - p) * k;
+    const k = 1 - Math.exp(-dt * 4);
+    p = pNoTempo(performance.now() - T0);
     smx += (mx - smx) * k; smy += (my - smy) * k;
     compor(now / 1000);
-    // depois da saída do túnel o desenho é só transparência: some de vez
-    const fora = p >= 0.985 || camera.position.z < END_Z - 3;
-    canvas.style.visibility = fora ? "hidden" : "";
-    if (!fora) renderer.render(scene, camera);
-    if (visivel && (p < 0.985 || Math.abs(alvo - p) > 0.0005)) requestAnimationFrame(quadro);
-    else rodando = false;
+    if (p > 0.72) root.classList.add("intro-reveal"); // o título do Início começa a entrar
+    // saiu do túnel: a abertura some e a página é liberada, já no Início
+    if (p >= 0.985 || camera.position.z < END_Z - 3) return terminar();
+    renderer.render(scene, camera);
+    requestAnimationFrame(quadro);
   }
-
-  // Link direto para uma seção (ex.: /#contato): a rolagem suave do navegador pode parar
-  // alguns pixels fora quando imagens terminam de carregar no caminho; aqui ela é corrigida.
-  if (location.hash.length > 1) {
-    const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    let vezes = 0, timer = 0;
-    const corrigir = () => {
-      if (!el || el === section || vezes++ > 6) return;
-      const d = el.getBoundingClientRect().top - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
-      if (Math.abs(d) > 3) window.scrollTo({ top: scrollY + d, behavior: "instant" });
-    };
-    const agendar = () => { clearTimeout(timer); timer = setTimeout(corrigir, 250); };
-    addEventListener("load", () => { agendar(); addEventListener("scroll", agendar, { passive: true }); setTimeout(() => removeEventListener("scroll", agendar), 4000); }, { once: true });
-    addEventListener("pointerdown", () => { vezes = 99; }, { once: true });
-    addEventListener("wheel", () => { vezes = 99; }, { once: true, passive: true });
-    addEventListener("touchstart", () => { vezes = 99; }, { once: true, passive: true });
+  function terminar() {
+    root.classList.add("intro-reveal", "intro-done");
+    root.classList.remove("intro-playing", "has-intro3d");
+    try { renderer.dispose(); renderer.forceContextLoss(); } catch (e) {} // libera a placa de vídeo
   }
 
   // Prepara todos os materiais antes (o túnel e a saída travavam na primeira vez que apareciam).
@@ -408,11 +351,12 @@ function iniciar() {
     [tunnel.visible, exitWindow.visible] = antes;
   }
 
-  canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); desligar(); });
-  pedirQuadro();
+  canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); if (tocando()) desligar(); });
   requestAnimationFrame(() => {
     section.classList.add("is-ready");
-    inicioEntrada = performance.now() + 450; // segura a logo reta um instante antes de ir para o fundo
-    pedirQuadro();
+    T0 = performance.now();
+    inicioEntrada = T0 + 450; // segura a logo reta um instante antes de ir para o fundo
+    ultimo = T0;
+    requestAnimationFrame(quadro);
   });
 }

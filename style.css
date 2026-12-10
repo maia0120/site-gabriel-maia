@@ -481,10 +481,11 @@ footer a:hover{color:var(--accent)}
 .vid figcaption b{color:var(--text);font-weight:650}
 
 /* ================= Abertura 3D (index.html, #abertura; código em intro3d.js) ================= */
+/* Animação automática por cima da página. A saída do túnel mostra o Início, que já está no lugar. */
 .intro3d{display:none}
-/* margem negativa: o Início começa embaixo da abertura e aparece pela saída do túnel */
-.has-intro3d .intro3d{display:block;position:relative;height:640vh;margin-bottom:-100vh;margin-bottom:-100svh;pointer-events:none}
-.intro3d-stage{position:sticky;top:0;z-index:5;height:100vh;height:100svh;overflow:hidden;pointer-events:none}
+.has-intro3d .intro3d{display:block;position:fixed;inset:0;z-index:100;pointer-events:none}
+html.intro-playing,html.intro-playing body{overflow:hidden;overscroll-behavior:none}
+.intro3d-stage{position:absolute;inset:0;overflow:hidden}
 .intro3d-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0}
 .intro3d.is-ready .intro3d-canvas{opacity:1}
 /* logo reta (2D) da entrada: mesmo tamanho e formato com que a placa 3D começa */
@@ -492,15 +493,5 @@ footer a:hover{color:var(--accent)}
 .intro3d-fallback span{display:grid;place-items:center;width:min(92vw,66vw + 40px,calc((100svh - 140px) * 1.606),1100px);aspect-ratio:652/406;border-radius:12.3%/19.7%;background:var(--accent)}
 .intro3d-fallback img{display:block;width:72.9%;height:auto}
 .intro3d.is-ready .intro3d-fallback{opacity:0;transition:opacity .15s linear}
-.intro3d-hint{position:absolute;left:50%;bottom:34px;margin:0;transform:translateX(-50%);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:12px}
-.intro3d-hint::after{content:"";width:1px;height:38px;background:linear-gradient(var(--accent),transparent);animation:introHint 1.8s var(--ease) infinite;transform-origin:top}
-@keyframes introHint{0%{transform:scaleY(0);opacity:1}70%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
-/* durante o túnel o Início fica parado no topo, embaixo da abertura */
-/* durante o túnel o Início fica parado no topo (transform posto pelo intro3d.js) */
-.has-intro3d #inicio{scroll-margin-top:0}
-@media (max-width:760px){
-  .has-intro3d .intro3d{height:560vh}
-  .intro3d-hint{bottom:40px}
-}
 /* o título do Início entra quando ele começa a aparecer pela saída do túnel */
 .has-intro3d:not(.intro-reveal) .hero h1 .line span{animation-play-state:paused}
