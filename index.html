@@ -10,6 +10,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>
+/* Abertura 3D: só liga com WebGL e sem "reduzir movimento" no aparelho */
+(function(){var d=document.documentElement;try{if(window.WebGLRenderingContext&&"noModule" in HTMLScriptElement.prototype&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("has-intro3d")}catch(e){}})();
+</script>
+<script type="module" src="intro3d.js" onerror="document.documentElement.classList.remove('has-intro3d')"></script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -32,6 +37,18 @@
 </header>
 
 <main id="conteudo">
+
+<!-- ================= ABERTURA 3D (intro3d.js; some sozinha sem WebGL ou com "reduzir movimento") ================= -->
+<section id="abertura" class="intro3d" aria-label="Abertura: GMA Soluções Digitais">
+  <div class="intro3d-stage">
+    <canvas class="intro3d-canvas" aria-hidden="true"></canvas>
+    <div class="intro3d-fallback" aria-hidden="true"><span><img src="img/gma-logo.svg" alt="" width="216" height="112"></span></div>
+    <p class="intro3d-title"><b>GMA</b> Soluções Digitais</p>
+    <p class="intro3d-hint" aria-hidden="true">Role para explorar</p>
+    <a class="intro3d-skip" href="#inicio">Pular abertura</a>
+    <div class="intro3d-veil" aria-hidden="true"></div>
+  </div>
+</section>
 
 <!-- ================= INÍCIO ================= -->
 <section id="inicio" class="hero">

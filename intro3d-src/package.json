@@ -1,0 +1,9 @@
+{
+  "name": "gma-intro3d",
+  "private": true,
+  "description": "Fonte da abertura 3D (gera ../intro3d.js)",
+  "scripts": {
+    "build": "esbuild intro3d.js --bundle --minify --format=esm --target=es2019 --legal-comments=eof --outfile=../intro3d.js"
+  },
+  "devDependencies": { "esbuild": "^0.25.0", "three": "0.187.0" }
+}

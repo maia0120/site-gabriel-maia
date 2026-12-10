@@ -1,2 +1,5 @@
 # Código do Google Apps Script: não faz parte do site publicado
 agenda-backend/
+
+# Fonte da abertura 3D (o site usa só o intro3d.js gerado)
+intro3d-src/
