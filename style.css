@@ -275,10 +275,12 @@ section{scroll-margin-top:66px}
 .cf-prev{left:max(12px,calc(50% - 330px - 26px))}
 .cf-next{right:max(12px,calc(50% - 330px - 26px))}
 .cf-single .cf-arrow{display:none}
+.cf-single .cf-stage{cursor:default}
+#projetos{overflow-x:clip}
 .cf-dots{display:flex;justify-content:center;gap:8px;margin-top:18px}
 .cf-dots button{width:9px;height:9px;padding:0;border-radius:999px;border:0;background:var(--line-2);cursor:pointer;transition:width .35s var(--ease),background .35s}
 .cf-dots button[aria-current="true"]{width:28px;background:var(--accent)}
-.cf-single + .cf-dots{display:none}
+.cf-block:has(.cf-single) .cf-dots,.cf-single + .cf-dots{display:none}
 .slot{border:1.5px dashed var(--line-2);border-radius:22px;padding:clamp(28px,4vw,44px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
 .slot b{display:block;font-size:22px;font-weight:650;letter-spacing:-.02em}
 .slot p{color:var(--muted);margin-top:4px;max-width:34em}

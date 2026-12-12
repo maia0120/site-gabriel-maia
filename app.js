@@ -46,7 +46,7 @@ const CATEGORIAS = [
 
 /* Projetos (os primeiros da lista aparecem primeiro). Para adicionar, copie este modelo:
   {
-    nome: "", categoria: "sites",  // sites | sistemas | design
+    nome: "", categoria: "sites",  // sites (Portfólio de sites) | design (Estratégias e apresentações) | sistemas (Sistemas)
     tipo: "terceiros",             // proprio | terceiros
     descricao: "", objetivo: "", problema: "", solucao: "",
     imagens: ["img/projeto.webp"], ferramentas: ["Claude", "Lovable"], link: "https://..."
@@ -295,9 +295,13 @@ certDlg.addEventListener("close", () => certFocus && certFocus.focus());
 
 if ($("#projetos .cf")) {
 /* ---------- Portfólio: dois carrosséis 3D (coverflow) ---------- */
+/* Cada bloco mostra os projetos da sua categoria (campo "categoria" em PROJETOS).
+   Para incluir um projeto num bloco, basta adicioná-lo em PROJETOS com a categoria certa.
+   Com 1 projeto aparece um cartão fixo; com 2 ou mais, o carrossel 3D liga sozinho. */
 const GRUPOS = {
-  sites: p => p.categoria === "sites" || p.categoria === "sistemas",
-  apresentacoes: p => p.categoria === "design",
+  sites:       p => p.categoria === "sites",
+  estrategias: p => p.categoria === "design",
+  sistemas:    p => p.categoria === "sistemas",
 };
 const nomeCat = id => (CATEGORIAS.find(c => c.id === id) || {}).nome || "";
 const nomeTipo = t => t === "proprio" ? "Projeto próprio" : "Trabalho para terceiros";
@@ -327,7 +331,7 @@ function carrossel(root){
   track.innerHTML = lista.map(cartao).join("");
   const cards = $$(".cf-card", track), n = cards.length;
   dots.innerHTML = lista.map((p, i) => `<button type="button" aria-label="${esc(p.nome)}"></button>`).join("");
-  if (n < 2) root.classList.add("cf-single");
+  if (n < 2) { root.classList.add("cf-single"); $(".cf-stage", root).removeAttribute("tabindex"); }
   let atual = 0, antes = null;
   const rel = i => { let d = ((i - atual) % n + n) % n; if (d > n / 2) d -= n; if (n === 2 && d === -1) d = 1; return d; };
 
