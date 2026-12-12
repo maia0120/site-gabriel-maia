@@ -43,6 +43,8 @@ Dois grupos em lista editorial que abre ao clicar: **Construir no digital** (Sit
 - Sem promessas de seguidores, vendas ou faturamento.
 
 ## Recursos interativos já implementados
+**Ordem da página (index.html):** Início (hero), Serviços, Projetos, Meu SaaS, Contato, Sobre mim, Conhecimentos, rodapé. O menu do topo segue a mesma ordem.
+
 Laboratório de ideias no topo (etapas do processo, inclusive apresentação e Instagram), lista de serviços expansível, abas em Conhecimentos, certificados com visualização ampliada, portfólio em **três carrosséis 3D (coverflow)**, nesta ordem: "Portfólio de sites" (categoria `sites`), "Estratégias e apresentações" (categoria `design`) e "Sistemas" (categoria `sistemas`). Com 1 projeto o bloco mostra um cartão fixo, sem setas nem bolinhas; com 2 ou mais o carrossel liga sozinho. `#projetos` tem `overflow-x:clip` para nenhum carrossel criar rolagem lateral, com setas, bolinhas, arrastar no celular/mouse e teclado; "Ver detalhes" abre o diálogo (a ordem da lista `PROJETOS` é a ordem no carrossel; sem filtros nem "Ver mais projetos"), alternância das telas do SaaS, simulador "quanto sobrou?" (ilustrativo), seletor de planos, barra de progresso de leitura e destaque da seção atual no menu.
 
 ## Pendências

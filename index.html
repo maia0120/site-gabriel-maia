@@ -29,12 +29,12 @@ setTimeout(function(){if(!window.__intro3dStarted)d.classList.remove("has-intro3
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
     <nav class="nav-links" id="navLinks" aria-label="Seções">
       <a href="#inicio">Início</a>
-      <a href="#sobre">Sobre mim</a>
       <a href="#servicos">Serviços</a>
-      <a href="#conhecimentos">Conhecimentos</a>
       <a href="#projetos">Projetos</a>
       <a href="#saas">Meu SaaS</a>
       <a href="#contato">Contato</a>
+      <a href="#sobre">Sobre mim</a>
+      <a href="#conhecimentos">Conhecimentos</a>
     </nav>
   </div>
 </header>
@@ -83,37 +83,6 @@ setTimeout(function(){if(!window.__intro3dStarted)d.classList.remove("has-intro3
         <p id="labOut">Cada projeto passa por essas etapas, com a IA como parceira e a revisão sempre minha.</p>
         <a class="btn btn-accent" href="#contato">Conversar sobre isso</a>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= SOBRE ================= -->
-<section id="sobre" class="sec">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 class="sec-title reveal">Sobre mim</h2>
-    </div>
-    <div class="about">
-      <div class="reveal">
-        <p class="about-quote">Acredito que a tecnologia deve <mark class="hl">facilitar processos, resolver problemas</mark> e criar oportunidades.</p>
-        <p>Gabriel Maia Araújo</p>
-      </div>
-      <div class="about-text reveal">
-        <p><strong>Olá! Sou Gabriel Maia Araújo</strong>, empreendedor digital e entusiasta de tecnologia, inovação e inteligência artificial.</p>
-        <p>Minha trajetória começou pelo interesse em marketing digital, informática e gestão empresarial. Buscando novas formas de aplicar esses conhecimentos, encontrei no desenvolvimento de soluções digitais com IA uma forma de <strong>transformar ideias em projetos reais</strong>.</p>
-        <p>Hoje crio sites, landing pages e sistemas usando ferramentas de inteligência artificial, explorando novas possibilidades e aprimorando minhas habilidades a cada projeto.</p>
-        <p>Meu objetivo não é só desenvolver produtos, mas <strong>entender necessidades</strong> e construir soluções que façam diferença. Estou construindo essa trajetória com criatividade, dedicação, aprendizado contínuo e vontade de inovar.</p>
-      </div>
-    </div>
-    <figure class="vid reveal">
-      <div class="vid-frame"><video controls playsinline preload="none" poster="video/apresentacao-gma.webp" aria-label="Vídeo de apresentação da GMA Soluções Digitais"><source src="video/apresentacao-gma.mp4" type="video/mp4"></video></div>
-      <figcaption><b>Em vídeo</b><span>Quem eu sou e como eu trabalho, em menos de um minuto.</span></figcaption>
-    </figure>
-    <div class="pillars">
-      <div class="pillar reveal"><b>Criatividade</b><span>Cada projeto pede uma solução pensada para ele.</span></div>
-      <div class="pillar reveal"><b>Dedicação</b><span>Testo, reviso e ajusto até funcionar.</span></div>
-      <div class="pillar reveal"><b>Aprendizado</b><span>Ferramentas novas todo mês, estudo constante.</span></div>
-      <div class="pillar reveal"><b>Inovação</b><span>IA aplicada a problemas do dia a dia.</span></div>
     </div>
   </div>
 </section>
@@ -186,59 +155,6 @@ setTimeout(function(){if(!window.__intro3dStarted)d.classList.remove("has-intro3
       <p>Às vezes o que falta não é a ideia, <em>é uma forma profissional de mostrá-la.</em><small>Sem promessas de números mágicos: o foco é clareza, organização e boa apresentação.</small></p>
       <a class="btn btn-dark" href="#contato" data-ideia="Ainda não sei qual serviço">Não sei qual escolher</a>
     </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= CONHECIMENTOS ================= -->
-<section id="conhecimentos" class="sec paper">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 class="sec-title reveal">Conhecimentos</h2>
-      <p class="sec-intro reveal">O que eu faço hoje, com quais ferramentas e de onde vem a minha base. Escolha uma área.</p>
-    </div>
-
-    <div class="k-grid">
-      <div class="k-tabs" role="tablist" aria-label="Áreas de conhecimento" id="kTabs">
-        <button class="k-tab" role="tab" id="t-dev" aria-controls="p-dev" aria-selected="true">Desenvolvimento digital<span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
-        <button class="k-tab" role="tab" id="t-ia" aria-controls="p-ia" aria-selected="false" tabindex="-1">Inteligência artificial<span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
-        <button class="k-tab" role="tab" id="t-des" aria-controls="p-des" aria-selected="false" tabindex="-1">Design e comunicação<span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
-        <button class="k-tab" role="tab" id="t-mkt" aria-controls="p-mkt" aria-selected="false" tabindex="-1">Marketing digital<span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
-      </div>
-
-      <div>
-        <div class="k-panel" role="tabpanel" id="p-dev" aria-labelledby="t-dev">
-          <h3>Do rascunho ao projeto no ar.</h3>
-          <p>Não sou programador tradicional. Construo projetos funcionais conduzindo ferramentas de IA: descrevo o que precisa ser feito, avalio o resultado e corrijo o caminho até chegar em algo que funcione.</p>
-          <ul class="chips"><li>Sites</li><li>Landing pages</li><li>Sistemas com IA</li><li>SaaS</li><li>Vibe coding</li></ul>
-        </div>
-        <div class="k-panel" role="tabpanel" id="p-ia" aria-labelledby="t-ia" hidden>
-          <h3>A IA como parceira de trabalho.</h3>
-          <p>Uso inteligência artificial em todo o processo. As decisões e a revisão continuam sendo minhas.</p>
-          <ol class="ai-flow">
-            <li><b>1</b>Organizar as ideias</li>
-            <li><b>2</b>Construir</li>
-            <li><b>3</b>Analisar</li>
-            <li><b>4</b>Aprimorar</li>
-          </ol>
-          <ul class="chips"><li>Claude</li><li>ChatGPT</li><li>Gemini</li><li>Lovable</li></ul>
-        </div>
-        <div class="k-panel" role="tabpanel" id="p-des" aria-labelledby="t-des" hidden>
-          <h3>Informação clara, bem apresentada.</h3>
-          <p>Tenho interesse e conhecimentos na criação e organização visual de projetos digitais, buscando apresentar informações de forma clara, profissional e atrativa.</p>
-          <ul class="chips"><li>Organização visual</li><li>Design gráfico</li><li>Canva</li><li>Photoshop</li></ul>
-        </div>
-        <div class="k-panel" role="tabpanel" id="p-mkt" aria-labelledby="t-mkt" hidden>
-          <h3>Comunicar bem o que foi construído.</h3>
-          <p>Tenho conhecimentos em marketing digital e comunicação, que aplico na apresentação de projetos e negócios: mostrar uma ideia com clareza e para quem ela é.</p>
-          <p class="k-note">Não trabalho com gestão de tráfego nem prometo resultados de vendas.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="certs">
-      <div class="certs-head"><h3>Formação e certificados</h3><span>Clique em um certificado para ver em tamanho real</span></div>
-      <div class="cert-list" id="certList"></div>
     </div>
   </div>
 </section>
@@ -324,6 +240,90 @@ setTimeout(function(){if(!window.__intro3dStarted)d.classList.remove("has-intro3
       <span class="ig-icos"><span class="ig-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></span><span class="ig-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg></span></span>
       <p><b>Acompanhe meu trabalho no Instagram e no TikTok</b>Publicações, novos projetos e bastidores. Para orçamentos e conversas, o caminho é o WhatsApp.</p>
       <div class="ig-btns"><a class="btn btn-line ig-link" href="#" target="_blank" rel="noopener">Instagram <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a><a class="btn btn-line tt-link" href="#" target="_blank" rel="noopener">TikTok <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOBRE ================= -->
+<section id="sobre" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title reveal">Sobre mim</h2>
+    </div>
+    <div class="about">
+      <div class="reveal">
+        <p class="about-quote">Acredito que a tecnologia deve <mark class="hl">facilitar processos, resolver problemas</mark> e criar oportunidades.</p>
+        <p>Gabriel Maia Araújo</p>
+      </div>
+      <div class="about-text reveal">
+        <p><strong>Olá! Sou Gabriel Maia Araújo</strong>, empreendedor digital e entusiasta de tecnologia, inovação e inteligência artificial.</p>
+        <p>Minha trajetória começou pelo interesse em marketing digital, informática e gestão empresarial. Buscando novas formas de aplicar esses conhecimentos, encontrei no desenvolvimento de soluções digitais com IA uma forma de <strong>transformar ideias em projetos reais</strong>.</p>
+        <p>Hoje crio sites, landing pages e sistemas usando ferramentas de inteligência artificial, explorando novas possibilidades e aprimorando minhas habilidades a cada projeto.</p>
+        <p>Meu objetivo não é só desenvolver produtos, mas <strong>entender necessidades</strong> e construir soluções que façam diferença. Estou construindo essa trajetória com criatividade, dedicação, aprendizado contínuo e vontade de inovar.</p>
+      </div>
+    </div>
+    <figure class="vid reveal">
+      <div class="vid-frame"><video controls playsinline preload="none" poster="video/apresentacao-gma.webp" aria-label="Vídeo de apresentação da GMA Soluções Digitais"><source src="video/apresentacao-gma.mp4" type="video/mp4"></video></div>
+      <figcaption><b>Em vídeo</b><span>Quem eu sou e como eu trabalho, em menos de um minuto.</span></figcaption>
+    </figure>
+    <div class="pillars">
+      <div class="pillar reveal"><b>Criatividade</b><span>Cada projeto pede uma solução pensada para ele.</span></div>
+      <div class="pillar reveal"><b>Dedicação</b><span>Testo, reviso e ajusto até funcionar.</span></div>
+      <div class="pillar reveal"><b>Aprendizado</b><span>Ferramentas novas todo mês, estudo constante.</span></div>
+      <div class="pillar reveal"><b>Inovação</b><span>IA aplicada a problemas do dia a dia.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONHECIMENTOS ================= -->
+<section id="conhecimentos" class="sec paper">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title reveal">Conhecimentos</h2>
+      <p class="sec-intro reveal">O que eu faço hoje, com quais ferramentas e de onde vem a minha base. Escolha uma área.</p>
+    </div>
+
+    <div class="k-grid">
+      <div class="k-tabs" role="tablist" aria-label="Áreas de conhecimento" id="kTabs">
+        <button class="k-tab" role="tab" id="t-dev" aria-controls="p-dev" aria-selected="true">Desenvolvimento digital<span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
+        <button class="k-tab" role="tab" id="t-ia" aria-controls="p-ia" aria-selected="false" tabindex="-1">Inteligência artificial<span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
+        <button class="k-tab" role="tab" id="t-des" aria-controls="p-des" aria-selected="false" tabindex="-1">Design e comunicação<span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
+        <button class="k-tab" role="tab" id="t-mkt" aria-controls="p-mkt" aria-selected="false" tabindex="-1">Marketing digital<span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
+      </div>
+
+      <div>
+        <div class="k-panel" role="tabpanel" id="p-dev" aria-labelledby="t-dev">
+          <h3>Do rascunho ao projeto no ar.</h3>
+          <p>Não sou programador tradicional. Construo projetos funcionais conduzindo ferramentas de IA: descrevo o que precisa ser feito, avalio o resultado e corrijo o caminho até chegar em algo que funcione.</p>
+          <ul class="chips"><li>Sites</li><li>Landing pages</li><li>Sistemas com IA</li><li>SaaS</li><li>Vibe coding</li></ul>
+        </div>
+        <div class="k-panel" role="tabpanel" id="p-ia" aria-labelledby="t-ia" hidden>
+          <h3>A IA como parceira de trabalho.</h3>
+          <p>Uso inteligência artificial em todo o processo. As decisões e a revisão continuam sendo minhas.</p>
+          <ol class="ai-flow">
+            <li><b>1</b>Organizar as ideias</li>
+            <li><b>2</b>Construir</li>
+            <li><b>3</b>Analisar</li>
+            <li><b>4</b>Aprimorar</li>
+          </ol>
+          <ul class="chips"><li>Claude</li><li>ChatGPT</li><li>Gemini</li><li>Lovable</li></ul>
+        </div>
+        <div class="k-panel" role="tabpanel" id="p-des" aria-labelledby="t-des" hidden>
+          <h3>Informação clara, bem apresentada.</h3>
+          <p>Tenho interesse e conhecimentos na criação e organização visual de projetos digitais, buscando apresentar informações de forma clara, profissional e atrativa.</p>
+          <ul class="chips"><li>Organização visual</li><li>Design gráfico</li><li>Canva</li><li>Photoshop</li></ul>
+        </div>
+        <div class="k-panel" role="tabpanel" id="p-mkt" aria-labelledby="t-mkt" hidden>
+          <h3>Comunicar bem o que foi construído.</h3>
+          <p>Tenho conhecimentos em marketing digital e comunicação, que aplico na apresentação de projetos e negócios: mostrar uma ideia com clareza e para quem ela é.</p>
+          <p class="k-note">Não trabalho com gestão de tráfego nem prometo resultados de vendas.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="certs">
+      <div class="certs-head"><h3>Formação e certificados</h3><span>Clique em um certificado para ver em tamanho real</span></div>
+      <div class="cert-list" id="certList"></div>
     </div>
   </div>
 </section>
