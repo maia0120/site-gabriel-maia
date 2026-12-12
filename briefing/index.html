@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Conte sobre o seu projeto · GMA Soluções Digitais</title>
-<meta name="description" content="Responda algumas perguntas rápidas sobre o seu site, apresentação ou planejamento de Instagram e envie direto para o WhatsApp do Gabriel.">
+<meta name="description" content="Responda algumas perguntas rápidas sobre o seu site, apresentação ou estratégia de redes sociais e envie direto para o WhatsApp do Gabriel.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#121316">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -80,7 +80,7 @@ textarea.field{min-height:104px;resize:vertical;line-height:1.45}
       <div class="chips big">
         <input type="radio" name="servico" id="s-site" value="Site ou landing page"><label for="s-site">Site ou landing page</label>
         <input type="radio" name="servico" id="s-apr" value="Apresentação ou proposta"><label for="s-apr">Apresentação ou proposta</label>
-        <input type="radio" name="servico" id="s-ig" value="Planejamento de Instagram"><label for="s-ig">Planejamento de Instagram</label>
+        <input type="radio" name="servico" id="s-ig" value="Planejamento / estratégia de redes sociais"><label for="s-ig">Planejamento / estratégia de redes sociais</label>
         <input type="radio" name="servico" id="s-out" value="Sistema ou outra ideia"><label for="s-out">Sistema ou outra ideia</label>
       </div>
       <p class="err">Escolha uma opção.</p>
@@ -186,8 +186,8 @@ textarea.field{min-height:104px;resize:vertical;line-height:1.45}
     </div>
 
     <!-- INSTAGRAM -->
-    <div class="block" data-for="Planejamento de Instagram">
-      <p class="block-title">Sobre o Instagram</p>
+    <div class="block" data-for="Planejamento / estratégia de redes sociais">
+      <p class="block-title">Sobre as redes sociais</p>
       <div class="q">
         <label class="lbl" for="perfil">@ do perfil</label>
         <input class="field" id="perfil" name="perfil" placeholder="@seunegocio">
@@ -306,7 +306,7 @@ textarea.field{min-height:104px;resize:vertical;line-height:1.45}
       t += "\n" + linha("Já tenho site", val("temsite")) + linha("No site o cliente deve", val("objetivo")) + linha("Site do portfólio que gostei", val("modelo")) + linha("Logo e fotos", val("fotos")) + linha("Instagram/site atual", val("redes")) + linha("Recursos a mais", val("extras"));
     } else if (s === "Apresentação ou proposta") {
       t += "\n" + linha("Apresentação para", val("publico")) + linha("Assunto e objetivo", val("assunto")) + linha("Conteúdo", val("conteudo"));
-    } else if (s === "Planejamento de Instagram") {
+    } else if (s === "Planejamento / estratégia de redes sociais") {
       t += "\n" + linha("Perfil", val("perfil")) + linha("O que me incomoda hoje", val("incomoda")) + linha("O que quero que o perfil passe", val("igobj"));
     } else {
       t += "\n" + linha("Minha ideia", val("ideia"));
