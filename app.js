@@ -43,8 +43,6 @@ const CATEGORIAS = [
   { id: "design",   nome: "Design e projetos digitais" },
 ];
 
-/* Quantos projetos aparecem de cada vez no portfólio. Os demais ficam no botão "Ver mais projetos". */
-const PROJETOS_POR_VEZ = 3;
 
 /* Projetos (os primeiros da lista aparecem primeiro). Para adicionar, copie este modelo:
   {
@@ -295,70 +293,104 @@ certDlg.addEventListener("click", e => { if (e.target === certDlg) certDlg.close
 certDlg.addEventListener("close", () => certFocus && certFocus.focus());
 }
 
-if ($("#projectList")) {
-/* ---------- Portfólio ---------- */
-const FILTROS = [
-  { id: "todos", nome: "Todos", teste: () => true },
-  ...CATEGORIAS.map(c => ({ id: c.id, nome: c.nome, teste: p => p.categoria === c.id })),
-  { id: "proprio",   nome: "Projetos próprios",        teste: p => p.tipo === "proprio" },
-  { id: "terceiros", nome: "Trabalhos para terceiros", teste: p => p.tipo === "terceiros" },
-];
-let filtroAtual = "todos", mostrando = PROJETOS_POR_VEZ;
+if ($("#projetos .cf")) {
+/* ---------- Portfólio: dois carrosséis 3D (coverflow) ---------- */
+const GRUPOS = {
+  sites: p => p.categoria === "sites" || p.categoria === "sistemas",
+  apresentacoes: p => p.categoria === "design",
+};
 const nomeCat = id => (CATEGORIAS.find(c => c.id === id) || {}).nome || "";
 const nomeTipo = t => t === "proprio" ? "Projeto próprio" : "Trabalho para terceiros";
 const badges = p => `<span class="badge">${esc(nomeCat(p.categoria))}</span><span class="badge ${p.tipo === "proprio" ? "own" : ""}">${nomeTipo(p.tipo)}</span>`;
 
-function renderFiltros(){
-  $("#filters").innerHTML = FILTROS.map(f => {
-    const n = PROJETOS.filter(f.teste).length;
-    return `<button type="button" data-f="${f.id}" aria-pressed="${f.id === filtroAtual}" ${n ? "" : "disabled"}>${esc(f.nome)}<em>${n}</em></button>`;
-  }).join("");
-}
-function renderProjetos(){
-  const f = FILTROS.find(x => x.id === filtroAtual);
-  const lista = PROJETOS.filter(f.teste), total = lista.length;
-  let html = lista.slice(0, mostrando).map((p, i) => {
-    const idx = PROJETOS.indexOf(p), capa = p.imagens && p.imagens[0];
-    return `<article class="proj${i >= mostrando - PROJETOS_POR_VEZ && mostrando > PROJETOS_POR_VEZ ? " proj-new" : ""}">
-      <div class="proj-img">${capa ? `<img src="${esc(capa)}" alt="Tela do projeto ${esc(p.nome)}" loading="lazy">` : ""}</div>
-      <div class="proj-body">
-        <div class="badges">${badges(p)}</div>
-        <h3>${esc(p.nome)}</h3>
-        ${p.descricao ? `<p>${esc(p.descricao)}</p>` : ""}
-        <div class="proj-actions">
-          <button class="btn btn-accent" type="button" data-open="${idx}">Ver detalhes</button>
-          ${p.destaque ? `<a class="btn btn-line" href="${esc(p.destaque)}">Ver apresentação</a>` : (p.link ? `<a class="btn btn-line" href="${esc(p.link)}" target="_blank" rel="noopener">Acessar ${ARROW}</a>` : "")}
-        </div>
+function cartao(p){
+  const idx = PROJETOS.indexOf(p), capa = p.imagens && p.imagens[0];
+  return `<article class="cf-card">
+    <div class="cf-img">${capa ? `<img src="${esc(capa)}" alt="Tela do projeto ${esc(p.nome)}" loading="lazy" draggable="false">` : ""}</div>
+    <div class="cf-body">
+      <div class="badges">${badges(p)}</div>
+      <h4>${esc(p.nome)}</h4>
+      ${p.descricao ? `<p>${esc(p.descricao)}</p>` : ""}
+      <div class="proj-actions">
+        <button class="btn btn-accent" type="button" data-open="${idx}">Ver detalhes</button>
+        ${p.destaque ? `<a class="btn btn-line" href="${esc(p.destaque)}">Ver apresentação</a>` : (p.link ? `<a class="btn btn-line" href="${esc(p.link)}" target="_blank" rel="noopener">Acessar ${ARROW}</a>` : "")}
       </div>
-    </article>`;
-  }).join("");
-  if (total > PROJETOS_POR_VEZ) {
-    const resta = total - Math.min(mostrando, total);
-    html += `<div class="proj-more"><span>Mostrando ${Math.min(mostrando, total)} de ${total} projetos</span>` +
-      (resta ? `<button class="btn btn-line" type="button" data-more>Ver mais projetos <em>+${Math.min(resta, PROJETOS_POR_VEZ)}</em></button>`
-             : `<button class="btn btn-line" type="button" data-less>Mostrar menos</button>`) + `</div>`;
-  }
-  if (filtroAtual === "todos") html += `<div class="slot"><div><b>Próximo projeto pode ser o&nbsp;seu</b><p>Tem um negócio que precisa aparecer melhor na internet ou uma ideia que ainda está no papel? Me conte o que você imagina e eu cuido de tudo: do primeiro rascunho ao site, landing page ou sistema funcionando no ar.</p></div><a class="btn btn-line" href="briefing/">Quero um projeto</a></div>`;
-  $("#projectList").innerHTML = html || `<p class="empty">Ainda não há projetos nesta categoria.</p>`;
+    </div>
+  </article>`;
 }
-$("#filters").addEventListener("click", e => {
-  const b = e.target.closest("button[data-f]"); if (!b || b.disabled) return;
-  filtroAtual = b.dataset.f; mostrando = PROJETOS_POR_VEZ; renderFiltros(); renderProjetos();
-});
-$("#projectList").addEventListener("click", e => {
-  if (e.target.closest("[data-more]")) {
-    const primeiroNovo = mostrando;
-    mostrando += PROJETOS_POR_VEZ; renderProjetos();
-    const novo = $$("#projectList .proj")[primeiroNovo];
-    if (novo) novo.querySelector("[data-open]").focus({ preventScroll: true });
-  } else if (e.target.closest("[data-less]")) {
-    mostrando = PROJETOS_POR_VEZ; renderProjetos();
-    $("#projetos").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
-    $("#filters [aria-pressed='true']").focus({ preventScroll: true });
+
+function carrossel(root){
+  const lista = PROJETOS.filter(GRUPOS[root.dataset.cf] || (() => false));
+  const bloco = root.closest(".cf-block");
+  if (!lista.length) { bloco.hidden = true; return; }
+  const track = $(".cf-track", root), stage = $(".cf-stage", root), dots = $(".cf-dots", bloco);
+  track.innerHTML = lista.map(cartao).join("");
+  const cards = $$(".cf-card", track), n = cards.length;
+  dots.innerHTML = lista.map((p, i) => `<button type="button" aria-label="${esc(p.nome)}"></button>`).join("");
+  if (n < 2) root.classList.add("cf-single");
+  let atual = 0, antes = null;
+  const rel = i => { let d = ((i - atual) % n + n) % n; if (d > n / 2) d -= n; if (n === 2 && d === -1) d = 1; return d; };
+
+  function layout(){
+    const w = cards[0].offsetWidth, mobile = innerWidth < 700;
+    const passo = w * (mobile ? .5 : .58), passo2 = w * (mobile ? .3 : .42);
+    cards.forEach((c, i) => {
+      const d = rel(i), ad = Math.abs(d), sg = Math.sign(d);
+      const x = ad === 0 ? 0 : sg * (passo + (ad - 1) * passo2);
+      const z = -ad * (mobile ? 160 : 220), rot = -sg * Math.min(ad, 2) * (mobile ? 30 : 38);
+      const sc = ad === 0 ? 1 : (mobile ? .78 : .84) - (ad - 1) * .08;
+      if (antes && Math.abs(antes[i] - d) > 2) { c.style.transition = "none"; requestAnimationFrame(() => requestAnimationFrame(() => c.style.transition = "")); }
+      c.style.transform = `translateX(${x}px) translateZ(${z}px) rotateY(${rot}deg) scale(${sc})`;
+      c.style.zIndex = 10 - ad;
+      c.style.opacity = ad > 2 ? 0 : 1;
+      c.style.setProperty("--shade", ad === 0 ? 0 : Math.min(.35 + (ad - 1) * .25, .7));
+      c.classList.toggle("is-active", ad === 0);
+      c.setAttribute("aria-hidden", ad !== 0);
+      $$("a,button", c).forEach(el => el.tabIndex = ad === 0 ? 0 : -1);
+    });
+    antes = cards.map((c, i) => rel(i));
+    $$("button", dots).forEach((b, i) => b.setAttribute("aria-current", i === atual));
   }
-});
+  const ir = i => { atual = (i % n + n) % n; layout(); };
+  $(".cf-prev", root).addEventListener("click", () => ir(atual - 1));
+  $(".cf-next", root).addEventListener("click", () => ir(atual + 1));
+  dots.addEventListener("click", e => { const b = e.target.closest("button"); if (b) ir($$("button", dots).indexOf(b)); });
+  stage.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft") { e.preventDefault(); ir(atual - 1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); ir(atual + 1); }
+  });
+  // Arrastar (dedo ou mouse)
+  let x0 = null, y0 = 0, arrastou = false, id = null;
+  stage.addEventListener("pointerdown", e => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    x0 = e.clientX; y0 = e.clientY; arrastou = false; id = e.pointerId;
+  });
+  stage.addEventListener("pointermove", e => {
+    if (x0 === null || e.pointerId !== id) return;
+    const dx = e.clientX - x0;
+    if (!arrastou && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(e.clientY - y0)) { arrastou = true; stage.setPointerCapture(id); stage.classList.add("dragging"); }
+  });
+  const soltar = e => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0; x0 = null; stage.classList.remove("dragging");
+    if (arrastou && Math.abs(dx) > 40) ir(atual + (dx < 0 ? 1 : -1));
+  };
+  stage.addEventListener("pointerup", soltar);
+  stage.addEventListener("pointercancel", () => { x0 = null; stage.classList.remove("dragging"); });
+  // Depois de arrastar, não abre nada; clicar num cartão lateral traz ele para a frente
+  stage.addEventListener("click", e => {
+    if (arrastou) { e.preventDefault(); e.stopPropagation(); arrastou = false; return; }
+    const c = e.target.closest(".cf-card");
+    if (c && !c.classList.contains("is-active")) { e.preventDefault(); e.stopPropagation(); ir(cards.indexOf(c)); }
+  }, true);
+  addEventListener("resize", layout);
+  layout();
+}
+$$("#projetos .cf").forEach(carrossel);
+$("#projSlot").innerHTML = `<div class="slot"><div><b>Próximo projeto pode ser o&nbsp;seu</b><p>Tem um negócio que precisa aparecer melhor na internet ou uma ideia que ainda está no papel? Me conte o que você imagina e eu cuido de tudo: do primeiro rascunho ao site, landing page ou sistema funcionando no ar.</p></div><a class="btn btn-line" href="briefing/">Quero um projeto</a></div>`;
+
 const dlg = $("#projDialog"); let lastFocus = null;
-$("#projectList").addEventListener("click", e => {
+$("#projetos").addEventListener("click", e => {
   const b = e.target.closest("[data-open]"); if (!b) return;
   const p = PROJETOS[+b.dataset.open]; lastFocus = b;
   $("#dlgMeta").innerHTML = badges(p);
@@ -373,7 +405,6 @@ $("#projectList").addEventListener("click", e => {
 $("#dlgClose").addEventListener("click", () => dlg.close());
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 dlg.addEventListener("close", () => lastFocus && lastFocus.focus());
-renderFiltros(); renderProjetos();
 }
 
 if ($("#viewer")) {
