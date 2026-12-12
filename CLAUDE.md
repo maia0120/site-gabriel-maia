@@ -17,7 +17,7 @@ Tudo o que muda com frequência fica no bloco **CONTEÚDO EDITÁVEL**, no iníci
 - `PLANOS` e `SAAS_URL`: dados do SaaS.
 
 ## Página de briefing (`briefing/index.html`, endereço /briefing)
-Formulário curto ("Conte sobre o seu projeto") para o link da mensagem de ausência do WhatsApp Business. O cliente escolhe o serviço (site, apresentação, Instagram ou outra ideia), as perguntas mudam conforme a escolha, e o botão final abre o WhatsApp (5511993828372) com as respostas formatadas. Não tem servidor: nada é guardado fora do aparelho (só um rascunho no localStorage). Não pede preço nem fotos; fotos vão depois pela conversa. Os modelos citados são só os do portfólio. Link discreto no rodapé das páginas.
+Formulário curto ("Conte sobre o seu projeto") para o link da mensagem de ausência do WhatsApp Business. O cliente escolhe o serviço (site, apresentação, redes sociais ou outra ideia), as perguntas mudam conforme a escolha, e o botão final abre o WhatsApp (5511993828372) com as respostas formatadas. Não tem servidor: nada é guardado fora do aparelho (só um rascunho no localStorage). Não pede preço nem fotos; fotos vão depois pela conversa. Os modelos citados são só os do portfólio. Link discreto no rodapé das páginas.
 
 ## Regras do briefing (respeitar sempre)
 - Visual escuro, editorial, com personalidade. Nada de cara de site genérico de IA: sem gradientes roxos/azuis, brilhos, glassmorphism exagerado, elementos flutuantes ou grades repetitivas de cartões.
@@ -36,16 +36,18 @@ Gestor para Negócios & Pessoal: https://gestor-financeiro-two-flame.vercel.app/
 - O consultor com IA é ferramenta de apoio: não apresentá-lo como contador ou consultor profissional.
 
 ## Serviços (seção `#servicos`, depois de "Sobre mim")
-Dois grupos em lista editorial que abre ao clicar: **Construir no digital** (Sites, Landing pages, Sistemas com IA) e **Apresentar e planejar** (Apresentações e propostas, Planejamento de Instagram). Os botões "Quero…" (e o "Quero um projeto" do portfólio) levam ao briefing (`briefing/?servico=site|apr|ig|out`), que já abre com o serviço marcado.
-- Os serviços de apresentações e Instagram vêm de trabalhos reais feitos para clientes, mas **sem autorização para exibir**: não citar nomes de clientes, empresas ou mostrar os materiais até o Gabriel liberar.
+Dois grupos em lista editorial que abre ao clicar: **Construir no digital** (Sites, Landing pages, Sistemas com IA) e **Apresentar e planejar** (Apresentações e propostas, Planejamento / estratégia de redes sociais). Os botões "Quero…" (e o "Quero um projeto" do portfólio) levam ao briefing (`briefing/?servico=site|apr|ig|out`), que já abre com o serviço marcado.
+- Os serviços de apresentações e redes sociais vêm de trabalhos reais feitos para clientes, mas **sem autorização para exibir**: não citar nomes de clientes, empresas ou mostrar os materiais até o Gabriel liberar.
 - Exceção liberada pelo Gabriel: as 2 apresentações de propostas em Facilities estão no portfólio (`img/proj-facilities-a-*.webp` e `img/proj-facilities-b-*.webp`, um cartão para cada) **com nomes, logotipos, fotos de pessoas reais e textos internos borrados**. Nunca usar as versões sem borrão nem citar o nome da empresa ou das pessoas.
 - Exceção liberada pelo Gabriel (com permissão da dona): o planejamento de Instagram de um salão está no portfólio (`img/proj-estrategia-*.webp`), com contatos, endereço e nomes pessoais borrados.
 - Sem promessas de seguidores, vendas ou faturamento.
 
 ## Recursos interativos já implementados
+**Redes sociais, não "Instagram":** o serviço se chama "Planejamento / estratégia de redes sociais" em todo o site e no briefing. "Instagram" só aparece nos links do perfil do Gabriel (Instagram/TikTok).
+
 **Ordem da página (index.html):** Início (hero), Serviços, Projetos, Meu SaaS, Contato, Sobre mim, Conhecimentos, rodapé. O menu do topo segue a mesma ordem.
 
-Laboratório de ideias no topo (etapas do processo, inclusive apresentação e Instagram), lista de serviços expansível, abas em Conhecimentos, certificados com visualização ampliada, portfólio em **três carrosséis 3D (coverflow)**, nesta ordem: "Portfólio de sites" (categoria `sites`), "Estratégias e apresentações" (categoria `design`) e "Sistemas" (categoria `sistemas`). Com 1 projeto o bloco mostra um cartão fixo, sem setas nem bolinhas; com 2 ou mais o carrossel liga sozinho. `#projetos` tem `overflow-x:clip` para nenhum carrossel criar rolagem lateral, com setas, bolinhas, arrastar no celular/mouse e teclado; "Ver detalhes" abre o diálogo (a ordem da lista `PROJETOS` é a ordem no carrossel; sem filtros nem "Ver mais projetos"), alternância das telas do SaaS, simulador "quanto sobrou?" (ilustrativo), seletor de planos, barra de progresso de leitura e destaque da seção atual no menu.
+Laboratório de ideias no topo (etapas do processo, inclusive apresentação e redes sociais), lista de serviços expansível, abas em Conhecimentos, certificados com visualização ampliada, portfólio em **três carrosséis 3D (coverflow)**, nesta ordem: "Portfólio de sites" (categoria `sites`), "Estratégias e apresentações" (categoria `design`) e "Sistemas" (categoria `sistemas`). Com 1 projeto o bloco mostra um cartão fixo, sem setas nem bolinhas; com 2 ou mais o carrossel liga sozinho. `#projetos` tem `overflow-x:clip` para nenhum carrossel criar rolagem lateral, com setas, bolinhas, arrastar no celular/mouse e teclado; "Ver detalhes" abre o diálogo (a ordem da lista `PROJETOS` é a ordem no carrossel; sem filtros nem "Ver mais projetos"), alternância das telas do SaaS, simulador "quanto sobrou?" (ilustrativo), seletor de planos, barra de progresso de leitura e destaque da seção atual no menu.
 
 ## Pendências
 - O briefing original chegou cortado na seção de portfólio ("Enquanto não…"): confirmar com ele o comportamento final do portfólio e da seção de contato.

@@ -149,7 +149,7 @@ textarea.field{min-height:104px;resize:vertical;line-height:1.45}
         </div>
       </div>
       <div class="q">
-        <label class="lbl" for="redes">Instagram ou site atual do negócio</label>
+        <label class="lbl" for="redes">Redes sociais ou site atual do negócio</label>
         <input class="field" id="redes" name="redes" placeholder="Ex.: @seunegocio">
       </div>
       <div class="q">
@@ -185,11 +185,11 @@ textarea.field{min-height:104px;resize:vertical;line-height:1.45}
       </div>
     </div>
 
-    <!-- INSTAGRAM -->
+    <!-- REDES SOCIAIS -->
     <div class="block" data-for="Planejamento / estratégia de redes sociais">
       <p class="block-title">Sobre as redes sociais</p>
       <div class="q">
-        <label class="lbl" for="perfil">@ do perfil</label>
+        <label class="lbl" for="perfil">@ ou link dos perfis</label>
         <input class="field" id="perfil" name="perfil" placeholder="@seunegocio">
       </div>
       <div class="q">
@@ -303,7 +303,7 @@ textarea.field{min-height:104px;resize:vertical;line-height:1.45}
     var t = "Olá, Gabriel! Fiz o briefing no seu site:\n\n";
     t += linha("Preciso de", s) + linha("Nome", val("nome")) + linha("Negócio", val("negocio")) + linha("O que o negócio faz", val("ramo")) + linha("Cidade", val("cidade"));
     if (s === "Site ou landing page") {
-      t += "\n" + linha("Já tenho site", val("temsite")) + linha("No site o cliente deve", val("objetivo")) + linha("Site do portfólio que gostei", val("modelo")) + linha("Logo e fotos", val("fotos")) + linha("Instagram/site atual", val("redes")) + linha("Recursos a mais", val("extras"));
+      t += "\n" + linha("Já tenho site", val("temsite")) + linha("No site o cliente deve", val("objetivo")) + linha("Site do portfólio que gostei", val("modelo")) + linha("Logo e fotos", val("fotos")) + linha("Redes sociais/site atual", val("redes")) + linha("Recursos a mais", val("extras"));
     } else if (s === "Apresentação ou proposta") {
       t += "\n" + linha("Apresentação para", val("publico")) + linha("Assunto e objetivo", val("assunto")) + linha("Conteúdo", val("conteudo"));
     } else if (s === "Planejamento / estratégia de redes sociais") {
