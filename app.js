@@ -73,7 +73,7 @@ const PROJETOS = [
     nome: "Simulador de site",
     categoria: "sistemas",
     tipo: "proprio",
-    descricao: "Ferramenta em que o cliente monta uma prévia do site do próprio negócio e envia para mim pelo WhatsApp.",
+    descricao: "Veja como ficaria o seu site antes mesmo de eu fazer e me envie o seu projeto pelo WhatsApp.",
     objetivo: "Mostrar ao cliente como o site dele pode ficar antes mesmo da primeira conversa, sem cadastro e sem compromisso.",
     problema: "",
     solucao: "Formulário em 7 etapas (segmento, modelo, identidade, textos, serviços, contato e finalização) com a prévia do site mudando em tempo real, edição direta dos textos, visualização no celular e no computador e envio pelo WhatsApp com um link que abre a prévia exatamente como foi montada.",
