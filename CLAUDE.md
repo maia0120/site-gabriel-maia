@@ -9,6 +9,7 @@ A logo do cabeçalho é o arquivo vetorial `img/gma-logo.svg` (GMA + "SOLUÇÕES
 ## Onde editar o conteúdo
 Tudo o que muda com frequência fica no bloco **CONTEÚDO EDITÁVEL**, no início do `app.js`. Cada parte do script só roda se a seção dela existir na página (ex.: laboratório, certificados e portfólio só no `index.html`; telas, simulador e planos só no `gestor.html`).
 - `PROJETOS`: portfólio (há um modelo comentado). Campos vazios não aparecem na página.
+  Em Sistemas, além do Gestor, está o **Simulador de site** (https://seusite-gma.vercel.app/, repositório `maia0120/seusite-gma`, projeto próprio; capturas em `img/proj-simulador-*.webp`).
   Já inclui, além do Gestor, quatro sites para clientes liberados pelo Gabriel: Ely Fashion Hair, Adequar Ambientes Planejados, Big Lar e Studio Val Fashion (capturas em `img/proj-*.webp`). Ferramentas e "problema" ficaram vazios porque não foram informados. Cada um desses sites tem no rodapé um bloco "Site desenvolvido por:" com o botão amarelo pulsante "GMA Soluções Digitais", que leva a https://site-gabriel-maia.vercel.app/.
 - `CERTIFICADOS`: os três cursos do Instituto SIESP (2026, 144 h cada), com imagem e miniatura em `img/`.
 - `CONTATOS`: WhatsApp preenchido ((11) 99382-8372); TikTok ainda vazio (não aparece). **Sem e-mail**, por decisão do Gabriel. O link do WhatsApp abre com mensagem pronta citando o serviço ou a ideia escolhida no site.
@@ -36,7 +37,7 @@ Gestor para Negócios & Pessoal: https://gestor-financeiro-two-flame.vercel.app/
 - O consultor com IA é ferramenta de apoio: não apresentá-lo como contador ou consultor profissional.
 
 ## Serviços (seção `#servicos`, depois de "Sobre mim")
-Dois grupos em lista editorial que abre ao clicar: **Construir no digital** (Sites, Landing pages, Sistemas com IA) e **Apresentar e planejar** (Apresentações e propostas, Planejamento / estratégia de redes sociais). Os botões "Quero…" (e o "Quero um projeto" do portfólio) levam ao briefing (`briefing/?servico=site|apr|ig|out`), que já abre com o serviço marcado.
+Dois grupos em lista editorial que abre ao clicar: **Construir no digital** (Sites, Landing pages, Sistemas com IA) e **Apresentar e planejar** (Apresentações e propostas, Planejamento / estratégia de redes sociais). Os botões "Quero…" (e o "Quero um projeto" do portfólio) levam ao **Simulador de site** (`SIMULADOR_URL` = https://seusite-gma.vercel.app/, projeto separado), assim como o link "Conte sobre o seu projeto" do rodapé. A página `briefing/` continua existindo, mas nenhum botão aponta mais para ela.
 - Os serviços de apresentações e redes sociais vêm de trabalhos reais feitos para clientes, mas **sem autorização para exibir**: não citar nomes de clientes, empresas ou mostrar os materiais até o Gabriel liberar.
 - Exceção liberada pelo Gabriel: as 2 apresentações de propostas em Facilities estão no portfólio (`img/proj-facilities-a-*.webp` e `img/proj-facilities-b-*.webp`, um cartão para cada) **com nomes, logotipos, fotos de pessoas reais e textos internos borrados**. Nunca usar as versões sem borrão nem citar o nome da empresa ou das pessoas.
 - Exceção liberada pelo Gabriel (com permissão da dona): o planejamento de Instagram de um salão está no portfólio (`img/proj-estrategia-*.webp`), com contatos, endereço e nomes pessoais borrados.

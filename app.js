@@ -30,6 +30,9 @@ const CERTIFICADOS = [
 /* Instagram: só para publicações e portfólio. NÃO é canal de contato
    (o contato é pelo WhatsApp), por isso não entra em CONTATOS. */
 const INSTAGRAM_URL = "https://www.instagram.com/gabrielmaia.solucoes/";
+/* Simulador de site (projeto separado, repositório seusite-gma): destino de todos os botões "Quero…",
+   do "Quero um projeto" do portfólio e do link "Conte sobre o seu projeto" no rodapé. */
+const SIMULADOR_URL = "https://seusite-gma.vercel.app/";
 const TIKTOK_URL = "https://www.tiktok.com/@gabrielmaia.solucoes";
 
 const CONTATOS = [
@@ -65,6 +68,18 @@ const PROJETOS = [
     ferramentas: [],
     link: SAAS_URL,
     destaque: "#saas"
+  },
+  {
+    nome: "Simulador de site",
+    categoria: "sistemas",
+    tipo: "proprio",
+    descricao: "Ferramenta em que o cliente monta uma prévia do site do próprio negócio e envia para mim pelo WhatsApp.",
+    objetivo: "Mostrar ao cliente como o site dele pode ficar antes mesmo da primeira conversa, sem cadastro e sem compromisso.",
+    problema: "",
+    solucao: "Formulário em 7 etapas (segmento, modelo, identidade, textos, serviços, contato e finalização) com a prévia do site mudando em tempo real, edição direta dos textos, visualização no celular e no computador e envio pelo WhatsApp com um link que abre a prévia exatamente como foi montada.",
+    imagens: ["img/proj-simulador-1.webp", "img/proj-simulador-2.webp"],
+    ferramentas: [],
+    link: SIMULADOR_URL
   },
   {
     nome: "Estratégias e e-books sob medida pra você",
@@ -391,7 +406,7 @@ function carrossel(root){
   layout();
 }
 $$("#projetos .cf").forEach(carrossel);
-$("#projSlot").innerHTML = `<div class="slot"><div><b>Próximo projeto pode ser o&nbsp;seu</b><p>Tem um negócio que precisa aparecer melhor na internet ou uma ideia que ainda está no papel? Me conte o que você imagina e eu cuido de tudo: do primeiro rascunho ao site, landing page ou sistema funcionando no ar.</p></div><a class="btn btn-line" href="briefing/">Quero um projeto</a></div>`;
+$("#projSlot").innerHTML = `<div class="slot"><div><b>Próximo projeto pode ser o&nbsp;seu</b><p>Tem um negócio que precisa aparecer melhor na internet ou uma ideia que ainda está no papel? Me conte o que você imagina e eu cuido de tudo: do primeiro rascunho ao site, landing page ou sistema funcionando no ar.</p></div><a class="btn btn-line" href="${SIMULADOR_URL}">Quero um projeto</a></div>`;
 
 const dlg = $("#projDialog"); let lastFocus = null;
 $("#projetos").addEventListener("click", e => {
@@ -490,7 +505,7 @@ menuBtn.addEventListener("click", () => {
   menuBtn.setAttribute("aria-expanded", open); menuBtn.textContent = open ? "Fechar" : "Menu";
 });
 links.addEventListener("click", e => { if (e.target.tagName === "A" && links.classList.contains("open")) menuBtn.click(); });
-/* ---------- Serviços: abrir/fechar (os botões "Quero…" levam ao briefing com o serviço marcado) ---------- */
+/* ---------- Serviços: abrir/fechar (os botões "Quero…" levam ao Simulador de site (SIMULADOR_URL)) ---------- */
 $$(".svc-btn").forEach(b => b.addEventListener("click", () => {
   const item = b.closest(".svc"), abrir = !item.classList.contains("open");
   item.classList.toggle("open", abrir);
