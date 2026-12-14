@@ -37,6 +37,10 @@ const SIMULADOR_URL = "https://seusite-gma.vercel.app/";
    "Dois jeitos de começar" (Serviços) são montados com estes dois endereços:
    eu monto → site, cardápio ou ?combo=cardapio; Gabriel faz → ?caminho=gabriel ou ?combo=gabriel. */
 const CARDAPIO_URL = "https://seucardapio-gma.vercel.app/";
+/* Página "O que você quer criar?" (projeto/index.html): o cliente marca Site e/ou Cardápio com o (+)
+   e segue para o simulador certo (os dois = mesmo destino de "Site + cardápio"). Destino de
+   "Quero um projeto", "Quero um site", "Quero uma landing page", "Quero um cardápio" e do rodapé. */
+const PROJETO_URL = "projeto/";
 const TIKTOK_URL = "https://www.tiktok.com/@gabrielmaia.solucoes";
 
 const CONTATOS = [
@@ -422,7 +426,7 @@ function carrossel(root){
   layout();
 }
 $$("#projetos .cf").forEach(carrossel);
-$("#projSlot").innerHTML = `<div class="slot"><div><b>Próximo projeto pode ser o&nbsp;seu</b><p>Tem um negócio que precisa aparecer melhor na internet ou uma ideia que ainda está no papel? Me conte o que você imagina e eu cuido de tudo: do primeiro rascunho ao site, landing page ou sistema funcionando no ar.</p></div><a class="btn btn-line" href="${SIMULADOR_URL}">Quero um projeto</a></div>`;
+$("#projSlot").innerHTML = `<div class="slot"><div><b>Próximo projeto pode ser o&nbsp;seu</b><p>Tem um negócio que precisa aparecer melhor na internet ou uma ideia que ainda está no papel? Me conte o que você imagina e eu cuido de tudo: do primeiro rascunho ao site, landing page ou sistema funcionando no ar.</p></div><a class="btn btn-line" href="${PROJETO_URL}">Quero um projeto</a></div>`;
 
 const dlg = $("#projDialog"); let lastFocus = null;
 $("#projetos").addEventListener("click", e => {

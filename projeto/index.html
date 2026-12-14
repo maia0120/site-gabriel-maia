@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comece o seu projeto · GMA Soluções Digitais</title>
+<meta name="description" content="Escolha o que você quer criar: site, cardápio digital ou os dois juntos. Depois é só montar do seu jeito ou pedir para o Gabriel fazer do zero.">
+<meta name="theme-color" content="#121316">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+.pj-top .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.pj-top .back{color:var(--soft);text-decoration:none;font-size:15px}
+.pj-top .back:hover{color:var(--accent)}
+.pj{max-width:760px;margin:0 auto;padding:clamp(36px,6vw,72px) var(--gut) 64px}
+.pj-kick{font-size:13px;font-weight:650;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.pj h1{margin-top:12px;font-weight:750;font-size:clamp(38px,6.4vw,62px);line-height:.98;letter-spacing:-.04em;font-variation-settings:"opsz" 96}
+.pj h1 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--accent)}
+.pj-lead{margin-top:18px;color:var(--soft);font-size:18px;max-width:34em}
+
+.pj-list{margin-top:clamp(32px,5vw,48px);border-top:1px solid var(--line-2)}
+.pj-item{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:clamp(12px,2.4vw,24px);align-items:center;padding:clamp(20px,3vw,28px) 0;border-bottom:1px solid var(--line-2);transition:background .25s}
+.pj-num{font-family:var(--serif);font-size:20px;color:var(--muted);transition:color .25s}
+.pj-item h2{font-weight:700;font-size:clamp(24px,3vw,34px);line-height:1.05;letter-spacing:-.03em;font-variation-settings:"opsz" 72}
+.pj-item p{margin-top:6px;color:var(--muted);font-size:15.5px;max-width:32em}
+.pj-add{display:inline-flex;align-items:center;gap:10px;padding:12px 18px 12px 14px;border-radius:999px;border:1.5px solid var(--line-2);background:none;color:var(--text);font:inherit;font-weight:600;font-size:15px;cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
+.pj-add:hover{border-color:var(--text)}
+.pj-add:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.pj-add i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1.5px solid currentColor;transition:transform .3s var(--ease)}
+.pj-add svg{width:12px;height:12px}
+.pj-add .ok{display:none}
+.pj-item.on .pj-num{color:var(--accent)}
+.pj-item.on .pj-add{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.pj-item.on .pj-add .mais{display:none}
+.pj-item.on .pj-add .ok{display:block}
+
+.pj-fim{margin-top:36px;padding:clamp(22px,3vw,30px);border-radius:20px;background:var(--paper);color:var(--paper-ink)}
+.pj-fim h3{font-size:clamp(22px,2.6vw,28px);font-weight:750;letter-spacing:-.02em;line-height:1.1}
+.pj-fim p{margin-top:8px;font-size:15.5px;color:#4A4B50;max-width:36em}
+.pj-fim .btn{margin-top:18px}
+.pj-fim .btn[aria-disabled="true"]{background:#D9D5CB;color:#8A8A8F;pointer-events:none}
+.pj-fim .btn svg{width:18px;height:18px}
+.pj-outro{margin-top:26px;color:var(--muted);font-size:15px}
+.pj-outro a{color:var(--soft)}
+.pj-outro a:hover{color:var(--accent)}
+@media (max-width:560px){
+  .pj-item{grid-template-columns:minmax(0,1fr) auto}
+  .pj-num{display:none}
+  .pj-add{padding:10px}
+  .pj-add span{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav pj-top">
+  <div class="wrap">
+    <a class="mark" href="../index.html"><i aria-hidden="true"><img src="../img/gma-logo.svg" alt="" width="54" height="28"></i>Gabriel Maia Araújo</a>
+    <a class="back" href="../index.html#servicos">Ver o site</a>
+  </div>
+</header>
+
+<main class="pj">
+  <p class="pj-kick">Seu projeto</p>
+  <h1>O que você quer <em>criar?</em></h1>
+  <p class="pj-lead">Toque no <b>+</b> do que você precisa. Pode escolher um só ou os dois: o cardápio pode entrar como uma seção do seu site.</p>
+
+  <div class="pj-list" id="lista">
+    <div class="pj-item" data-servico="site">
+      <span class="pj-num">01</span>
+      <div><h2>Site</h2><p>Uma presença profissional na internet, para o seu negócio ser encontrado e lembrado.</p></div>
+      <button class="pj-add" type="button" aria-pressed="false" aria-label="Adicionar site"><i aria-hidden="true"><svg class="mais" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 1v12M1 7h12"/></svg><svg class="ok" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7.5l3.2 3L12 3.5"/></svg></i><span>Adicionar</span></button>
+    </div>
+    <div class="pj-item" data-servico="cardapio">
+      <span class="pj-num">02</span>
+      <div><h2>Cardápio digital</h2><p>O cliente monta o pedido com carrinho e opções e envia direto para o seu WhatsApp.</p></div>
+      <button class="pj-add" type="button" aria-pressed="false" aria-label="Adicionar cardápio digital"><i aria-hidden="true"><svg class="mais" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 1v12M1 7h12"/></svg><svg class="ok" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7.5l3.2 3L12 3.5"/></svg></i><span>Adicionar</span></button>
+    </div>
+  </div>
+
+  <div class="pj-fim" aria-live="polite">
+    <h3 id="fimTit">Escolha pelo menos um.</h3>
+    <p id="fimTx">No próximo passo você decide: montar do seu jeito no simulador, vendo a prévia na hora, ou pedir para eu fazer do zero.</p>
+    <a class="btn btn-dark" id="btnContinuar" href="#" aria-disabled="true">Continuar <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+  </div>
+
+  <p class="pj-outro">Procura outra coisa, como apresentação, estratégia de redes sociais ou sistema? <a href="../index.html#servicos">Veja todos os serviços</a>.</p>
+</main>
+
+<script>
+(function () {
+  /* Destinos: os mesmos do site (SIMULADOR_URL e CARDAPIO_URL no app.js) */
+  var SIMULADOR_URL = "https://seusite-gma.vercel.app/";
+  var CARDAPIO_URL = "https://seucardapio-gma.vercel.app/";
+  var DESTINO = {
+    site: SIMULADOR_URL,
+    cardapio: CARDAPIO_URL,
+    ambos: SIMULADOR_URL + "?combo=cardapio"
+  };
+  var TEXTOS = {
+    "": ["Escolha pelo menos um.", "No próximo passo você decide: montar do seu jeito no simulador, vendo a prévia na hora, ou pedir para eu fazer do zero."],
+    site: ["Site", "Você vai para o simulador de site. Lá você escolhe: montar do seu jeito, vendo a prévia na hora, ou pedir para eu fazer do zero."],
+    cardapio: ["Cardápio digital", "Você vai para o simulador de cardápio. Lá você escolhe: montar do seu jeito, vendo a prévia na hora, ou pedir para eu fazer do zero."],
+    ambos: ["Site + cardápio", "Os dois juntos: o cardápio entra como uma seção do seu site. Lá você escolhe: montar do seu jeito, vendo a prévia na hora, ou pedir para eu fazer do zero."]
+  };
+  var itens = document.querySelectorAll(".pj-item"), btn = document.getElementById("btnContinuar");
+
+  function escolha() {
+    var s = Array.prototype.filter.call(itens, function (i) { return i.classList.contains("on"); }).map(function (i) { return i.dataset.servico; });
+    return s.length === 2 ? "ambos" : s[0] || "";
+  }
+  function atualizar() {
+    var e = escolha(), t = TEXTOS[e];
+    document.getElementById("fimTit").textContent = t[0];
+    document.getElementById("fimTx").textContent = t[1];
+    btn.href = e ? DESTINO[e] : "#";
+    btn.setAttribute("aria-disabled", e ? "false" : "true");
+    itens.forEach(function (i) {
+      var on = i.classList.contains("on"), b = i.querySelector(".pj-add");
+      b.setAttribute("aria-pressed", on);
+      b.querySelector("span").textContent = on ? "Adicionado" : "Adicionar";
+    });
+  }
+  itens.forEach(function (i) {
+    i.querySelector(".pj-add").addEventListener("click", function () { i.classList.toggle("on"); atualizar(); });
+  });
+  btn.addEventListener("click", function (ev) { if (!escolha()) ev.preventDefault(); });
+
+  /* ?servico=site ou ?servico=cardapio já chega com aquele item marcado */
+  var pre = new URLSearchParams(location.search).get("servico");
+  itens.forEach(function (i) { if (i.dataset.servico === pre) i.classList.add("on"); });
+  atualizar();
+})();
+</script>
+</body>
+</html>
