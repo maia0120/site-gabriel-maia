@@ -510,3 +510,29 @@ html.intro-playing,html.intro-playing body{overflow:hidden;overscroll-behavior:n
 .intro3d.is-ready .intro3d-fallback{opacity:0;transition:opacity .15s linear}
 /* o título do Início entra quando ele começa a aparecer pela saída do túnel */
 .has-intro3d:not(.intro-reveal) .hero h1 .line span{animation-play-state:paused}
+
+/* ---------- Serviços: dois jeitos de começar (simuladores ou "Gabriel faz") ---------- */
+.comecar{margin:0 0 clamp(56px,7vw,88px)}
+.comecar-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px 40px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line-2)}
+.comecar-head h3{font-size:13px;font-weight:650;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.comecar-head p{font-size:15px;color:var(--muted);max-width:36em}
+.comecar-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.cm-col{padding:clamp(24px,3vw,36px) clamp(20px,3vw,40px) 0 0}
+.cm-col+.cm-col{padding:clamp(24px,3vw,36px) 0 0 clamp(20px,3vw,40px);border-left:1px solid var(--line)}
+.cm-num{font-family:var(--serif);font-size:20px;color:var(--accent)}
+.cm-col h4{margin-top:6px;font-weight:700;font-size:clamp(24px,2.6vw,34px);line-height:1.08;letter-spacing:-.03em;font-variation-settings:"opsz" 72}
+.cm-col>p{margin-top:12px;color:var(--soft);font-size:16px;max-width:34em}
+.cm-links{margin-top:20px;border-top:1px solid var(--line)}
+.cm-link{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 2px;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .25s var(--ease)}
+.cm-link b{display:block;font-weight:650;font-size:17.5px}
+.cm-link small{display:block;margin-top:2px;font-size:14px;color:var(--muted)}
+.cm-link svg{flex:none;width:18px;height:18px;color:var(--muted);transition:transform .25s var(--ease),color .2s}
+.cm-link:hover{padding-left:10px}
+.cm-link:hover svg{transform:translateX(4px);color:var(--accent)}
+.cm-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.cm-col-gab .cm-link svg{color:var(--accent)}
+@media (max-width:760px){
+  .comecar-cols{grid-template-columns:1fr}
+  .cm-col,.cm-col+.cm-col{padding:28px 0 0;border-left:0}
+  .cm-col+.cm-col{margin-top:28px;border-top:1px solid var(--line-2)}
+}

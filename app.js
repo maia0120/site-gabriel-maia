@@ -33,6 +33,10 @@ const INSTAGRAM_URL = "https://www.instagram.com/gabrielmaia.solucoes/";
 /* Simulador de site (projeto separado, repositório seusite-gma): destino de todos os botões "Quero…",
    do "Quero um projeto" do portfólio e do link "Conte sobre o seu projeto" no rodapé. */
 const SIMULADOR_URL = "https://seusite-gma.vercel.app/";
+/* Simulador de cardápio (projeto separado, repositório seucardapio-gma). Os links do bloco
+   "Dois jeitos de começar" (Serviços) são montados com estes dois endereços:
+   eu monto → site, cardápio ou ?combo=cardapio; Gabriel faz → ?caminho=gabriel ou ?combo=gabriel. */
+const CARDAPIO_URL = "https://seucardapio-gma.vercel.app/";
 const TIKTOK_URL = "https://www.tiktok.com/@gabrielmaia.solucoes";
 
 const CONTATOS = [
@@ -511,6 +515,12 @@ $$(".svc-btn").forEach(b => b.addEventListener("click", () => {
   item.classList.toggle("open", abrir);
   b.setAttribute("aria-expanded", abrir);
 }));
+/* Links dos simuladores ("Dois jeitos de começar" e "Quero um cardápio") */
+const LINKS_SIM = {
+  monto:   { site: SIMULADOR_URL, cardapio: CARDAPIO_URL, combo: SIMULADOR_URL + "?combo=cardapio" },
+  gabriel: { site: SIMULADOR_URL + "?caminho=gabriel", cardapio: CARDAPIO_URL + "?caminho=gabriel", combo: CARDAPIO_URL + "?combo=gabriel" },
+};
+$$("[data-sim]").forEach(a => { const l = (LINKS_SIM[a.dataset.caminho] || {})[a.dataset.sim]; if (l) a.href = l; });
 $$("[data-ideia]").forEach(a => a.addEventListener("click", () => {
   $("#fromLab").innerHTML = "Serviço: <b>" + esc(a.dataset.ideia) + "</b>";
 }));
