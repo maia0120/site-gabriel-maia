@@ -86,6 +86,18 @@ const PROJETOS = [
     link: SIMULADOR_URL
   },
   {
+    nome: "Simulador de cardápio",
+    categoria: "sistemas",
+    tipo: "proprio",
+    descricao: "Monte o cardápio digital do seu negócio, teste o pedido como se fosse um cliente e me envie pelo WhatsApp.",
+    objetivo: "Mostrar ao dono do negócio como o cardápio dele pode ficar e funcionar antes da primeira conversa, sem cadastro e sem compromisso.",
+    problema: "",
+    solucao: "Formulário em 8 etapas (ramo, modelo, identidade, informações, pedidos, produtos, recursos e finalização) que já começa com produtos de exemplo do ramo. A prévia funciona de verdade: carrinho, opções como sabores e tamanhos, entrega ou retirada e aviso de aberto ou fechado. Também pode virar uma seção do site, no combo com o Simulador de site, e no final tudo vai pelo WhatsApp com um link que abre o projeto.",
+    imagens: ["img/proj-cardapio-1.webp", "img/proj-cardapio-2.webp"],
+    ferramentas: [],
+    link: CARDAPIO_URL
+  },
+  {
     nome: "Estratégias e e-books sob medida pra você",
     categoria: "design",
     tipo: "terceiros",
