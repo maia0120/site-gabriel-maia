@@ -45,8 +45,8 @@ Gestor para Negócios & Pessoal: https://gestor-financeiro-two-flame.vercel.app/
 O serviço **Cardápio digital** é o 02 de "Construir no digital" (o botão "Quero um cardápio" leva à página `/projeto` com o cardápio já marcado).
 Dois grupos em lista editorial que abre ao clicar: **Construir no digital** (Sites, Cardápio digital, Landing pages, Sistemas com IA) e **Apresentar e planejar** (Apresentações e propostas, Planejamento / estratégia de redes sociais). "Quero um site", "Quero uma landing page", "Quero um cardápio", o "Quero um projeto" do portfólio e o link "Conte sobre o seu projeto" do rodapé levam à página `/projeto`; os outros botões "Quero…" levam ao **Simulador de site** (`SIMULADOR_URL` = https://seusite-gma.vercel.app/, projeto separado). A página `briefing/` continua existindo, mas nenhum botão aponta mais para ela.
 - Os serviços de apresentações e redes sociais vêm de trabalhos reais feitos para clientes, mas **sem autorização para exibir**: não citar nomes de clientes, empresas ou mostrar os materiais até o Gabriel liberar.
-- Exceção liberada pelo Gabriel: as 2 apresentações de propostas em Facilities estão no portfólio (`img/proj-facilities-a-*.webp` e `img/proj-facilities-b-*.webp`, um cartão para cada) **com nomes, logotipos, fotos de pessoas reais e textos internos borrados**. Nunca usar as versões sem borrão nem citar o nome da empresa ou das pessoas.
 - Exceção liberada pelo Gabriel (com permissão da dona): o planejamento de Instagram de um salão está no portfólio (`img/proj-estrategia-*.webp`), com contatos, endereço e nomes pessoais borrados.
+- As 2 apresentações de Facilities (empresa de um cliente) foram **retiradas do portfólio a pedido do Gabriel**: não recolocar nem citar a empresa.
 - Sem promessas de seguidores, vendas ou faturamento.
 
 ## Recursos interativos já implementados

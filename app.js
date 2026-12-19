@@ -161,30 +161,6 @@ const PROJETOS = [
     ferramentas: [],
     link: "https://studio-val-fashion.vercel.app/"
   },
-  {
-    nome: "Apresentação: Gestão Integrada de Facilities",
-    categoria: "design",
-    tipo: "terceiros",
-    descricao: "Apresentação de propostas de organização, conservação e otimização de recursos para uma empresa. Nomes, logotipos e textos internos estão borrados para preservar o cliente.",
-    objetivo: "Organizar observações de campo e sugestões de melhoria em um material claro e profissional, apresentado à coordenação e ao RH.",
-    problema: "",
-    solucao: "17 páginas com capa, nota executiva e uma página por proposta, com títulos fortes, cartões, ícones, fotos ilustrativas e o mesmo padrão visual do início ao fim.",
-    imagens: ["img/proj-facilities-a-1.webp", "img/proj-facilities-a-2.webp", "img/proj-facilities-a-3.webp", "img/proj-facilities-a-4.webp", "img/proj-facilities-a-5.webp"],
-    ferramentas: [],
-    link: ""
-  },
-  {
-    nome: "Apresentação: Projetos e Propostas de Melhoria Contínua",
-    categoria: "design",
-    tipo: "terceiros",
-    descricao: "Apresentação de propostas de melhoria em limpeza, conservação, segurança e infraestrutura para uma empresa. Nomes, logotipos e textos internos estão borrados para preservar o cliente.",
-    objetivo: "Apresentar à coordenação e ao RH um plano de melhorias com diagnóstico e proposta para cada ponto observado.",
-    problema: "",
-    solucao: "14 páginas com capa, nota executiva e páginas por tema, combinando cartões de diagnóstico e proposta com imagens que ilustram cada sugestão.",
-    imagens: ["img/proj-facilities-b-1.webp", "img/proj-facilities-b-2.webp", "img/proj-facilities-b-3.webp", "img/proj-facilities-b-4.webp", "img/proj-facilities-b-5.webp"],
-    ferramentas: [],
-    link: ""
-  },
 ];
 
 /* ===================================================================== */
